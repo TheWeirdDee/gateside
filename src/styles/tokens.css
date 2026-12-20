@@ -11,7 +11,7 @@
   --signal: #ffb000;
   --on-signal: #17120a;
   --round: 12px;
-  --sans: 'IBM Plex Sans', system-ui, Arial, sans-serif;
+  --sans: 'IBM Plex Sans', 'Plex fallback', system-ui, Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --gutter: 20px;
 }
@@ -24,4 +24,13 @@
   :root {
     --gutter: 48px;
   }
+}
+
+/* Takes about the same room as Plex while Plex loads, so the page does not jump. */
+@font-face {
+  font-family: 'Plex fallback';
+  src: local('Arial'), local('Roboto');
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
 }

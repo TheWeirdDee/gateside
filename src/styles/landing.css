@@ -766,6 +766,9 @@ html:not(.js) .stage-tabs .bar-fill {
   color: var(--raised);
   user-select: none;
 }
+.giant::before {
+  content: 'Gateside';
+}
 
 @media (min-width: 640px) {
   .buttons,
