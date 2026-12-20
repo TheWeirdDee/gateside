@@ -1,0 +1,32 @@
+---
+import { august, n } from '../../data/evidence';
+const share = ((august.delayed / august.total) * 100).toFixed(1);
+const most = Math.max(...august.bands.map((b) => b.flights));
+---
+
+<section class="wrap split reveal">
+  <div class="stack">
+    <h2 class="h">{share}% of domestic flights ran late in August 2026.</h2>
+    <p class="lead">
+      That is {n(august.delayed)} of {n(august.total)} flights. Another {august.cancelled} were cancelled.
+    </p>
+    <p class="small grey">
+      NCAA's summary, as reported by <a href="https://dailytrust.com/?p=1952804">Daily Trust</a>. Air Peace disputes it and
+      says more than 700 of its flights are missing. <a href="/evidence#august">See the figures</a>
+    </p>
+  </div>
+  <ul class="bars">
+    {
+      august.bands.map((b) => (
+        <li>
+          <span>{b.label}</span>
+          <span class="mono">{n(b.flights)}</span>
+          <span class="bar-track" aria-hidden="true">
+            <span class={b.clause.startsWith('19.6.1.1(') ? 'hot' : undefined} style={`width:${(b.flights / most) * 100}%`} />
+          </span>
+          <span class="small grey">{b.duty}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

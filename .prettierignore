@@ -1,0 +1,11 @@
+*.astro
+dist
+.astro
+.wrangler
+internal
+source
+public
+package-lock.json
+evidence
+*.md
+*.snap

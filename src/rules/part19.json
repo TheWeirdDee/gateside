@@ -1,0 +1,354 @@
+[
+  {
+    "clause": "19.1.1",
+    "page": "B 3909",
+    "group": "Scope and definitions",
+    "text": "This Part prescribes minimum rights and responsibilities of passengers and airlines' obligations to passengers, where: (a) There is an incidence of overbooking and passengers are denied boarding against their will; (b) A scheduled flight is delayed; (c) A scheduled flight is cancelled; and (d) Passengers fail to discharge their responsibilities.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.2.1.1(a)",
+    "page": "B 3911",
+    "group": "Scope and definitions",
+    "text": "This Part shall apply to passengers: (a) departing from an airport located within Nigeria to another airport within Nigeria;",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.2.1.2(a)",
+    "page": "B 3912",
+    "group": "Scope and definitions",
+    "text": "has a confirmed reservation on the flight concerned and, except in the case of cancellation referred to in section 19.7.1, presents himself or herself for check-in, as stipulated and at the time indicated in advance and in writing (including by electronic means) by the air carrier, tour operator or an authorized travel agent, or, if no time is indicated, not later than two (2) hours before the published departure time;",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.2.1.3",
+    "page": "B 3912",
+    "group": "Scope and definitions",
+    "text": "This Part shall not apply to passengers travelling free of charge or at a reduced fare not available directly or indirectly to the public. However, it shall apply to passengers having tickets issued under a frequent flyer programme or other commercial programme by an air carrier or tour operator.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Cancellation",
+    "page": "B 3909",
+    "group": "Scope and definitions",
+    "text": "“Cancellation” means the non-operation of a flight which was previously planned and on which at least one seat was reserved.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Compensation",
+    "page": "B 3909",
+    "group": "Scope and definitions",
+    "text": "“Compensation” means direct and/or indirect monetary and/or non-monetary benefits offered to passengers whose rights have been infringed upon.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Complainant",
+    "page": "B 3910",
+    "group": "Scope and definitions",
+    "text": "“Complainant” means: (i) An air passenger; (ii) One or more air passengers, where there are numerous air passengers having the same interest; or (iii) In case of the death of an air passenger, his legal heirs or representatives making or continuing a complaint.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Extra Ordinary Circumstances",
+    "page": "B 3910",
+    "group": "Scope and definitions",
+    "text": "“Extra Ordinary Circumstances” means any mechanical, technical, operational, climatic, socio-political or any other conditions beyond the actual control of the party involved.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Fare",
+    "page": "B 3910",
+    "group": "Scope and definitions",
+    "text": "“Fare” means the price paid for air transportation including all mandatory taxes and fees. It does not include ancillary fees for optional services.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Schedule Change",
+    "page": "B 3911",
+    "group": "Scope and definitions",
+    "text": "“Schedule Change” means where an air carrier makes a change to already booked flight time or date.",
+    "rules": ["schedule_change"],
+    "source": "gazette"
+  },
+  {
+    "clause": "Definition: Significant Change to Flight Schedule",
+    "page": "B 3911",
+    "group": "Scope and definitions",
+    "text": "“Significant Change to Flight Schedule” means when an air carrier makes a change to a flight's original booked time to more than two hours prior to departure or more than two hours later than arrival for domestic flights, or six hours prior to departure or six hours later on arrival on international flights.",
+    "rules": ["schedule_change"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.6.1.1",
+    "page": "B 3914",
+    "group": "Delay and schedule change",
+    "text": "For domestic flights, when an operating air carrier reasonably expects a flight to be delayed beyond its scheduled time of departure, it shall provide the passengers with reason(s) for the delay within 30 minutes after the scheduled departure time and the assistance specified below:",
+    "rules": ["reason"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.6.1.1(a)",
+    "page": "B 3914",
+    "group": "Delay and schedule change",
+    "text": "after two hours, refreshments as specified in section 19.10.1.1(a) and telephone calls, SMS and E-mails as specified in section 19.10.1.2;",
+    "rules": ["refreshments"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.6.1.1(b)",
+    "page": "B 3914",
+    "group": "Delay and schedule change",
+    "text": "Beyond three (3) hours, Reimbursement as specified in sub-section 19.9.1.1(a); and Re-routing as specified in subsection 19.9.1.1(b)(c); and",
+    "rules": ["refund_or_reroute"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.6.1.1(c)",
+    "page": "B 3914",
+    "group": "Delay and schedule change",
+    "text": "at a time beyond 10pm till 4am, or at a time when the airport is closed at the point of departure or final destination, the assistance specified in sections 19.10.1.1(c) and 19.10.1.1(d) (hotel accommodation and transport).",
+    "rules": ["hotel"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.6.1.1(d)",
+    "page": "19-7",
+    "group": "Delay and schedule change",
+    "text": "(d) In the event of a Lengthy delay When the expected time of departure is more than six hours after the time of departure previously announced, compensation as specified in subsection 19.8.1.1(a).",
+    "rules": ["long_delay"],
+    "source": "april"
+  },
+  {
+    "clause": "19.6.1.2",
+    "page": "19-7",
+    "group": "Delay and schedule change",
+    "text": "An operating airline shall not be obliged to pay compensation for a lengthy delay beyond six hours if it can prove that the delay is caused by extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken.",
+    "rules": ["long_delay"],
+    "source": "april"
+  },
+  {
+    "clause": "19.6.4.1",
+    "page": "B 3915",
+    "group": "Delay and schedule change",
+    "text": "When an air carrier makes a significant change to a flight, the air carrier shall: (a) Provide the passengers with notice of the change not later than 12 (twelve) hours before the schedule time of departure for domestic flights and not later than 14 (fourteen) days for international flights and the assistance specified below; and (b) Reimbursement as specified in subsection 19.9.1.1(a) or Re-routing as specified in subsection 19.9.1.1(b) and 19.9.1.1 (c).",
+    "rules": ["schedule_change"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.1(a)",
+    "page": "B 3915",
+    "group": "Cancellation and compensation",
+    "text": "In case of cancellation of a flight, the passengers concerned shall: (a) Be offered assistance by the operating air carrier in accordance with sub-part 19.6. and;",
+    "rules": ["refreshments", "hotel"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.1(b)",
+    "page": "B 3915",
+    "group": "Cancellation and compensation",
+    "text": "(b) Be offered assistance by the operating air carrier in accordance with subsections 19.9.1.1(a) and 19.9.1.2 as well as, in the event of re-routing when the reasonably expected time of departure of the new flight is at least the day after the departure as it was planned for the cancelled flight, the assistance specified in subsections 19.9.1.1(b) and 19.9.1.1(c);",
+    "rules": ["c_refund_or_reroute"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.1(c)",
+    "page": "B 3915",
+    "group": "Cancellation and compensation",
+    "text": "(c) In respect of domestic flights, have the right to compensation by the operating air carrier in accordance with subsection 19.8.1.1.(a) unless they are informed of the cancellation at least twenty-four hours before the scheduled time of departure; and",
+    "rules": ["c_compensation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.2",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "When passengers are informed of the cancellation, an explanation shall be given concerning possible alternative transport.",
+    "rules": ["c_explanation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.3",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "An operating airline shall not be obliged to pay compensation for cancellation if it can prove that the cancellation is caused by extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken.",
+    "rules": ["c_compensation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.7.1.4",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "The burden of proof concerning any question as to whether and when the passenger has been informed of the cancellation of the flight shall rest with the operating airline.",
+    "rules": ["c_compensation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.8.1.1(a)",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "Where reference to compensation is made in this section, passengers shall receive at least— (a) 25 per cent of the fares or passenger ticket price for all flights within Nigeria.",
+    "rules": ["c_compensation", "long_delay"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.8.1.2",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "When passengers are offered re-routing to their final destination on an alternative flight pursuant to subsection 19.9 the arrival time of which does not exceed the scheduled arrival time of the flight originally booked: (a) by one hour, in respect of all domestic flights; (b) by three hours, in respect of all international flights, the operating airline may reduce the compensation provided for in subsection 19.8.1.1 by 50 per cent.",
+    "rules": ["c_compensation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.8.1.3",
+    "page": "B 3916",
+    "group": "Cancellation and compensation",
+    "text": "The compensation referred to in subsection 19.8.1.1 shall be paid in cash, by electronic bank transfer, bank orders or bank cheques or, with the signed agreement of the passenger, in travel vouchers or other services.",
+    "rules": ["c_compensation"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.5.1.4",
+    "page": "B 3914",
+    "group": "Cancellation and compensation",
+    "text": "If boarding is denied to passengers involuntarily, the operating air carrier shall immediately compensate them in accordance with subpart 19.8 and 19.9; and assist them in accordance with subpart 19.10; 19.11 and 19.12.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.9.1.1",
+    "page": "B 3917",
+    "group": "Refund, re-routing and care",
+    "text": "Where reference to reimbursement or re-routing is made in this subpart, passengers shall be provided any of the following choices: (a) Reimbursement shall be made by mode of payment. If payment is made in cash, reimbursement shall be made immediately for domestic flights or within 14 (fourteen) days for international flights. If by electronic bank transfer, bank orders or bank cheques, travel vouchers or other services, reimbursement shall be made within 14 (fourteen) days of the full cost of unutilized ticket at the price at which it was bought, for the part or parts of the journey not made, and for the part of parts of already made if the flight is no longer serving the purpose in relation to the passenger's original travel plan, together with, when relevant, a return flight to the first point of departure, at the earliest opportunity; (b) re-routing, under comparable transport conditions, to their final destination at the earliest opportunity; or (c) re-routing, under comparable transport conditions, to their final destination at a later date at the passenger's convenience, subject to availability of seats.",
+    "rules": ["refund_or_reroute", "c_refund_or_reroute"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.10.1.1",
+    "page": "B 3917",
+    "group": "Refund, re-routing and care",
+    "text": "Where reference to care is made in this section, passengers shall be offered free of charge: (a) refreshments such as water, soft drinks, confectioneries / snacks; (b) a meal; (c) hotel accommodation; (d) transport between the airport and place of accommodation (hotel or other accommodation).",
+    "rules": ["refreshments", "hotel"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.10.1.2",
+    "page": "B 3918",
+    "group": "Refund, re-routing and care",
+    "text": "In addition to 19.10.1.1 passengers shall be offered free of charge, two telephone calls, SMS or emails.",
+    "rules": ["refreshments"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.14.1.1",
+    "page": "B 3921",
+    "group": "Notice, waiver and complaints",
+    "text": "This subpart shall apply without prejudice to a passenger's rights under any contract, statute or any other applicable law.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.17.1.2",
+    "page": "B 3922",
+    "group": "Notice, waiver and complaints",
+    "text": "An airline denying boarding or cancelling a flight shall provide each passenger affected with a written notice setting out the procedures for compensation and assistance in line with these Regulations. It shall also provide each passenger affected by a delay of at least one hour with an equivalent notice.",
+    "rules": ["notice", "c_notice"],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.19.1.1",
+    "page": "B 3923",
+    "group": "Notice, waiver and complaints",
+    "text": "Airlines' obligations to passengers under these Regulations shall not be limited or waived, notably by a derogation or restrictive clause in the contract of carriage.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.19.1.2",
+    "page": "B 3923",
+    "group": "Notice, waiver and complaints",
+    "text": "If such a derogation or restrictive clause is applied in respect of a passenger, or if the passenger is not correctly informed of his rights and for that reason has accepted compensation which is inferior to that provided for in these Regulations, the passenger shall still be entitled to pursue any available remedies.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.22.1.1",
+    "page": "B 3925",
+    "group": "Notice, waiver and complaints",
+    "text": "A passenger may lodge a complaint with the Authority, or any other competent person designated by the Authority, about an alleged infringement of this Part.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.24.1.1",
+    "page": "B 3925",
+    "group": "Notice, waiver and complaints",
+    "text": "Every airline shall have a designated officer for the purpose of receiving and resolving complaints from its passengers. Such designated officers may liaise with the Authority where necessary.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.24.1.3",
+    "page": "B 3925",
+    "group": "Notice, waiver and complaints",
+    "text": "A Passenger may make a complaint with the Authority against an airline in relation to the breach of air passenger rights as provided in the Regulations by filling and submitting a Complaint Form (available online and at all airports), after the consumer must have notified the air carrier of such a breach and the complaint remains unresolved.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.24.1.4",
+    "page": "B 3925",
+    "group": "Notice, waiver and complaints",
+    "text": "A complaint shall be made in writing or electronically and transmitted to the Authority. (a) Every complaint shall be accompanied by: (1) A copy of the airline ticket (where applicable); (2) A copy of the letter to the air carrier stating a claim for breach of air passenger rights; (3) Any response or responses or correspondence thereto; (4) Any other relevant document(s).",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.24.1.5",
+    "page": "B 3925",
+    "group": "Notice, waiver and complaints",
+    "text": "Where a complaint has been made in a representative capacity, the representative shall provide the complainant's written authority to act on his or her behalf.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.24.1.6",
+    "page": "B 3926",
+    "group": "Notice, waiver and complaints",
+    "text": "Complainants may present a class action before the Authority, but must appoint a representative for the class.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.25.1.1(b)",
+    "page": "B 3926",
+    "group": "Notice, waiver and complaints",
+    "text": "The Authority will amongst other things: (1) Notify the Respondent that a request has been lodged under these regulations; (2) Require the Respondent to respond to the complaint within 7 days; (3) Require the Respondent to describe the procedure it has taken to resolve the matter.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.27.1.1(k)",
+    "page": "B 3928",
+    "group": "Notice, waiver and complaints",
+    "text": "The Authority will on the basis of any recommendation made pursuant to the hearing, issue a directive which may relate to: (1) the payment of compensation or restitution to a complainant; (2) the payment of fines and/or penalties; (3) the referral of any persons for criminal prosecution; or (4) any other directive that may grant redress to a complainant.",
+    "rules": [],
+    "source": "gazette"
+  },
+  {
+    "clause": "19.27.1.1(l)",
+    "page": "B 3928",
+    "group": "Notice, waiver and complaints",
+    "text": "every directive of the Authority shall be complied with within 30 days of it being issued.",
+    "rules": [],
+    "source": "gazette"
+  }
+]

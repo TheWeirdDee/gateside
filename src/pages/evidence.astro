@@ -1,0 +1,154 @@
+---
+import Page from '../layouts/Page.astro';
+import { august, basisText, build, clauseCount, n, press, pressCount, testers, tests, timings } from '../data/evidence';
+import { RULEPACK } from '../rules/engine';
+import { sources } from '../rules/clauses';
+
+const past2h = august.bands[2]!.flights + august.bands[3]!.flights;
+const sorted = testers.map((t) => t.seconds).sort((a, b) => a - b);
+const median = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : null;
+const names = { reason: 'Reason', notice: 'Written notice', refreshments: 'Refreshments', refund_or_reroute: 'Refund or another flight', hotel: 'Hotel', schedule_change: 'Schedule change', c_refund_or_reroute: 'Refund or another flight', c_compensation: 'Compensation', c_explanation: 'Other ways to travel', c_notice: 'Written notice' } as Record<string, string>;
+const list = (ids: string[]) => ids.map((id) => names[id] ?? id).join(', ');
+const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to ${b ?? 'not stated'}`;
+---
+
+<Page title="Evidence | Gateside" description="What was run, what it returned, and what was not tested.">
+  <main class="app stack" style="gap: 56px">
+    <header class="stack" style="gap: 24px">
+      <h1 class="title">Evidence</h1>
+      <ul class="numbers">
+        <li><span class="amount">{clauseCount} of {clauseCount}</span><span>clause quotations match their printed page</span></li>
+        {tests && <li><span class="amount">{tests.passed}</span><span>tests passed, with <code class="mono">{tests.command}</code></span></li>}
+        <li><span class="amount">{pressCount.observed + pressCount.announced} of {pressCount.all}</span><span>press reports had enough to run: {pressCount.observed} with a reported wait, {pressCount.announced} with only a new time</span></li>
+        <li><span class="amount">{testers.length} of 5</span><span>planned outside testers have finished{median !== null && `, median ${median} seconds to a letter`}</span></li>
+      </ul>
+      <p class="small grey">
+        Rule file <span class="mono">{RULEPACK}</span>. {build && <>Build <span class="mono">{build}</span>.</>}
+      </p>
+    </header>
+
+    <section class="stack" id="august">
+      <h2 class="section-title">August 2026 against the Part 19 marks</h2>
+      <p class="prose">In August 2026, {past2h} domestic flights ran past two hours, where refreshments begin. Up to {august.bands[3]!.flights} of them ran past three, where the refund choice begins. The figures count flights, not what airlines provided.</p>
+      <table class="table blocks">
+        <thead><tr><th>Delay</th><th>Flights</th><th>Duty in force for the band</th><th>Clause</th></tr></thead>
+        <tbody>
+          {august.bands.map((b) => (
+            <tr><th data-label="Delay">{b.label}</th><td data-label="Flights" class="mono">{n(b.flights)}</td><td data-label="Duty">{b.duty}</td><td data-label="Clause"><span class="tag">{b.clause}</span></td></tr>
+          ))}
+          <tr><th data-label="Delay">All delayed</th><td data-label="Flights" class="mono">{n(august.delayed)} of {n(august.total)}</td><td data-label="Duty">{august.cancelled} more were cancelled</td><td data-label="Clause">19.7</td></tr>
+        </tbody>
+      </table>
+      <p class="prose small grey">
+        These bands come from press reports of NCAA's summary: <a href="https://dailytrust.com/?p=1952804">Daily Trust</a> and <a href="https://allafrica.com/stories/202609160376.html">Premium Times via allAfrica</a>.
+        Air Peace disputes the summary and says more than 700 of its flights are missing from it, as <a href="https://blueprint.ng/?p=846940">Blueprint</a> reports.
+      </p>
+    </section>
+
+    <section class="stack" id="press">
+      <h2 class="section-title">The press run</h2>
+      <p class="prose">
+        {pressCount.all} disruptions reported in 2026. In {pressCount.observed}, the report has someone waiting at a known time. In {pressCount.announced}, only a new time is known, so nothing is shown as begun. In {pressCount.incomplete}, too little is stated to run. The expected answers were written by hand from the clauses, and the run fails if the engine disagrees. The reports say what a newspaper printed. They do not prove a breach.
+      </p>
+      {!press.readByOwner && <p class="small grey prose">The sources were opened on {press.sourcesOpened} by the coding assistant. The builder has not yet signed off each row.</p>}
+      <table class="table blocks">
+        <thead><tr><th>Date</th><th>Flight</th><th>What the report says</th><th>What the engine returns</th><th>Not stated</th></tr></thead>
+        <tbody>
+          {press.rows.map((r) => (
+            <tr>
+              <td data-label="Date"><span><span class="mono">{r.date ?? 'not stated'}</span>{r.dateNote && <span class="small grey"> ({r.dateNote})</span>}</span></td>
+              <td data-label="Flight"><span>{r.airline ?? 'Airline not stated'}{r.flight && ` ${r.flight}`}, {route(r.from, r.to)}{!r.domestic && <span class="small grey"> (not shown to be domestic)</span>}</span></td>
+              <td data-label="Report"><span>{r.reported} {r.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.name}</a></>)}</span></td>
+              <td data-label="Engine">
+                <div class="lines small" style="gap: 6px">
+                  <strong style="font-weight: 500">{basisText[r.basis]}</strong>
+                  {r.output && (
+                    <>
+                      <span>Waited: <span class="mono">{r.output.waited}</span></span>
+                      {r.output.announced && <span>Announced change: <span class="mono">{r.output.announced}</span></span>}
+                      {r.output.now.length > 0 && <span>Applied: {list(r.output.now)}</span>}
+                      {r.output.past.length > 0 && <span>Fell due: {list(r.output.past)}</span>}
+                      {r.output.ahead.length > 0 && <span>Only if the wait went on: {list(r.output.ahead)}</span>}
+                      {r.output.check.length > 0 && <span>Depends on the arrival time: {list(r.output.check)}</span>}
+                      {r.output.differs && <span><a href="/rules#six-hours">Over six hours, the texts differ</a></span>}
+                    </>
+                  )}
+                </div>
+              </td>
+              <td data-label="Not stated"><span class="small">{r.notStated.join('; ')}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stack">
+      <h2 class="section-title">Three NCAA texts compared</h2>
+      <ul class="lines">
+        {sources.map((x) => <li><a href={x.url}>{x.name}</a>, {x.version}. {x.sixHours}</li>)}
+      </ul>
+      <p class="prose small grey">37 of the 42 Gazette clauses read the same, word for word, in the April 2023 text. The other five differ in "25 %" against "per cent", one "and", or page layout.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="section-title">Outside testers</h2>
+      {testers.length === 0 ? <p>No outside tester has finished yet. Five are planned.</p> : (
+        <table class="table blocks">
+          <thead><tr><th>When</th><th>Device</th><th>Path</th><th>Seconds to a letter</th><th>In their words</th></tr></thead>
+          <tbody>{testers.map((t) => <tr><td data-label="When">{t.when}</td><td data-label="Device">{t.device}</td><td data-label="Path">{t.path}</td><td data-label="Seconds" class="mono">{t.seconds}</td><td data-label="Words">{t.words}</td></tr>)}</tbody>
+        </table>
+      )}
+    </section>
+
+    <section class="stack">
+      <h2 class="section-title">Judge-path timings</h2>
+      {timings.length === 0 ? <p>Not recorded yet.</p> : (
+        <>
+          <table class="table blocks">
+            <thead><tr><th>Path</th><th>Device</th><th>Host</th><th>Seconds</th><th>Target</th></tr></thead>
+            <tbody>{timings.map((t) => <tr><td data-label="Path">{t.path}</td><td data-label="Device">{t.device}</td><td data-label="Host">{t.host}</td><td data-label="Seconds" class="mono">{t.seconds}</td><td data-label="Target" class="mono">{t.target}</td></tr>)}</tbody>
+          </table>
+        </>
+      )}
+    </section>
+
+    <section class="stack">
+      <h2 class="section-title">Seen and not seen</h2>
+      <table class="table">
+        <thead><tr><th>Seen</th><th>Not seen</th></tr></thead>
+        <tbody>
+          <tr><td>Every quotation against NCAA's hosted PDFs</td><td>NCAA's own answer on which text governs delays over six hours</td></tr>
+          <tr><td>Press reports of NCAA's August 2026 summary</td><td>NCAA's own summary</td></tr>
+          <tr><td>Letter, complaint and calendar file in Chromium at phone and laptop sizes</td><td>The calendar file in a phone's own calendar app</td></tr>
+          <tr><td>NCAA's complaint form opens and lists its fields</td><td>A complaint filed through it, or an airline's reply to a letter</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="prose" id="credits">
+      <h2 class="section-title">Credits</h2>
+      <p>
+        Astro, React, TypeScript, Vite PWA, Zod, Cloudflare Workers, D1 and Wrangler, Vercel, Vitest, Playwright, sharp, ESLint, Prettier and tsx. IBM Plex Sans and Mono under the SIL Open Font License, via Fontsource. Code written with Claude Code as coding assistant.
+      </p>
+    </section>
+  </main>
+</Page>
+
+<style>
+  .numbers {
+    display: grid;
+    gap: 24px;
+  }
+  .numbers li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--ink);
+  }
+  @media (min-width: 1024px) {
+    .numbers {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

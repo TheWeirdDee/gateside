@@ -1,0 +1,31 @@
+---
+import { sources } from '../../rules/clauses';
+import { clauseCount } from '../../data/evidence';
+const out = ['What applies now', 'The airline letter', 'The NCAA complaint'];
+const y = [60, 180, 300];
+---
+
+<section class="wrap" id="sources">
+  <div class="split top">
+    <h2 class="h reveal">Every answer points to a clause.</h2>
+    <p class="lead reveal">
+      {clauseCount} clauses are quoted with their page numbers. No AI model decides what applies. Plain code does, and you can
+      read it.
+    </p>
+  </div>
+  <div class="nodes reveal">
+    <svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+      {y.map((v) => <><path d={`M270 ${v} C 380 ${v}, 380 180, 450 180`} /><path d={`M550 180 C 620 180, 620 ${v}, 730 ${v}`} /></>)}
+    </svg>
+    <ul>{sources.map((s) => <li><a href={s.url}><strong>{s.name}</strong><span class="small grey">{s.version}</span></a></li>)}</ul>
+    <p class="hub">Gateside</p>
+    <ul>{out.map((o) => <li><span><strong>{o}</strong></span></li>)}</ul>
+  </div>
+  <div class="differ reveal">
+    <h3>Where the rules disagree, Gateside says so.</h3>
+    <p>
+      Two NCAA texts give compensation for a domestic delay over six hours. The 2023 Gazette does not print that clause. So
+      Gateside shows both and never counts it as money due. <a href="/rules#six-hours">Compare the texts</a>
+    </p>
+  </div>
+</section>

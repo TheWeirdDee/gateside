@@ -1,0 +1,537 @@
+{
+  "sourcesOpened": "2026-12-20",
+  "readByOwner": false,
+  "rows": [
+    {
+      "id": 1,
+      "date": "2026-09-21",
+      "dateNote": "inferred from \"Monday\"",
+      "flight": null,
+      "airline": "Air Peace",
+      "from": "Lagos",
+      "to": "Enugu",
+      "domestic": true,
+      "basis": "observed",
+      "reported": "Scheduled 6:45am and moved to 4:50pm. Passengers were told about an hour after one of them arrived at about 5:50am.",
+      "sources": [
+        {
+          "name": "Daily Trust, 22 Sep 2026",
+          "url": "https://dailytrust.com/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+        },
+        {
+          "name": "Channels TV, 22 Sep 2026",
+          "url": "https://www.channelstv.com/2026/09/22/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+        }
+      ],
+      "input": {
+        "event": "delay",
+        "scheduled": "06:45",
+        "status": "new_time",
+        "newTime": "16:50",
+        "toldAt": "06:50",
+        "toldApprox": true,
+        "seenAt": "06:50",
+        "asOf": "06:50"
+      },
+      "notStated": [
+        "flight number",
+        "actual departure",
+        "refreshments",
+        "refund offered",
+        "compensation amount"
+      ],
+      "expected": {
+        "now": [
+          "reason"
+        ],
+        "ahead": [
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": true
+      },
+      "output": {
+        "waited": "5 min",
+        "announced": "10 h 5 min",
+        "now": [
+          "reason"
+        ],
+        "ahead": [
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": true,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 2,
+      "date": "2026-05-21",
+      "dateNote": "",
+      "flight": "UN0505",
+      "airline": "United Nigeria Airlines",
+      "from": "Abuja",
+      "to": "Lagos",
+      "domestic": true,
+      "basis": "observed",
+      "reported": "Scheduled 9am. At about 12:09pm passengers were told of a new time, 12:55pm. Some left only after 3pm.",
+      "sources": [
+        {
+          "name": "Within Nigeria, 11 Nov 2026",
+          "url": "https://www.withinnigeria.com/2026/11/11/inside-nigerias-flight-delay-crisis-why-grounded-aircraft-leave-passengers-stranded/"
+        }
+      ],
+      "input": {
+        "event": "delay",
+        "scheduled": "09:00",
+        "status": "new_time",
+        "newTime": "12:55",
+        "toldAt": "12:09",
+        "toldApprox": true,
+        "seenAt": "12:09",
+        "asOf": "12:09"
+      },
+      "notStated": [
+        "exact departure",
+        "refreshments",
+        "refund offered",
+        "arrival time"
+      ],
+      "expected": {
+        "now": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "ahead": [],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": false
+      },
+      "output": {
+        "waited": "3 h 9 min",
+        "announced": "3 h 55 min",
+        "now": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "ahead": [],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": false,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 3,
+      "date": "2026-09-26",
+      "dateNote": "",
+      "flight": "P47863",
+      "airline": "Air Peace",
+      "from": "Asaba",
+      "to": "Lagos",
+      "domestic": true,
+      "basis": "observed",
+      "reported": "Scheduled 3pm. Told at around 12am of a 5am departure, which came at almost 9am. A traveller says no refreshments or hotel were given, and that some had first booked 10am.",
+      "sources": [
+        {
+          "name": "ConsumerConnect, 11 Oct 2026",
+          "url": "https://consumerconnectng.com/?p=5098"
+        }
+      ],
+      "input": {
+        "event": "delay",
+        "scheduled": "15:00",
+        "status": "left",
+        "leftAt": "+1 09:00",
+        "travelled": "yes",
+        "asOf": "+1 09:00"
+      },
+      "notStated": [
+        "exact departure (\"almost 9am\", run as 9am)",
+        "refund offered"
+      ],
+      "expected": {
+        "now": [],
+        "ahead": [],
+        "past": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute",
+          "hotel"
+        ],
+        "check": [],
+        "differs": true
+      },
+      "output": {
+        "waited": "18 h",
+        "announced": null,
+        "now": [],
+        "ahead": [],
+        "past": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute",
+          "hotel"
+        ],
+        "check": [],
+        "differs": true,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 4,
+      "date": "2026-12-19",
+      "dateNote": "inferred from the publication date",
+      "flight": null,
+      "airline": "Arik Air",
+      "from": "Lagos",
+      "to": "Abuja",
+      "domestic": true,
+      "basis": "announced",
+      "reported": "Scheduled 6:50am. A 30-minute delay, later extended by another two hours.",
+      "sources": [
+        {
+          "name": "TheCable, 19 Dec 2026",
+          "url": "https://www.thecable.ng/arik-air-passengers-stranded-at-lagos-airport-as-technical-issues-trigger-flight-delays/"
+        }
+      ],
+      "input": {
+        "event": "delay",
+        "scheduled": "06:50",
+        "status": "new_time",
+        "newTime": "09:20",
+        "previousTime": "07:20",
+        "asOf": "+1 00:00"
+      },
+      "notStated": [
+        "when passengers were told",
+        "actual departure",
+        "refreshments"
+      ],
+      "expected": {
+        "now": [],
+        "ahead": [
+          "reason",
+          "notice",
+          "refreshments"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": false
+      },
+      "output": {
+        "waited": "Not known",
+        "announced": "2 h 30 min",
+        "now": [],
+        "ahead": [
+          "reason",
+          "notice",
+          "refreshments"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": false,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 5,
+      "date": "2026-12-19",
+      "dateNote": "inferred from the publication date",
+      "flight": null,
+      "airline": "Arik Air",
+      "from": "Lagos",
+      "to": "Abuja",
+      "domestic": true,
+      "basis": "announced",
+      "reported": "Scheduled 10:20am. Repeated delays moved it to 7:40pm.",
+      "sources": [
+        {
+          "name": "TheCable, 19 Dec 2026",
+          "url": "https://www.thecable.ng/arik-air-passengers-stranded-at-lagos-airport-as-technical-issues-trigger-flight-delays/"
+        }
+      ],
+      "input": {
+        "event": "delay",
+        "scheduled": "10:20",
+        "status": "new_time",
+        "newTime": "19:40",
+        "asOf": "+1 00:00"
+      },
+      "notStated": [
+        "when passengers were told",
+        "the times given in between",
+        "actual departure",
+        "refreshments",
+        "refund offered"
+      ],
+      "expected": {
+        "now": [],
+        "ahead": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": true
+      },
+      "output": {
+        "waited": "Not known",
+        "announced": "9 h 20 min",
+        "now": [],
+        "ahead": [
+          "reason",
+          "notice",
+          "refreshments",
+          "refund_or_reroute"
+        ],
+        "past": [],
+        "check": [
+          "schedule_change"
+        ],
+        "differs": true,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 6,
+      "date": null,
+      "dateNote": "\"Saturday\", published Sep 2026",
+      "flight": null,
+      "airline": "Air Peace",
+      "from": "Lagos",
+      "to": null,
+      "domestic": false,
+      "basis": "observed",
+      "reported": "Scheduled 5:30pm, moved to 8pm, then delayed again. Cancelled around midnight, after about six and a half hours. The passenger says no water was given.",
+      "sources": [
+        {
+          "name": "FIJ, Sep 2026",
+          "url": "https://fij.ng/article/air-peace-delayed-passengers-for-6-hours-it-cancelled-flight-at-midnight-when-there-was-nowhere-else-to-sleep/"
+        },
+        {
+          "name": "The Traveler, 7 Sep 2026",
+          "url": "https://www.thetraveler.org/air-peace-delay-leaves-passengers-stranded-overnight-in-lagos/"
+        }
+      ],
+      "input": {
+        "event": "cancellation",
+        "scheduled": "17:30",
+        "toldAt": "+1 00:00",
+        "toldApprox": true,
+        "wait": "ended",
+        "seenAt": "+1 00:00",
+        "asOf": "+1 00:00"
+      },
+      "notStated": [
+        "destination, so whether the flight was domestic",
+        "exact date",
+        "refund offered"
+      ],
+      "expected": {
+        "now": [
+          "c_refund_or_reroute",
+          "c_compensation",
+          "c_explanation",
+          "c_notice"
+        ],
+        "ahead": [],
+        "past": [
+          "refreshments",
+          "hotel"
+        ],
+        "check": [],
+        "differs": false
+      },
+      "output": {
+        "waited": "6 h 30 min",
+        "announced": null,
+        "now": [
+          "c_refund_or_reroute",
+          "c_compensation",
+          "c_explanation",
+          "c_notice"
+        ],
+        "ahead": [],
+        "past": [
+          "refreshments",
+          "hotel"
+        ],
+        "check": [],
+        "differs": false,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 7,
+      "date": null,
+      "dateNote": "\"Thursday\", published 24 Sep 2026",
+      "flight": null,
+      "airline": null,
+      "from": "Lagos",
+      "to": "Abuja",
+      "domestic": true,
+      "basis": "observed",
+      "reported": "Scheduled 9:55am. Announced as delayed at 3:30pm. Cancelled by 6pm. The report says no food voucher or hotel was offered.",
+      "sources": [
+        {
+          "name": "Aviation Metric, 24 Sep 2026",
+          "url": "https://aviationmetric.com/ghost-schedules-broken-dreams-the-hidden-toll-of-nigerias-flight-delay-crisis/"
+        }
+      ],
+      "input": {
+        "event": "cancellation",
+        "scheduled": "09:55",
+        "toldAt": "18:00",
+        "toldApprox": true,
+        "wait": "ended",
+        "seenAt": "18:00",
+        "asOf": "18:00"
+      },
+      "notStated": [
+        "airline",
+        "exact date",
+        "exact cancellation time (\"by 6pm\")",
+        "refund offered"
+      ],
+      "expected": {
+        "now": [
+          "c_refund_or_reroute",
+          "c_compensation",
+          "c_explanation",
+          "c_notice"
+        ],
+        "ahead": [],
+        "past": [
+          "refreshments"
+        ],
+        "check": [],
+        "differs": false
+      },
+      "output": {
+        "waited": "8 h 5 min",
+        "announced": null,
+        "now": [
+          "c_refund_or_reroute",
+          "c_compensation",
+          "c_explanation",
+          "c_notice"
+        ],
+        "ahead": [],
+        "past": [
+          "refreshments"
+        ],
+        "check": [],
+        "differs": false,
+        "rulepack": "2026-12-20.2"
+      }
+    },
+    {
+      "id": 8,
+      "date": "2026-08-11",
+      "dateNote": "",
+      "flight": null,
+      "airline": "Air Peace",
+      "from": "Lagos",
+      "to": "Abuja",
+      "domestic": true,
+      "basis": "incomplete",
+      "reported": "Scheduled 6:30am. Could not leave: union pickets had locked the terminal gate.",
+      "sources": [
+        {
+          "name": "Reporters At Large, 11 Aug 2026",
+          "url": "https://reportersatlarge.com/nlc-air-peace-protest-airline-lagos-airport/"
+        }
+      ],
+      "input": null,
+      "notStated": [
+        "new time",
+        "actual departure",
+        "whether it was cancelled"
+      ],
+      "expected": null,
+      "output": null
+    },
+    {
+      "id": 9,
+      "date": null,
+      "dateNote": "\"Sunday\", published 11 Oct 2026",
+      "flight": null,
+      "airline": null,
+      "from": "Warri",
+      "to": "Lagos",
+      "domestic": true,
+      "basis": "incomplete",
+      "reported": "Scheduled 5pm. Moved to the next day.",
+      "sources": [
+        {
+          "name": "ConsumerConnect, 11 Oct 2026",
+          "url": "https://consumerconnectng.com/?p=5098"
+        }
+      ],
+      "input": null,
+      "notStated": [
+        "airline",
+        "new time",
+        "when passengers were told"
+      ],
+      "expected": null,
+      "output": null
+    },
+    {
+      "id": 10,
+      "date": null,
+      "dateNote": "published 3 Sep 2026",
+      "flight": null,
+      "airline": "Air Peace",
+      "from": "Asaba",
+      "to": null,
+      "domestic": false,
+      "basis": "incomplete",
+      "reported": "Passengers protested over a long delay.",
+      "sources": [
+        {
+          "name": "The Traveler, 3 Sep 2026",
+          "url": "https://www.thetraveler.org/air-peace-passengers-stage-protest-over-delay-at-asaba-airport/"
+        }
+      ],
+      "input": null,
+      "notStated": [
+        "scheduled time",
+        "new time",
+        "date",
+        "destination"
+      ],
+      "expected": null,
+      "output": null
+    }
+  ]
+}

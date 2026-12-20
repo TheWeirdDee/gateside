@@ -1,0 +1,74 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Hides the first paint of a screen whose contents come from its address. */
+  fromAddress?: boolean;
+}
+const {
+  title,
+  description = 'Enter your late or cancelled flight and see what Part 19 says you can ask for, with every clause quoted.',
+  fromAddress = false,
+} = Astro.props;
+const share = new URL('/share.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {
+      fromAddress && (
+        <script is:inline>
+          if (location.search) document.documentElement.classList.add('opening');
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <header class="nav">
+      <a class="wordmark" href="/">Gateside</a>
+      <nav aria-label="Main">
+        <a class="roomy" href="/#how">How it works</a>
+        <a href="/rules">Rules</a>
+        <a class="roomy" href="/evidence">Evidence</a>
+        <a class="roomy push" href="/#faq">FAQ</a>
+        <a class="roomy" href="/sample">Try a reported delay</a>
+        <a class="cta" href="/check">Check my flight</a>
+      </nav>
+    </header>
+    <slot />
+    <script is:inline>
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    </script>
+  </body>
+</html>

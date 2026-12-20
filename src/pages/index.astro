@@ -1,0 +1,101 @@
+---
+import '../styles/landing.css';
+import Page from '../layouts/Page.astro';
+import Hero from '../components/landing/Hero.astro';
+import Stage from '../components/landing/Stage.astro';
+import August from '../components/landing/August.astro';
+import Moments from '../components/landing/Moments.astro';
+import Scrubber from '../components/landing/Scrubber';
+import Bento from '../components/landing/Bento.astro';
+import Sources from '../components/landing/Sources.astro';
+import Press from '../components/landing/Press.astro';
+import Faq from '../components/landing/Faq.astro';
+import End from '../components/landing/End.astro';
+---
+
+<Page title="Gateside: your flight is delayed, know what to ask for">
+  <main class="landing">
+    <Hero />
+    <Stage />
+    <August />
+    <Moments />
+    <section class="wrap">
+      <div class="split top">
+        <h2 class="h reveal">Watch the clock change what applies.</h2>
+        <p class="lead reveal">Drag the time. Refreshments come at two hours and the refund choice after three. A night wait brings a hotel.</p>
+      </div>
+      <Scrubber client:visible />
+    </section>
+    <Bento />
+    <Sources />
+    <Press />
+    <Faq />
+    <End />
+  </main>
+</Page>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Anything below the fold eases in once. Without this script it is simply there.
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          seen.unobserve(e.target);
+        }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
+
+  // Panels that move on by themselves: while on screen, until someone picks, pauses or points at one.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-auto]')) {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
+    const pause = box.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const every = Number(box.dataset.auto);
+    box.style.setProperty('--every', `${every}ms`);
+    let at = 0;
+    let stopped = still;
+    let visible = false;
+    let held = false;
+    let left = every;
+    let last = 0;
+    const show = (i: number) => {
+      at = i;
+      left = every;
+      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      panels.forEach((p, k) => p.classList.toggle('on', k === i));
+    };
+    const label = () => {
+      pause.textContent = stopped ? 'Play' : 'Pause';
+      box.classList.toggle('running', !stopped);
+    };
+    tabs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        stopped = true;
+        show(i);
+        label();
+      }),
+    );
+    pause.addEventListener('click', () => {
+      stopped = !stopped;
+      label();
+    });
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']] as const) {
+      box.addEventListener(on, () => (held = true));
+      box.addEventListener(off, () => (held = false));
+    }
+    new IntersectionObserver(([e]) => (visible = e!.isIntersecting), { threshold: 0.3 }).observe(box);
+    setInterval(() => {
+      const now = performance.now();
+      const going = !stopped && !held && visible && !document.hidden;
+      box.classList.toggle('going', going);
+      if (going && (left -= now - last) <= 0) show((at + 1) % tabs.length);
+      last = now;
+    }, 200);
+    label();
+  }
+</script>

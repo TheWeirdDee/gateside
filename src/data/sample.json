@@ -1,0 +1,22 @@
+{
+  "label": "Public incident, from press reports",
+  "airline": "Air Peace",
+  "from": "Lagos",
+  "to": "Enugu",
+  "scheduled": "2026-09-21 06:45",
+  "newTime": "2026-09-21 16:50",
+  "toldAt": "2026-09-21 06:50",
+  "observed": "2026-09-21 06:50",
+  "inferred": ["date", "toldAt"],
+  "sources": [
+    {
+      "name": "Daily Trust, 22 Sep 2026",
+      "url": "https://dailytrust.com/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+    },
+    {
+      "name": "Channels TV, 22 Sep 2026",
+      "url": "https://www.channelstv.com/2026/09/22/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+    }
+  ],
+  "ncaa": "NCAA's preliminary finding was that the airline sent the wrong notification. It directed the airline to compensate the passengers. The reports give no amount and no payment."
+}

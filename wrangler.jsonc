@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gateside",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gateside",
+      "database_id": "75c001f5-9550-4873-8137-93427536712b",
+      "migrations_dir": "worker/migrations",
+    },
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "ratelimits": [
+    { "name": "WRITE_LIMITER", "namespace_id": "2001", "simple": { "limit": 6, "period": 60 } },
+    { "name": "READ_LIMITER", "namespace_id": "2002", "simple": { "limit": 60, "period": 60 } },
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://gateside.mummer-app.workers.dev,http://localhost:4321,http://localhost:8787",
+    "ANSWERS_ENABLED": "true",
+    "SAMPLE_ID": "air-peace_lagos_enugu_20260921_0645",
+  },
+  "observability": { "enabled": true },
+}

@@ -1,0 +1,12 @@
+name: Something is wrong
+description: A wrong clause, a wrong time or a screen that breaks
+body:
+  - type: textarea
+    attributes:
+      label: What you entered and what you saw
+      description: Leave out names, booking references and fares.
+    validations: { required: true }
+  - type: input
+    attributes: { label: The clause it should follow }
+  - type: input
+    attributes: { label: Phone or laptop, and browser }

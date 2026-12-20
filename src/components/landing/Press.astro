@@ -1,0 +1,35 @@
+---
+import { basisText, press, pressCount } from '../../data/evidence';
+const rows = press.rows.filter((r) => r.output).slice(0, 5);
+const route = (a: string | null, b: string | null) => (a && b ? `${a} to ${b}` : a ? `From ${a}` : 'Route not stated');
+---
+
+<section class="wrap">
+  <div class="split top">
+    <h2 class="h reveal">Tested on delays in the news.</h2>
+    <p class="lead reveal">
+      {pressCount.all} press reports from 2026. {pressCount.observed} describe a wait, {pressCount.announced} give only a new
+      time, and {pressCount.incomplete} leave out too much to run. <a href="/evidence#press">See all {pressCount.all}</a>
+    </p>
+  </div>
+  <div class="press">
+    {
+      rows.map((r, i) => (
+        <details name="press" open={i === 0}>
+          <summary>
+            <span class="small grey">{r.sources[0]!.name}</span>
+            <strong>{r.airline ?? 'Airline not stated'}. {route(r.from, r.to)}</strong>
+          </summary>
+          <div class="press-body">
+            <p>{r.reported}</p>
+            <dl class="facts">
+              <div><dt>{basisText[r.basis]}</dt><dd>{r.output!.waited}</dd></div>
+              <div><dt>Announced change</dt><dd>{r.output!.announced ?? 'Not given'}</dd></div>
+            </dl>
+            <p class="small grey">Not stated: {r.notStated.join('; ')}. <a href={r.sources[0]!.url}>Read the report</a></p>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>

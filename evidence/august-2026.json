@@ -1,0 +1,13 @@
+{
+  "source": "NCAA's summary of domestic flight disruptions for August 2026, as reported by Daily Trust (https://dailytrust.com/?p=1952804) and Premium Times via allAfrica (https://allafrica.com/stories/202609160376.html)",
+  "total": 7961,
+  "airlines": 14,
+  "cancelled": 36,
+  "delayed": 4765,
+  "bands": [
+    { "label": "16 minutes to 1 hour", "flights": 2801, "duty": "The reason within 30 minutes", "clause": "19.6.1.1" },
+    { "label": "1 to 2 hours", "flights": 1322, "duty": "Also a written notice of rights", "clause": "19.17.1.2" },
+    { "label": "2 to 3 hours", "flights": 407, "duty": "Also refreshments and calls", "clause": "19.6.1.1(a)" },
+    { "label": "3 hours or more", "flights": 235, "duty": "Also refund or re-routing, for every flight that ran beyond three hours", "clause": "19.6.1.1(b)" }
+  ]
+}

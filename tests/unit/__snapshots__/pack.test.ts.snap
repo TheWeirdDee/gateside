@@ -1,0 +1,162 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`letters in full > a 40-minute delay, nothing answered 1`] = `
+"Mon 21 Dec 2026
+
+To: The designated complaints officer, Ibom Air
+
+CLAIM UNDER PART 19, NIGERIA CIVIL AVIATION AUTHORITY REGULATIONS 2023
+Ibom Air, Uyo to Lagos, scheduled Mon 21 Dec 2026 at 10:00
+
+It was due to leave at 10:00. It left at 10:40, 40 min late.
+
+Part 19 puts these duties on you.
+
+1. Clause 19.6.1.1: the reason for the delay within 30 minutes after the scheduled departure time, that is by 10:30.
+
+What I ask.
+
+1. Reply in writing.
+
+Clause 19.19.1.1 says these obligations cannot be limited or waived by the contract of carriage.
+
+If this is not settled, I will complain to the Nigeria Civil Aviation Authority under clauses 19.22.1.1 and 19.24.1.3 and attach this letter.
+
+A"
+`;
+
+exports[`letters in full > a cancellation told at the gate, money back 1`] = `
+"Tue 22 Dec 2026
+
+To: The designated complaints officer, Arik Air
+
+CLAIM UNDER PART 19, NIGERIA CIVIL AVIATION AUTHORITY REGULATIONS 2023
+Arik Air, Lagos to Abuja, scheduled Tue 22 Dec 2026 at 09:00
+Booking reference: SAMPLE
+
+You cancelled it. I was told at 09:40 on Tue 22 Dec 2026. At 11:00 on Tue 22 Dec 2026 I was still waiting, 2 h after the scheduled departure.
+
+Part 19 puts these duties on you.
+
+1. Clause 19.17.1.2: a written notice setting out the procedures for compensation and assistance.
+2. Clause 19.7.1.1(a) and 19.6.1.1(a): after two hours, refreshments and two telephone calls, SMS or emails, as set out in 19.10.1.1(a) and 19.10.1.2. This applies from 11:00.
+3. Clause 19.7.1.1(b): reimbursement or re-routing as set out in 19.9.1.1.
+4. Clause 19.7.1.1(c): compensation under 19.8.1.1(a) of at least 25 per cent of the fare, because I was not told at least twenty-four hours before the scheduled time of departure. Clause 19.8.1.3 requires payment in cash, by bank transfer, bank order or cheque unless I sign for a voucher. 25 per cent of ₦306,000 is ₦76,500.
+5. Clause 19.7.1.3: if you rely on extraordinary circumstances, state them and the measures you took.
+6. Clause 19.7.1.2: an explanation of possible alternative transport.
+
+What I ask.
+
+1. Reimburse the unused part of my ticket, for which I paid ₦306,000, under 19.9.1.1(a). I did not pay in cash, so reimbursement is due within 14 days.
+2. Pay compensation of at least ₦76,500 under 19.8.1.1(a).
+3. Reply in writing to sample contact, not real.
+
+Clause 19.19.1.1 says these obligations cannot be limited or waived by the contract of carriage.
+
+If this is not settled, I will complain to the Nigeria Civil Aviation Authority under clauses 19.22.1.1 and 19.24.1.3 and attach this letter.
+
+Sample Passenger
+sample contact, not real"
+`;
+
+exports[`letters in full > the NCAA complaint, ready to file 1`] = `
+"COMPLAINT UNDER PART 19, NIGERIA CIVIL AVIATION AUTHORITY REGULATIONS 2023
+Clauses 19.22.1.1 and 19.24.1.3
+
+Airline: Air Peace
+Flight: Lagos to Enugu, scheduled Mon 21 Sep 2026 at 06:45
+Booking reference or ticket number: SAMPLE
+
+It was due to leave at 06:45. At about 06:50 on Mon 21 Sep 2026 I was told of a new time. The airline moved it to 16:50, 10 h 5 min later. At 16:50 on Mon 21 Sep 2026 I was still waiting, 10 h 5 min after the scheduled time.
+
+I wrote to the airline on Mon 21 Sep 2026. The matter is not resolved.
+
+The duties in Part 19 that applied:
+
+1. Clause 19.6.1.1: the reason for the delay within 30 minutes after the scheduled departure time, that is by 07:15.
+2. Clause 19.17.1.2: a written notice setting out the procedures for compensation and assistance.
+3. Clause 19.6.1.1(a): after two hours, refreshments and two telephone calls, SMS or emails, as set out in 19.10.1.1(a) and 19.10.1.2. This applies from 08:45.
+4. Clause 19.6.1.1(b): beyond three hours, reimbursement or re-routing as set out in 19.9.1.1. This applies after 09:45.
+
+NCAA's Part 19 text of April 2023 (Amendment 4) has clause 19.6.1.1(d): compensation under 19.8.1.1(a) when the expected departure is more than six hours after the time previously announced. The Gazette copy of 19 September 2023 does not print it. I ask the Authority to say whether it applies here.
+
+What I ask the Authority to do:
+
+1. Investigate this complaint under clause 19.25.1.1.
+2. Direct the airline to act on this request: Reimburse the full cost of the unused part of my ticket under 19.9.1.1(a).
+3. Make any directive for compensation or restitution it sees fit under clause 19.27.1.1(k).
+
+Attached under clause 19.24.1.4: my ticket.
+
+Sample Passenger
+sample contact, not real"
+`;
+
+exports[`letters in full > the sample as reported 1`] = `
+"Mon 21 Sep 2026
+
+To: The designated complaints officer, Air Peace
+
+CLAIM UNDER PART 19, NIGERIA CIVIL AVIATION AUTHORITY REGULATIONS 2023
+Air Peace, Lagos to Enugu, scheduled Mon 21 Sep 2026 at 06:45
+Booking reference: SAMPLE
+
+It was due to leave at 06:45. At about 06:50 on Mon 21 Sep 2026 I was told of a new time. You moved it to 16:50, 10 h 5 min later. At 06:50 on Mon 21 Sep 2026 I was still waiting, 5 min after the scheduled time.
+
+Part 19 puts these duties on you.
+
+1. Clause 19.6.1.1: the reason for the delay within 30 minutes after the scheduled departure time, that is by 07:15.
+
+If I am still waiting at these times, Part 19 also requires:
+
+1. Clause 19.17.1.2: a written notice setting out the procedures for compensation and assistance.
+2. Clause 19.6.1.1(a): after two hours, refreshments and two telephone calls, SMS or emails, as set out in 19.10.1.1(a) and 19.10.1.2. This applies from 08:45.
+3. Clause 19.6.1.1(b): beyond three hours, reimbursement or re-routing as set out in 19.9.1.1. This applies after 09:45.
+
+NCAA's Part 19 text of April 2023 (Amendment 4) has clause 19.6.1.1(d): compensation under 19.8.1.1(a) when the expected departure is more than six hours after the time previously announced. The Gazette copy of 19 September 2023 does not print it. Tell me whether you accept that it applies here. If you rely on extraordinary circumstances (19.6.1.2), state them and the measures you took.
+
+What I ask.
+
+1. If the flight has not left by 09:45: reimburse the full cost of the unused part of my ticket under 19.9.1.1(a).
+2. Reply in writing to sample contact, not real.
+
+Clause 19.19.1.1 says these obligations cannot be limited or waived by the contract of carriage.
+
+If this is not settled, I will complain to the Nigeria Civil Aviation Authority under clauses 19.22.1.1 and 19.24.1.3 and attach this letter.
+
+Sample Passenger
+sample contact, not real"
+`;
+
+exports[`letters in full > the sample stepped to the new time 1`] = `
+"Mon 21 Sep 2026
+
+To: The designated complaints officer, Air Peace
+
+CLAIM UNDER PART 19, NIGERIA CIVIL AVIATION AUTHORITY REGULATIONS 2023
+Air Peace, Lagos to Enugu, scheduled Mon 21 Sep 2026 at 06:45
+Booking reference: SAMPLE
+
+It was due to leave at 06:45. At about 06:50 on Mon 21 Sep 2026 I was told of a new time. You moved it to 16:50, 10 h 5 min later. At 16:50 on Mon 21 Sep 2026 I was still waiting, 10 h 5 min after the scheduled time.
+
+Part 19 puts these duties on you.
+
+1. Clause 19.6.1.1: the reason for the delay within 30 minutes after the scheduled departure time, that is by 07:15.
+2. Clause 19.17.1.2: a written notice setting out the procedures for compensation and assistance.
+3. Clause 19.6.1.1(a): after two hours, refreshments and two telephone calls, SMS or emails, as set out in 19.10.1.1(a) and 19.10.1.2. This applies from 08:45.
+4. Clause 19.6.1.1(b): beyond three hours, reimbursement or re-routing as set out in 19.9.1.1. This applies after 09:45.
+
+NCAA's Part 19 text of April 2023 (Amendment 4) has clause 19.6.1.1(d): compensation under 19.8.1.1(a) when the expected departure is more than six hours after the time previously announced. The Gazette copy of 19 September 2023 does not print it. Tell me whether you accept that it applies here. If you rely on extraordinary circumstances (19.6.1.2), state them and the measures you took.
+
+What I ask.
+
+1. Reimburse the full cost of the unused part of my ticket under 19.9.1.1(a).
+2. Reply in writing to sample contact, not real.
+
+Clause 19.19.1.1 says these obligations cannot be limited or waived by the contract of carriage.
+
+If this is not settled, I will complain to the Nigeria Civil Aviation Authority under clauses 19.22.1.1 and 19.24.1.3 and attach this letter.
+
+Sample Passenger
+sample contact, not real"
+`;

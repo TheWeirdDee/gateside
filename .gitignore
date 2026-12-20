@@ -1,0 +1,23 @@
+# Planning and source material
+internal/
+source/
+*PRD*
+Gateside - Zura.md
+film/
+
+# Local settings and state
+.env
+.env.*
+.dev.vars*
+.wrangler/
+.vercel/
+.claude/
+
+# Output
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+screenshots/
+*.log

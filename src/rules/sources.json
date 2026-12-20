@@ -1,0 +1,35 @@
+[
+  {
+    "id": "gazette",
+    "name": "Official Gazette No. 167",
+    "version": "19 September 2023",
+    "title": "Nigeria Civil Aviation Authority Regulations 2023, Part 19, Consumer Protection",
+    "url": "https://ncaa.gov.ng/media/idpf5g44/nigcars-part-19-consumer-protection.pdf",
+    "pages": "B 3901 to B 3930",
+    "retrieved": "2026-12-20",
+    "sha256": "6f492c5d2c75388e082a8174f11d510de7e5a64feadc5e15788c0a1533ee2c7b",
+    "sixHours": "Does not print 19.6.1.1(d) or 19.6.1.2. Page B 3914 goes from 19.6.1.1(c) to 19.6.3.3."
+  },
+  {
+    "id": "april",
+    "name": "NCAA text of April 2023",
+    "version": "Amendment 4, April 2023",
+    "title": "Nigeria Civil Aviation Regulations, Part 19, Consumer Protection",
+    "url": "https://ncaa.gov.ng/media/co1nbi24/nig-cars-part-19-consumer-protection.pdf",
+    "pages": "19-6 to 19-7",
+    "retrieved": "2026-12-20",
+    "sha256": "8b793820bb75735cf6cebd9b92908f9304f518ebeaa13167bfad4a0cdb7bca37",
+    "sixHours": "Prints both. Over six hours brings compensation under 19.8.1.1(a), unless the airline proves extraordinary circumstances."
+  },
+  {
+    "id": "compliance",
+    "name": "NCAA statement of compliance",
+    "version": "No date printed",
+    "title": "Statement of Compliance, Part 19",
+    "url": "https://ncaa.gov.ng/media/rwgp0f2z/soc-nig-cars-part-19.pdf",
+    "pages": "9",
+    "retrieved": "2026-12-20",
+    "sha256": "8942e129024e2148b419583e4b82c101aca328b9eb5f7c26b8471aedc425737c",
+    "sixHours": "Prints both, in the same words as the April 2023 text."
+  }
+]

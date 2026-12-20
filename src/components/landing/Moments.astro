@@ -1,0 +1,83 @@
+---
+import { evaluate, type Facts } from '../../rules/engine';
+import { at } from '../../lib/time';
+
+const day = '2026-12-21';
+const base: Facts = {
+  event: 'delay',
+  airline: '',
+  from: 'Lagos',
+  to: 'Abuja',
+  scheduled: at(day, '10:00'),
+  status: 'waiting',
+  airportClosed: false,
+  payment: 'not_sure',
+};
+const moments = [
+  {
+    title: 'You are still at the gate',
+    text: 'See what has started and the minute the next item begins. Keep the page open and it keeps time.',
+    setup: 'Scheduled 10:00. It is 12:05.',
+    facts: base,
+    now: at(day, '12:05'),
+  },
+  {
+    title: 'You left hours late',
+    text: 'The wait ends when the flight leaves. Gateside lists what fell due and asks what you were given.',
+    setup: 'Scheduled 10:00. Left at 14:20.',
+    facts: { ...base, status: 'left', leftAt: at(day, '14:20'), travelled: 'yes' } as Facts,
+    now: at(day, '18:00'),
+  },
+  {
+    title: 'It was cancelled',
+    text: 'When you were told matters. Add your fare to see the refund and compensation as two separate amounts.',
+    setup: 'Told two hours before. Fare ₦85,000.',
+    facts: { ...base, event: 'cancellation', status: undefined, toldAt: at(day, '08:00'), wait: 'none', fareKobo: 8_500_000 } as Facts,
+    now: at(day, '08:30'),
+  },
+].map((m) => ({ ...m, r: evaluate(m.facts, m.now) }));
+---
+
+<section class="wrap split moments" data-auto="7000">
+  <div class="stack">
+    <h2 class="h reveal">At the gate, or long after.</h2>
+    <ul class="acc">
+      {
+        moments.map((m, i) => (
+          <li>
+            <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'}>
+              <strong>{m.title}</strong>
+              <span class="grey">{m.text}</span>
+              <span class="bar-fill" aria-hidden="true" />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="small grey">Worked examples, not real flights. <button type="button" class="pause" data-pause>Pause</button></p>
+  </div>
+  <div class="moment-stage">
+    {
+      moments.map((m, i) => (
+        <article data-panel class={i === 0 ? 'on' : undefined} aria-label={`Example: ${m.title}`}>
+          <p class="small grey">Example. {m.setup}</p>
+          <p class="mini-clock">{m.r.clock}</p>
+          <ul>
+            {m.r.cards.map((c) => (
+              <li class={c.state}>
+                <span>{c.text}</span>
+                <span class="mono small">{c.when ?? c.clauses[0]}</span>
+              </li>
+            ))}
+          </ul>
+          {m.r.money.map((x) => (
+            <p class="mini-money">
+              <span>{x.kind === 'refund' ? 'Refund' : 'Compensation'}</span>
+              <span class="mono">{x.text}</span>
+            </p>
+          ))}
+        </article>
+      ))
+    }
+  </div>
+</section>

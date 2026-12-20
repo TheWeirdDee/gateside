@@ -1,0 +1,17 @@
+---
+const faq = [
+  ['Does the airline have to pay me for a long delay?', 'It depends on facts and on which NCAA text applies. Waiting can bring refreshments, a hotel at night, and after three hours a choice of refund or another flight. Over six hours, the texts differ on compensation, and Gateside shows you both.'],
+  ['Is Gateside a law firm, or part of NCAA?', 'Neither. It is an independent tool that quotes the rules and helps you write. The airline or NCAA can take a different view.'],
+  ['Does it send anything for me?', 'No. You read the letter and send it yourself. You also file the complaint yourself, on the NCAA portal.'],
+  ['What happens to my name and fare?', 'They stay in your browser and are never uploaded. If you add an anonymous report to a flight page, only your answers go up, and they are deleted 30 days after your last change.'],
+  ['Which flights does it cover?', 'Flights within Nigeria. International flights have separate rules that the Gazette copy does not fully print.'],
+  ['What if the airline says it could not be helped?', 'For compensation, the airline must prove extraordinary circumstances it could not have avoided. Part 19 does not extend that to refreshments, a hotel or a refund.'],
+];
+---
+
+<section class="wrap split faq" id="faq">
+  <h2 class="h reveal">Questions passengers ask</h2>
+  <div>
+    {faq.map(([q, a]) => <details class="more"><summary>{q}</summary><p class="grey">{a}</p></details>)}
+  </div>
+</section>

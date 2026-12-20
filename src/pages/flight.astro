@@ -1,0 +1,11 @@
+---
+import App from '../components/app/App';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Shared flight page | Gateside">
+  <main class="app">
+    <App client:load start="flight" />
+    <noscript><p>This screen works out the clauses on your phone and needs JavaScript. The clauses themselves are on the <a href="/rules">rules page</a>.</p></noscript>
+  </main>
+</Page>

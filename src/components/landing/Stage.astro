@@ -1,0 +1,46 @@
+---
+const steps = [
+  { id: 'form', title: 'Say what happened', text: 'Delayed or cancelled, the airline, the route and the time.' },
+  { id: 'result', title: 'See what applies', text: 'Each item shows when it began, or that it has not begun.' },
+  { id: 'letter', title: 'Send the letter', text: 'Built from your facts. Edit it, then copy, email or print.' },
+  { id: 'refund', title: 'Keep the date', text: 'Asked for a refund? Put day 14 in your calendar.' },
+];
+---
+
+<section class="wrap stage-wrap" id="how" data-auto="6000">
+  <h2 class="hidden-text">How it works</h2>
+  <div class="stage reveal">
+    {
+      steps.map((s, i) => (
+        <figure data-panel hidden={false} class={i === 0 ? 'on' : undefined}>
+          <picture>
+            <source media="(max-width: 767px)" srcset={`/landing/${s.id}-phone.webp`} width="824" height="1100" />
+            <img
+              src={`/landing/${s.id}.webp`}
+              width="2400"
+              height="1400"
+              alt={`Gateside's screen: ${s.title.toLowerCase()}.`}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          </picture>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="stage-tabs">
+    {
+      steps.map((s, i) => (
+        <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="bar-fill" aria-hidden="true" />
+          <span class="mono small">{i + 1}</span>
+          <strong>{s.title}</strong>
+          <span class="small grey">{s.text}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="stage-note small grey">
+    Real screens, using a reported delay with sample details.
+    <button type="button" class="pause" data-pause>Pause</button>
+  </p>
+</section>

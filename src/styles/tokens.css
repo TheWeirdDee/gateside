@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5f5f4;
+  --paper: #0b0b0d;
+  --panel: #141417;
+  --raised: #1c1c20;
+  --grey-700: #a5a5ad;
+  --grey-500: #73737c;
+  --grey-300: #2b2b31;
+  --grey-100: #1c1c20;
+  --signal: #ffb000;
+  --on-signal: #17120a;
+  --round: 12px;
+  --sans: 'IBM Plex Sans', system-ui, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --gutter: 20px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+  }
+}
