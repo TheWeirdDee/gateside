@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2, 20 December 2026
+
+- A press report that does not show its flight was domestic is no longer run under domestic rules. Six reports are assessed and four are incomplete.
+- Waits worked out from approximate times are labelled as estimates.
+- The sample names its flight, P47100, and records the 25% ticket discount reported afterwards, which is not a cash payment.
+- A new logo: a gate with the light on inside.
+- The press reports were reviewed with ChatGPT's assistance and approved for inclusion by the builder.
+
 ## 1.2.1, 20 December 2026
 
 - A shared page gives up on a request after 10 seconds. If a report may not have been saved, it says so.

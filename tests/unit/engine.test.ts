@@ -11,7 +11,7 @@ import {
   type State,
 } from '../../src/rules/engine';
 import { clauses, findClause, sources } from '../../src/rules/clauses';
-import { matches, runRow, type PressRow } from '../../src/data/press';
+import { matches, runRow, waited, type PressRow } from '../../src/data/press';
 import { fromQuery, toQuery } from '../../src/lib/link';
 import { at } from '../../src/lib/time';
 import { asReported, checkpoints, sampleClock, sampleFacts } from '../../src/data/sample';
@@ -358,6 +358,21 @@ const press = (JSON.parse(readFileSync('evidence/press-run.json', 'utf8')) as { 
 test.each(press)('press report $id gives the answer worked out by hand', (row) =>
   expect(matches({ ...row, output: runRow(row) })).toBe(true),
 );
+
+test('a flight not shown to be domestic is never run under the domestic rules', () => {
+  const known = press.find((r) => r.id === 7)!;
+  expect(runRow(known)).not.toBeNull();
+  expect(runRow({ ...known, domestic: false })).toBeNull();
+  expect(runRow({ ...known, to: null })).toBeNull();
+  for (const r of press.filter((x) => !x.domestic))
+    expect([r.id, r.basis, r.input, r.output]).toEqual([r.id, 'incomplete', null, null]);
+  expect(press.filter((r) => r.output).length).toBe(6);
+});
+
+test('a wait worked out from approximate times is never shown as exact', () => {
+  for (const r of press.filter((x) => x.basis === 'observed'))
+    expect([r.id, waited(r)]).toEqual([r.id, expect.stringMatching(/^About /)]);
+});
 
 test('over thousands of flights, nothing unknown turns into a fact', () => {
   const pick = <T>(list: readonly T[], n: number) => list[n % list.length]!;

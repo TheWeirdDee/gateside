@@ -37,6 +37,10 @@ export interface PressRow {
   /** observed: someone is reported waiting at a known time. announced: only a new time is known. */
   basis: 'observed' | 'announced' | 'incomplete';
   reported: string;
+  /** Why the wait is approximate, when the report gives no exact minute. */
+  estimate?: string;
+  /** What was reported afterwards. It never goes into the engine. */
+  followUp?: string;
   sources: { name: string; url: string }[];
   input: PressInput | null;
   notStated: string[];
@@ -45,10 +49,12 @@ export interface PressRow {
   output?: (Outcome & { waited: string; announced: string | null; rulepack: string }) | null;
 }
 
-/** Runs one report through the engine. No rule turns on the date, so an unstated one changes nothing. */
+/**
+ * Runs one report through the engine. The rules are domestic, so a flight not shown to be domestic is never run. No rule turns on the date, so an unstated one changes nothing.
+ */
 export function runRow(row: PressRow): NonNullable<PressRow['output']> | null {
   const i = row.input;
-  if (!i) return null;
+  if (!i || !row.domestic || !row.from || !row.to) return null;
   const day = row.date ?? '2026-09-01';
   const when = (s: string): Minute => {
     const next = s.startsWith('+1 ');
@@ -88,6 +94,10 @@ export function runRow(row: PressRow): NonNullable<PressRow['output']> | null {
     rulepack: RULEPACK,
   };
 }
+
+/** An approximate wait is never shown as an exact one. */
+export const waited = (row: PressRow) =>
+  row.output ? `${row.estimate ? 'About ' : ''}${row.output.waited}` : 'Not run';
 
 const key = (o: Outcome) =>
   JSON.stringify([o.now, o.ahead, o.past, o.check].map((l) => [...l].sort()).concat([[String(o.differs)] as never]));

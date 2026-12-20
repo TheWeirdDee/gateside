@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import '../styles/text.css';
 import { Icon } from '../components/art/Icon';
 import { august, basisText, build, clauseCount, n, press, pressCount, tests } from '../data/evidence';
+import { waited } from '../data/press';
 import { RULEPACK } from '../rules/engine';
 import { sources } from '../rules/clauses';
 
@@ -60,9 +61,9 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
     <section id="press">
       <h2 class="section-title">The press run</h2>
       <p class="prose">
-        {pressCount.all} disruptions reported in 2026. In {pressCount.observed}, the report has someone waiting at a known time. In {pressCount.announced}, only a new time is known, so nothing is shown as begun. In {pressCount.incomplete}, too little is stated to run. The expected answers were written by hand from the clauses, and the run fails if the engine disagrees. The reports say what a newspaper printed. They do not prove a breach.
+        {pressCount.all} disruptions reported in 2026. In {pressCount.observed}, the report has someone waiting at a known time. In {pressCount.announced}, only a new time is known, so nothing is shown as begun. In {pressCount.incomplete}, too little is stated to run, or nothing shows the flight was domestic. The expected answers were written by hand from the clauses, and the run fails if the engine disagrees. The reports say what a newspaper printed. They do not prove a breach.
       </p>
-      {!press.readByOwner && <p class="small grey prose">The sources were opened on {press.sourcesOpened} by the coding assistant. The builder has not yet signed off each row.</p>}
+      <p class="small grey prose">Reviewed with ChatGPT's assistance and approved for inclusion by the builder on 20 December 2026. Approval covers the limits shown in each row. It does not mean the builder opened every source.</p>
       <div class="folds">
         {press.rows.map((r, i) => (
           <details class="more boxed" open={i === 0}>
@@ -74,13 +75,13 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
             </summary>
             <dl class="pairs">
               <dt>The report</dt>
-              <dd>{r.reported} {r.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noreferrer">{x.name}</a></>)}{!r.domestic && <span class="grey"> Not shown to be domestic.</span>}{r.dateNote && <span class="grey"> Date: {r.dateNote}.</span>}</dd>
+              <dd>{r.reported} {r.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noreferrer">{x.name}</a></>)}{r.dateNote && <span class="grey"> Date: {r.dateNote}.</span>}</dd>
               <dt>The engine</dt>
               <dd>
-                {!r.output && 'Not run. Too little is stated.'}
+                {!r.output && (r.domestic ? 'Not run. Too little is stated.' : 'Not run. The destination is not stated, so the flight is not shown to be domestic.')}
                 {r.output && (
                   <ul class="lines">
-                    <li>Waited: <span class="mono">{r.output.waited}</span></li>
+                    <li>Waited: <span class="mono">{waited(r)}</span>{r.estimate && <span class="grey"> {r.estimate}</span>}</li>
                     {r.output.announced && <li>Announced change: <span class="mono">{r.output.announced}</span></li>}
                     {r.output.now.length > 0 && <li>Applied: {list(r.output.now)}</li>}
                     {r.output.past.length > 0 && <li>Fell due: {list(r.output.past)}</li>}
@@ -90,6 +91,7 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
                   </ul>
                 )}
               </dd>
+              {r.followUp && <><dt>Afterwards</dt><dd>{r.followUp}</dd></>}
               <dt>Not stated</dt>
               <dd>{r.notStated.join('; ')}</dd>
             </dl>

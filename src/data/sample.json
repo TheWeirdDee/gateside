@@ -7,7 +7,7 @@
   "newTime": "2026-09-21 16:50",
   "toldAt": "2026-09-21 06:50",
   "observed": "2026-09-21 06:50",
-  "inferred": ["date", "toldAt"],
+  "inferred": ["toldAt"],
   "sources": [
     {
       "name": "Daily Trust, 22 Sep 2026",
@@ -16,7 +16,17 @@
     {
       "name": "Channels TV, 22 Sep 2026",
       "url": "https://www.channelstv.com/2026/09/22/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+    },
+    {
+      "name": "Premium Times, 24 Sep 2026",
+      "url": "https://www.premiumtimesng.com/news/more-news/912193-air-peace-offers-25-per-cent-ticket-discount-to-passengers-over-aborted-lagos-enugu-flight.html"
+    },
+    {
+      "name": "Legit.ng, 24 Sep 2026",
+      "url": "https://www.legit.ng/business-economy/industry/1732673-air-peace-offers-25-ticket-discount-ncaa-orders-compensation-lagos-enugu-delay/"
     }
   ],
-  "ncaa": "NCAA's preliminary finding was that the airline sent the wrong notification. It directed the airline to compensate the passengers. The reports give no amount and no payment."
+  "ncaa": "NCAA's preliminary finding was that the airline sent the wrong notification. It directed the airline to compensate the passengers. The reports give no amount and no payment.",
+  "flight": "P47100",
+  "offer": "On 24 September 2026, Premium Times and Legit.ng reported that Air Peace offered affected passengers 25% off a future one-way domestic ticket, excluding taxes. That is a ticket discount, not a cash payment. Gateside had no part in it, and it does not settle which NCAA text applies over six hours."
 }

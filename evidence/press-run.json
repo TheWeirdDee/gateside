@@ -1,18 +1,24 @@
 {
   "sourcesOpened": "2026-12-20",
-  "readByOwner": false,
+  "review": {
+    "on": "2026-12-20",
+    "assistedBy": "ChatGPT",
+    "approvedByOwner": true,
+    "readByOwner": false
+  },
   "rows": [
     {
       "id": 1,
       "date": "2026-09-21",
-      "dateNote": "inferred from \"Monday\"",
-      "flight": null,
+      "dateNote": "",
+      "flight": "P47100",
       "airline": "Air Peace",
       "from": "Lagos",
       "to": "Enugu",
       "domestic": true,
       "basis": "observed",
       "reported": "Scheduled 6:45am and moved to 4:50pm. Passengers were told about an hour after one of them arrived at about 5:50am.",
+      "estimate": "The 5 minutes is an estimate. It rests on an arrival at about 5:50am and news \"about an hour\" later.",
       "sources": [
         {
           "name": "Daily Trust, 22 Sep 2026",
@@ -21,6 +27,14 @@
         {
           "name": "Channels TV, 22 Sep 2026",
           "url": "https://www.channelstv.com/2026/09/22/ncaa-directs-air-peace-to-compensate-passengers-over-delayed-flight/"
+        },
+        {
+          "name": "Premium Times, 24 Sep 2026",
+          "url": "https://www.premiumtimesng.com/news/more-news/912193-air-peace-offers-25-per-cent-ticket-discount-to-passengers-over-aborted-lagos-enugu-flight.html"
+        },
+        {
+          "name": "Legit.ng, 24 Sep 2026",
+          "url": "https://www.legit.ng/business-economy/industry/1732673-air-peace-offers-25-ticket-discount-ncaa-orders-compensation-lagos-enugu-delay/"
         }
       ],
       "input": {
@@ -34,11 +48,10 @@
         "asOf": "06:50"
       },
       "notStated": [
-        "flight number",
         "actual departure",
         "refreshments",
         "refund offered",
-        "compensation amount"
+        "any cash compensation"
       ],
       "expected": {
         "now": [
@@ -72,7 +85,8 @@
         ],
         "differs": true,
         "rulepack": "2026-12-20.2"
-      }
+      },
+      "followUp": "On 24 September 2026, Premium Times and Legit.ng reported that Air Peace offered affected passengers 25% off a future one-way domestic ticket, excluding taxes. That is a ticket discount, not a cash payment. Gateside had no part in it, and it does not settle which NCAA text applies over six hours."
     },
     {
       "id": 2,
@@ -85,10 +99,15 @@
       "domestic": true,
       "basis": "observed",
       "reported": "Scheduled 9am. At about 12:09pm passengers were told of a new time, 12:55pm. Some left only after 3pm.",
+      "estimate": "Measured to about 12:09pm, when passengers were told of the new time. Some waited longer.",
       "sources": [
         {
           "name": "Within Nigeria, 11 Nov 2026",
           "url": "https://www.withinnigeria.com/2026/11/11/inside-nigerias-flight-delay-crisis-why-grounded-aircraft-leave-passengers-stranded/"
+        },
+        {
+          "name": "Premium Times, 23 May 2026",
+          "url": "https://www.premiumtimesng.com/news/top-news/882087-journalists-other-passengers-stranded-for-hours-in-abuja-over-united-nigeria-airlines-air-peace-delays.html"
         }
       ],
       "input": {
@@ -150,6 +169,7 @@
       "domestic": true,
       "basis": "observed",
       "reported": "Scheduled 3pm. Told at around 12am of a 5am departure, which came at almost 9am. A traveller says no refreshments or hotel were given, and that some had first booked 10am.",
+      "estimate": "The 18 hours is approximate. The departure is given only as \"almost 9am\" the next day.",
       "sources": [
         {
           "name": "ConsumerConnect, 11 Oct 2026",
@@ -330,7 +350,7 @@
       "from": "Lagos",
       "to": null,
       "domestic": false,
-      "basis": "observed",
+      "basis": "incomplete",
       "reported": "Scheduled 5:30pm, moved to 8pm, then delayed again. Cancelled around midnight, after about six and a half hours. The passenger says no water was given.",
       "sources": [
         {
@@ -342,53 +362,14 @@
           "url": "https://www.thetraveler.org/air-peace-delay-leaves-passengers-stranded-overnight-in-lagos/"
         }
       ],
-      "input": {
-        "event": "cancellation",
-        "scheduled": "17:30",
-        "toldAt": "+1 00:00",
-        "toldApprox": true,
-        "wait": "ended",
-        "seenAt": "+1 00:00",
-        "asOf": "+1 00:00"
-      },
+      "input": null,
       "notStated": [
         "destination, so whether the flight was domestic",
         "exact date",
         "refund offered"
       ],
-      "expected": {
-        "now": [
-          "c_refund_or_reroute",
-          "c_compensation",
-          "c_explanation",
-          "c_notice"
-        ],
-        "ahead": [],
-        "past": [
-          "refreshments",
-          "hotel"
-        ],
-        "check": [],
-        "differs": false
-      },
-      "output": {
-        "waited": "6 h 30 min",
-        "announced": null,
-        "now": [
-          "c_refund_or_reroute",
-          "c_compensation",
-          "c_explanation",
-          "c_notice"
-        ],
-        "ahead": [],
-        "past": [
-          "refreshments",
-          "hotel"
-        ],
-        "check": [],
-        "differs": false,
-        "rulepack": "2026-12-20.2"
-      }
+      "expected": null,
+      "output": null
     },
     {
       "id": 7,
@@ -401,6 +382,7 @@
       "domestic": true,
       "basis": "observed",
       "reported": "Scheduled 9:55am. Announced as delayed at 3:30pm. Cancelled by 6pm. The report says no food voucher or hotel was offered.",
+      "estimate": "Measured to 6pm. The report says only that the flight was cancelled \"by 6pm\".",
       "sources": [
         {
           "name": "Aviation Metric, 24 Sep 2026",

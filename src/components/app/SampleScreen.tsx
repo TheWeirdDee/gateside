@@ -85,17 +85,18 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
         <details className="more" open={sources} onToggle={(e) => setSources(e.currentTarget.open)}>
           <summary>Where this comes from</summary>
           <ul className="lines small grey">
-            <li>Passengers were told at about 06:50, worked out from the reports.</li>
             <li>
-              Monday 21 September 2026 is inferred: the report says "Monday" and came out on Tuesday 22 September. No
-              flight number is given.
+              Passengers were told at about 06:50, worked out from the reports. The 5-minute wait is an estimate based
+              on that.
             </li>
+            <li>Flight {sample.flight}, on Monday 21 September 2026.</li>
             <li>{sample.ncaa}</li>
+            <li>{sample.offer}</li>
             <li>
               Sources:{' '}
               {sample.sources.map((x, i) => (
                 <span key={x.url}>
-                  {i > 0 && ' and '}
+                  {i > 0 && ', '}
                   <a href={x.url} target="_blank" rel="noreferrer">
                     {x.name}
                   </a>

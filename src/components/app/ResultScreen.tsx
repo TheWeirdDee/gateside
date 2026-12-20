@@ -19,7 +19,7 @@ export const SampleLabel = ({ facts }: { facts: Facts }) => (
     <strong>{asReported(facts) ? sample.label : 'Illustration, not what was reported'}</strong>
     <span>
       {asReported(facts)
-        ? 'As it stood at about 06:50. Not a live flight. Date inferred.'
+        ? 'As it stood at about 06:50, so the 5-minute wait is an estimate. Not a live flight.'
         : 'Built on a reported flight, with details changed to show the rules. Nobody reported this.'}{' '}
       <a href={sample.sources[0]!.url} target="_blank" rel="noreferrer">
         {sample.sources[0]!.name}

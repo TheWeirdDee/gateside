@@ -6,10 +6,12 @@ import { matches, runRow, type PressRow } from './press';
 const read = (name: string) => (existsSync(`evidence/${name}`) ? readFileSync(`evidence/${name}`, 'utf8') : null);
 const json = <T>(name: string) => JSON.parse(read(name) ?? 'null') as T | null;
 
-const run = json<{ sourcesOpened: string; readByOwner: boolean; rows: PressRow[] }>('press-run.json')!;
+const run = json<{ sourcesOpened: string; rows: PressRow[] }>('press-run.json')!;
 for (const row of run.rows)
   if (row.output === undefined || !matches(row) || JSON.stringify(row.output) !== JSON.stringify(runRow(row)))
     throw new Error(`Press row ${row.id} does not match. Run npm run press-run.`);
+for (const row of run.rows)
+  if (row.basis !== 'incomplete' && !row.domestic) throw new Error(`Press row ${row.id} is not shown to be domestic.`);
 export const press = run;
 const basis = (b: PressRow['basis']) => run.rows.filter((r) => r.basis === b).length;
 export const pressCount = {

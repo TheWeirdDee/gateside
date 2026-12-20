@@ -116,9 +116,9 @@ Checked on 20 December 2026.
 | What | Result | Record |
 |---|---|---|
 | Quotations against the printed page | 44 of 44 match | [clause-check.md](evidence/clause-check.md) |
-| Unit and Worker tests | 210 pass | [test-count.json](evidence/test-count.json) |
+| Unit and Worker tests | 212 pass | [test-count.json](evidence/test-count.json) |
 | Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 107 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
-| Press reports run through the engine | 10 reports: 5 with a wait, 2 with only a new time, 3 with too little to run | [press-run.json](evidence/press-run.json) |
+| Press reports run through the engine | 10 reports. 6 assessed: 4 with a wait, 2 with only a new time. 4 incomplete: 3 say too little, 1 is not shown to be domestic | [press-run.json](evidence/press-run.json) |
 | Shared reports on the live sites | One browser on each host saw both sample reports, then both were removed | Run by hand |
 | Local Worker and D1 integration | Two browsers add, update, reload and remove reports without API mocks | [reports.spec.ts](tests/integration/reports.spec.ts) |
 
@@ -126,7 +126,7 @@ Checked on 20 December 2026.
 
 - No external usability testing has been done. Nobody outside the project has been watched using it.
 - Safari, Firefox and real phones have not been tested, nor has the calendar file in a phone's own calendar app.
-- The builder has not signed off each press report row. The coding assistant opened the sources.
+- Nobody has confirmed the press reports beyond reading them. They were reviewed with ChatGPT's assistance and approved for inclusion by the builder on 20 December 2026. That does not mean the builder opened every source.
 - No airline or NCAA reply to a letter or complaint has been seen.
 
 ## Privacy
