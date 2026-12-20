@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
 export const YESNO = ['yes', 'no', 'not_sure'] as const;
+// Zod would otherwise test for eval, which the page's security policy refuses.
+z.config({ jitless: true });
+
 export const STATUSES = ['waiting', 'new_time', 'left', 'cancelled'] as const;
 export const TOLD_VIA = ['sms', 'email', 'announcement', 'counter', 'nobody'] as const;
 export const YESNO_KEYS = ['reason30', 'notice', 'refreshments', 'offered', 'hotel'] as const;
