@@ -100,17 +100,19 @@ describe('a draft says only what the passenger confirmed', () => {
         /confirmed booking|checked in/,
       );
     expect(letter({ ...short, booking: 'yes', checkedIn: 'yes' }, sampleD, shortNow)).toContain(
-      'I had a confirmed booking on this flight. I checked in on time.',
+      'I held a confirmed booking on this flight and checked in on time.',
     );
   });
   test('an announced time is never written as a wait', () => {
     const t = letter(sampleFacts, sampleD, sampleClock);
-    expect(t).toContain('At 06:50 on Mon 21 Sep 2026 I was still waiting, 5 min after the scheduled time.');
-    expect(t).toContain('If I am still waiting at these times, Part 19 also requires:');
-    expect(t).toContain('If the flight has not left by 09:45: reimburse');
+    expect(t).toContain('As at 06:50 WAT, I am still waiting, 5 minutes after the scheduled departure time.');
+    expect(t).toContain(
+      'I was informed of a new departure time of 16:50 WAT, 10 hours 5 minutes later than scheduled.',
+    );
+    expect(t).toContain('under Clause 19.9.1.1(a), if the flight has not departed by 09:45 WAT.');
   });
   test('no choice made, nothing asked for', () =>
-    expect(letter(full, { ...sampleD, want: '' }, full.seenAt)).not.toMatch(/Reimburse|Re-route/));
+    expect(letter(full, { ...sampleD, want: '' }, full.seenAt)).not.toMatch(/Reimburse|Re-route me/));
   test('a refund and another flight are never asked for together', () => {
     for (const t of everyText()) expect(/\. Reimburse/.test(t) && /Re-route me/.test(t)).toBe(false);
   });
@@ -120,7 +122,7 @@ describe('a draft says only what the passenger confirmed', () => {
   });
   test('the six-hour clause is asked about, never claimed', () => {
     const t = letter({ ...full, fareKobo: 8_500_000 }, sampleD, full.seenAt);
-    expect(t).toContain('Tell me whether you accept that it applies here.');
+    expect(t).toContain('State whether it accepts that Clause 19.6.1.1(d) applies to this delay');
     expect(t).not.toContain('Pay compensation');
   });
 });
@@ -140,12 +142,12 @@ describe('the complaint waits for the airline', () => {
     expect(complaint(cancelled, d(over), cancelNow).startsWith('DRAFT. NOT READY TO FILE.')).toBe(!ready);
   });
   test('an unsent letter is not described as sent', () => {
-    expect(complaint(cancelled, d({}), cancelNow)).not.toContain('I wrote to the airline on');
-    expect(complaint(cancelled, d({}), cancelNow)).not.toContain('Attached');
+    expect(complaint(cancelled, d({}), cancelNow)).not.toContain('I wrote to Arik Air on');
+    expect(complaint(cancelled, d({}), cancelNow)).not.toContain('I enclose');
   });
   test('only ticked documents are listed', () =>
     expect(complaint(cancelled, d({}), cancelNow, ['my ticket'])).toContain(
-      'Attached under clause 19.24.1.4: my ticket.',
+      'As Clause 19.24.1.4 requires, I enclose my ticket.',
     ));
 });
 
@@ -186,6 +188,6 @@ test('the hotel sentence separates the room from the ride', () => {
   const now = at('2026-12-21', '23:00');
   expect(card(evaluate(f, now), 'hotel')?.state).toBe('now');
   expect(letter(f, { ...sampleD, gotHotel: 'yes', gotTransport: 'no' }, now)).toContain(
-    'I was offered a hotel. I was offered no transport.',
+    'I was offered a hotel. I was not offered transport to one.',
   );
 });

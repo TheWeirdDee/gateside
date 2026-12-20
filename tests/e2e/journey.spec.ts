@@ -49,7 +49,7 @@ test('two tabs never share a flight', async ({ context }) => {
 
   await a.bringToFront();
   await context.clock.runFor(130_000);
-  await expect(letter(a)).toHaveValue(/Ibom Air, Lagos to Abuja[^]*73,911[^]*First Person/);
+  await expect(letter(a)).toHaveValue(/Ibom Air flight from Lagos to Abuja[^]*73,911[^]*First Person/);
   await expect(letter(a)).not.toHaveValue(/Air Peace|Enugu|85,000|Second/);
   await a.getByRole('tab', { name: 'NCAA complaint' }).click();
   await expect(a.getByTestId('complaint')).toHaveValue(/Airline: Ibom Air/);
@@ -63,7 +63,7 @@ test('two tabs never share a flight', async ({ context }) => {
   await tap(b, 'Write my letter');
   await expect(letter(b)).toHaveValue(/^SAMPLE/);
   await context.clock.runFor(70_000);
-  await expect(letter(a)).toHaveValue(/Ibom Air, Lagos to Abuja/);
+  await expect(letter(a)).toHaveValue(/Ibom Air flight from Lagos to Abuja/);
   await expect(letter(a)).not.toHaveValue(/SAMPLE/);
 });
 
@@ -182,7 +182,7 @@ test('edits outlive changed answers until a new draft is asked for', async ({ pa
   await tap(page, 'Replace with a new draft');
   await tap(page, 'Replace');
   await expect(page.getByRole('link', { name: "Open NCAA's portal" })).toBeVisible();
-  await expect(page.getByTestId('complaint')).toHaveValue(/^COMPLAINT UNDER PART 19/);
+  await expect(page.getByTestId('complaint')).toHaveValue(/Subject: Passenger Complaint against Ibom Air/);
   await page.getByRole('tab', { name: 'Airline letter' }).click();
   await expect(letter(page)).toHaveValue('My letter.');
 
@@ -222,7 +222,7 @@ test('it works when the browser refuses storage', async ({ page }) => {
       };
   });
   await claim(page, A, 'Test Person');
-  await expect(letter(page)).toHaveValue(/Ibom Air, Lagos to Abuja/);
+  await expect(letter(page)).toHaveValue(/Ibom Air flight from Lagos to Abuja/);
   await page.goBack();
   await page.goBack();
   await page.goBack();

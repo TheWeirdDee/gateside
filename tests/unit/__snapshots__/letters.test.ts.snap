@@ -1,0 +1,185 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`1. left 14 minutes late, and no word on whether a reason was given 1`] = `
+"Sunday, 20 December 2026
+
+The Designated Complaints Officer
+Ibom Air
+
+Subject: Request for Explanation of Flight Delay: Calabar to Ilorin, 14 December 2026
+
+Dear Complaints Officer,
+
+I am writing about my Ibom Air flight from Calabar to Ilorin on Monday, 14 December 2026, to request a written explanation for the delay.
+
+The flight was scheduled to depart at 06:06 WAT but departed at 06:20 WAT, a delay of 14 minutes.
+
+I refer to Part 19 (Consumer Protection) of the Nigeria Civil Aviation Authority Regulations 2023. Clause 19.6.1.1 provides that, where an airline reasonably expects a domestic flight to be delayed, it shall give passengers the reason within 30 minutes after the scheduled departure time. For this flight, that was by 06:36 WAT.
+
+I would be grateful if Ibom Air would:
+
+1. Provide a written explanation for the delay.
+2. Confirm whether, and when, the reason for the delay was communicated to passengers.
+
+Please send your written response to person@example.test.
+
+Should this matter remain unresolved, I may refer it to the Nigeria Civil Aviation Authority under Clauses 19.22.1.1 and 19.24.1.3.
+
+Thank you for your attention to this matter.
+
+Yours faithfully,
+
+Test Person
+person@example.test"
+`;
+
+exports[`5. over three hours, refund asked for 1`] = `
+"Sunday, 20 December 2026
+
+The Designated Complaints Officer
+Ibom Air
+
+Subject: Request for Refund after Flight Delay: Calabar to Ilorin, 14 December 2026
+Booking reference: ABC123
+Flight number: XX 101
+
+Dear Complaints Officer,
+
+I am writing about my Ibom Air flight from Calabar to Ilorin on Monday, 14 December 2026, to request a refund.
+
+I held a confirmed booking on this flight and checked in on time. The flight was scheduled to depart at 06:06 WAT but departed at 10:00 WAT, a delay of 3 hours 54 minutes. I did not travel on it.
+
+I refer to the following points under Part 19 (Consumer Protection) of the Nigeria Civil Aviation Authority Regulations 2023.
+
+1. As the delay went beyond three hours, Clause 19.6.1.1(b) gives me the choice of reimbursement or re-routing set out in Clause 19.9.1.1.
+2. Clause 19.6.1.1 provides that, where an airline reasonably expects a domestic flight to be delayed, it shall give passengers the reason within 30 minutes after the scheduled departure time. For this flight, that was by 06:36 WAT.
+
+I would be grateful if Ibom Air would:
+
+1. Reimburse the unused part of my ticket, for which I paid ₦85,000, under Clause 19.9.1.1(a). I did not pay in cash, for which that Clause requires reimbursement within 14 days.
+2. Provide a written explanation for the delay.
+3. Confirm whether, and when, the reason for the delay was communicated to passengers.
+
+Please send your written response to person@example.test.
+
+Should this matter remain unresolved, I may refer it to the Nigeria Civil Aviation Authority under Clauses 19.22.1.1 and 19.24.1.3.
+
+Thank you for your attention to this matter.
+
+Yours faithfully,
+
+Test Person
+person@example.test"
+`;
+
+exports[`7. a cancellation > told late: refund and compensation, as two requests 1`] = `
+"Sunday, 20 December 2026
+
+The Designated Complaints Officer
+Ibom Air
+
+Subject: Request for Refund and Compensation after Flight Cancellation: Calabar to Ilorin, 14 December 2026
+
+Dear Complaints Officer,
+
+I am writing about my Ibom Air flight from Calabar to Ilorin on Monday, 14 December 2026, to request a refund and compensation.
+
+The flight was scheduled to depart at 06:06 WAT. At 04:00 WAT, I was informed that it had been cancelled.
+
+I refer to the following points under Part 19 (Consumer Protection) of the Nigeria Civil Aviation Authority Regulations 2023.
+
+1. Clause 19.7.1.1(b) gives passengers on a cancelled flight the choice of reimbursement or re-routing set out in Clause 19.9.1.1.
+2. I was informed of the cancellation less than 24 hours before the scheduled departure. In that case, Clause 19.7.1.1(c) provides for compensation of at least 25 per cent of the fare under Clause 19.8.1.1(a), unless the airline proves extraordinary circumstances under Clause 19.7.1.3.
+
+I would be grateful if Ibom Air would:
+
+1. Reimburse the unused part of my ticket, for which I paid ₦85,000, under Clause 19.9.1.1(a). I paid in cash, for which that Clause requires reimbursement immediately.
+2. Pay compensation of at least ₦21,250, which is 25 per cent of my fare of ₦85,000, or state in writing the extraordinary circumstances relied on and the measures taken to avoid them.
+
+Please send your written response to person@example.test.
+
+Should this matter remain unresolved, I may refer it to the Nigeria Civil Aviation Authority under Clauses 19.22.1.1 and 19.24.1.3.
+
+Thank you for your attention to this matter.
+
+Yours faithfully,
+
+Test Person
+person@example.test"
+`;
+
+exports[`8 and 9. after the letter > a follow-up repeats the requests and sets no deadline 1`] = `
+"Sunday, 20 December 2026
+
+The Designated Complaints Officer
+Ibom Air
+
+Subject: Follow-up to My Letter of 15 December 2026: Calabar to Ilorin, 14 December 2026
+
+Dear Complaints Officer,
+
+I refer to my letter of Tuesday, 15 December 2026 about my Ibom Air flight from Calabar to Ilorin on Monday, 14 December 2026. I have not received a reply.
+
+In that letter, I asked Ibom Air to:
+
+1. Provide a written explanation for the delay.
+2. Confirm whether, and when, the reason for the delay was communicated to passengers.
+3. Explain in writing why refreshments were not offered.
+
+I would be grateful for a written response to each point, with the date by which any outstanding step will be completed.
+
+Please send your written response to person@example.test.
+
+If the matter remains unresolved, I may lodge a complaint with the Nigeria Civil Aviation Authority under Clauses 19.22.1.1 and 19.24.1.3.
+
+Thank you for your attention to this matter.
+
+Yours faithfully,
+
+Test Person
+person@example.test"
+`;
+
+exports[`8 and 9. after the letter > not resolved: a complaint with the history in it 1`] = `
+"Sunday, 20 December 2026
+
+Consumer Protection Directorate
+Nigeria Civil Aviation Authority
+
+Subject: Passenger Complaint against Ibom Air: Calabar to Ilorin, 14 December 2026
+
+Dear Sir or Madam,
+
+I wish to lodge a complaint under Clauses 19.22.1.1 and 19.24.1.3 of Part 19 (Consumer Protection) of the Nigeria Civil Aviation Authority Regulations 2023 about my Ibom Air flight from Calabar to Ilorin on Monday, 14 December 2026.
+
+Passenger: Test Person
+Airline: Ibom Air
+Route: Calabar to Ilorin
+Scheduled departure: Monday, 14 December 2026, 06:06 WAT
+
+The flight was scheduled to depart at 06:06 WAT but departed at 08:40 WAT, a delay of 2 hours 34 minutes.
+
+I wrote to Ibom Air on Tuesday, 15 December 2026. I have not received a reply.
+
+I refer to the following points under Part 19.
+
+1. Clause 19.6.1.1 provides that, where an airline reasonably expects a domestic flight to be delayed, it shall give passengers the reason within 30 minutes after the scheduled departure time. For this flight, that was by 06:36 WAT.
+2. Clause 19.6.1.1(a) provides for refreshments and two telephone calls, SMS or emails, free of charge, after a delay of two hours (Clauses 19.10.1.1(a) and 19.10.1.2). For this flight, that was from 08:06 WAT. I was not offered refreshments.
+
+I respectfully ask the Authority to:
+
+1. Investigate this complaint under Clause 19.25.1.1.
+2. Require Ibom Air to provide a written explanation for the delay.
+3. Require Ibom Air to confirm whether, and when, the reason for the delay was communicated to passengers.
+4. Require Ibom Air to explain in writing why refreshments were not offered.
+5. Issue any directive it considers appropriate under Clause 19.27.1.1(k).
+
+As Clause 19.24.1.4 requires, I enclose my ticket and my letter to the airline.
+
+Thank you for your attention to this matter.
+
+Yours faithfully,
+
+Test Person
+person@example.test"
+`;

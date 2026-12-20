@@ -41,6 +41,25 @@ export const dayTime = (m: Minute) => `${shortDay(m)} ${hhmm(m)}`;
 /** The time alone, or with its day when that differs from the day of `ref`. */
 export const timeFrom = (m: Minute, ref: Minute) => (sameDay(m, ref) ? hhmm(m) : dayTime(m));
 
+const FULL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const FULL_MONTHS = [
+  ...['January', 'February', 'March', 'April', 'May', 'June'],
+  ...['July', 'August', 'September', 'October', 'November', 'December'],
+];
+/** 21 September 2026 */
+export function letterDay(m: Minute): string {
+  const d = asDate(m);
+  return `${d.getUTCDate()} ${FULL_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+/** Monday, 21 September 2026 */
+export const letterDate = (m: Minute) => `${FULL_DAYS[asDate(m).getUTCDay()]}, ${letterDay(m)}`;
+/** 10 hours 5 minutes */
+export function spell(minutes: number): string {
+  const n = Math.abs(minutes);
+  const say = (x: number, unit: string) => (x > 0 ? `${x} ${unit}${x === 1 ? '' : 's'}` : '');
+  return [say(Math.floor(n / 60), 'hour'), say(n % 60, 'minute')].filter(Boolean).join(' ') || '0 minutes';
+}
+
 /** 10 h 5 min */
 export function duration(minutes: number): string {
   const n = Math.abs(minutes);

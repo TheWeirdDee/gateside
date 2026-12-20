@@ -70,7 +70,9 @@ test('sample to letter', async ({ page }) => {
   await toSampleLetter(page);
   await expect(page.getByText('Sample details, not a real person.')).toBeVisible();
   await page.getByRole('tab', { name: 'NCAA complaint' }).click();
-  await expect(page.getByTestId('complaint')).toHaveValue(/^SAMPLE FOR LEARNING[^]*COMPLAINT UNDER PART 19/);
+  await expect(page.getByTestId('complaint')).toHaveValue(
+    /^SAMPLE FOR LEARNING[^]*Passenger Complaint against Air Peace/,
+  );
 });
 
 test('a cancellation told at the gate', async ({ page }) => {

@@ -26,7 +26,7 @@ export interface Journey {
   details: Details;
   /** The minute the letter was written. */
   written: Minute | null;
-  edits: { letter?: Edit | undefined; complaint?: Edit | undefined };
+  edits: { letter?: Edit | undefined; followUp?: Edit | undefined; complaint?: Edit | undefined };
   attached: string[];
   /** The passenger asked for the private parts to survive a reload of this tab. */
   keep: boolean;
@@ -54,7 +54,7 @@ const typed = (d: Details) => (Object.keys(emptyDetails) as (keyof Details)[]).s
 
 /** Something here would be missed if the tab closed. */
 export const hasPrivateWork = (j: Journey | undefined) =>
-  !!j && !j.isSample && (typed(j.details) || j.written !== null || !!j.edits.letter || !!j.edits.complaint);
+  !!j && !j.isSample && (typed(j.details) || j.written !== null || Object.values(j.edits).some(Boolean));
 
 const blank = draftFrom({}, undefined, 0);
 /** The form holds something the passenger put there. The date is filled in for them, so it does not count. */

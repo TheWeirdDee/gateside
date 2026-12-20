@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
-import { evaluate, isDue, refundCard, type Facts } from '../../rules/engine';
+import { card, evaluate, isDue, refundCard, type Facts } from '../../rules/engine';
 import {
-  airlineLetter,
+  airlineDoc,
   checklist,
+  citedIn,
+  complaintDoc,
   emptyDetails,
-  ncaaComplaint,
+  followUpDoc,
+  missingFacts,
   readyToFile,
   SAMPLE_LINE,
   sampleDetails,
   sentDay,
-  SUBJECT,
+  subjectIn,
   type Details,
 } from '../../pack/pack';
 import { calendarFile, calendarName, dueDay } from '../../pack/calendar';
 import { copy, download, leaving, share } from '../../lib/browser';
 import { DAY, isoDate, longDay, type Minute } from '../../lib/time';
+import { sourceOf } from '../../rules/clauses';
 import { Icon } from '../art/Icon';
 import type { Edit, Journey } from './journey';
 import { basisOf, changesIn, leftIn } from './review';
@@ -112,10 +116,12 @@ function DetailsForm({ facts, journey, now, update, onWrite, onEditFlight, say }
   ) => (
     <Options inline row legend={legend} value={d[key]} options={YES_NO_UNSURE} onChange={(v) => set({ [key]: v })} />
   );
-  const asksReason = r.late > 30 && isDue(r, 'reason');
+  // However short the delay: the 30 minutes are the time allowed for giving a reason.
+  const asksReason = card(r, 'reason') !== undefined;
   const asksNotice = isDue(r, 'notice') || isDue(r, 'c_notice');
   const asksFood = isDue(r, 'refreshments');
   const asksHotel = isDue(r, 'hotel');
+  const preview = airlineDoc(facts, r, d, now, isSample);
 
   return (
     <div className="split-app pack-details">
@@ -154,7 +160,20 @@ function DetailsForm({ facts, journey, now, update, onWrite, onEditFlight, say }
         {(asksReason || asksNotice || asksFood || asksHotel) && (
           <div className="given">
             <h2 className="given-title">What you were given</h2>
-            {asksReason && asked('gotReason', 'Did they give a reason within 30 minutes?')}
+            {asksReason && asked('gotReason', 'Did they tell you the reason for the delay?')}
+            {asksReason && d.gotReason === 'yes' && (
+              <div className="field open reason-at">
+                <label htmlFor="reason-at">
+                  When did they tell you? <span className="grey">(optional)</span>
+                </label>
+                <input
+                  id="reason-at"
+                  type="time"
+                  value={d.reasonAt}
+                  onChange={(e) => set({ reasonAt: e.target.value })}
+                />
+              </div>
+            )}
             {asksNotice && asked('gotNotice', 'Did you get a written notice of your rights?')}
             {asksFood && asked('gotRefreshments', 'Did you get refreshments?')}
             {asksFood && asked('gotCalls', 'Were you offered calls or messages?')}
@@ -199,7 +218,11 @@ function DetailsForm({ facts, journey, now, update, onWrite, onEditFlight, say }
           <span>Your letter so far</span>
           <span className="small grey">Fills in as you type</span>
         </p>
-        <div className="paper preview">{airlineLetter(facts, r, d, now, isSample)}</div>
+        <p className="kind">
+          <strong>{preview.title}</strong>
+          <span className="small grey">{preview.why}</span>
+        </p>
+        <div className="paper preview">{preview.text}</div>
       </aside>
     </div>
   );
@@ -263,6 +286,7 @@ function Documents({
 }: Props & { written: Minute }) {
   const { isSample, details: d, edits, attached } = journey;
   const [tab, setTab] = useState<Tab>('letter');
+  const [second, setSecond] = useState(false);
   const [copied, setCopied] = useState(false);
   const [replacing, setReplacing] = useState(false);
   const note = useRef<HTMLDivElement>(null);
@@ -278,22 +302,27 @@ function Documents({
   const ready = readyToFile(d, today);
   const answer = (change: Partial<Details>) => update({ details: { ...d, ...change } });
 
-  const made = {
-    letter: airlineLetter(facts, r, d, written, isSample),
-    complaint: ncaaComplaint(facts, r, d, today, attached, isSample),
-  };
-  const doc = tab === 'complaint' ? 'complaint' : 'letter';
+  const followUp = followUpDoc(facts, r, d, written, today, !!edits.letter, isSample);
+  const doc = tab === 'complaint' ? 'complaint' : second && followUp ? 'followUp' : 'letter';
+  const now =
+    doc === 'complaint'
+      ? complaintDoc(facts, r, d, today, attached, isSample)
+      : doc === 'followUp'
+        ? followUp!
+        : airlineDoc(facts, r, d, written, isSample);
+  const made = now.text;
+  const settled = d.sent === 'resolved';
   const edit: Edit | undefined = edits[doc];
-  const text = edit?.text ?? made[doc];
+  const text = edit?.text ?? made;
+  const subject = subjectIn(text) ?? now.subject;
   /** What leaves the screen. A sample is always marked, even when the marker was edited out of the text. */
   const out = isSample && !text.startsWith(SAMPLE_LINE) ? `${SAMPLE_LINE}\n\n${text}` : text;
-  const stale = edit !== undefined && edit.from !== made[doc];
-  const basis = basisOf(facts, r, d, attached);
+  const stale = edit !== undefined && edit.from !== made;
+  const basis = basisOf(facts, r, d, attached, now.title);
   const changes = stale ? changesIn(edit.basis ?? basis, basis) : [];
   const old = stale ? leftIn(text, changes, basis) : [];
   const write = (t: string) => {
-    const next =
-      t === made[doc] ? undefined : { text: t, from: edit?.from ?? made[doc], basis: edit ? edit.basis : basis };
+    const next = t === made ? undefined : { text: t, from: edit?.from ?? made, basis: edit ? edit.basis : basis };
     update({ edits: { ...edits, [doc]: next } });
   };
 
@@ -309,7 +338,7 @@ function Documents({
     say(ok ? 'Copied.' : 'This browser blocked copying. Select the text and copy it.');
   };
   const mail = `mailto:${encodeURIComponent(d.airlineEmail.trim())}?subject=${encodeURIComponent(
-    `${SUBJECT}: ${facts.airline}, ${facts.from} to ${facts.to}, ${longDay(facts.scheduled)}`,
+    subject,
   )}&body=${encodeURIComponent(out.replace(/\n/g, '\r\n'))}`;
   const save = (paid: 'cash' | 'non_cash') =>
     download(
@@ -317,6 +346,22 @@ function Documents({
       calendarFile(facts, sentDay(d, today)!, paid, Date.now()),
       'text/calendar;charset=utf-8',
     );
+
+  // A saved PDF takes the page's title as its name, so it carries the subject of the document.
+  useEffect(() => {
+    let title = '';
+    const before = () => {
+      title = document.title;
+      document.title = subject;
+    };
+    const after = () => (document.title = title || document.title);
+    addEventListener('beforeprint', before);
+    addEventListener('afterprint', after);
+    return () => {
+      removeEventListener('beforeprint', before);
+      removeEventListener('afterprint', after);
+    };
+  }, [subject]);
 
   function arrows(e: KeyboardEvent) {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -347,14 +392,14 @@ function Documents({
       <button className="tool main" onClick={stale ? review : copyText}>
         <Icon name={copied ? 'check' : 'copy'} size={18} /> {copied ? 'Copied' : 'Copy'}
       </button>
-      {doc === 'letter' &&
+      {doc !== 'complaint' &&
         !isSample &&
         (phone ? (
           <button
             className="tool"
             onClick={async () => {
               if (stale) return review();
-              if (!(await share({ title: SUBJECT, text: out }))) await copyText();
+              if (!(await share({ title: subject, text: out }))) await copyText();
             }}
           >
             <Icon name="share" size={18} /> Share
@@ -377,6 +422,12 @@ function Documents({
       </button>
     </div>
   );
+  const kind = (
+    <div className="kind">
+      <strong>{now.title}</strong>
+      <span className="small grey">{now.why}</span>
+    </div>
+  );
   const staleNote = stale && (
     <div className="notice stale" role="group" aria-label="Review the changes" tabIndex={-1} ref={note}>
       <p>
@@ -396,7 +447,7 @@ function Documents({
         <button
           className="chip-btn"
           onClick={() => {
-            update({ edits: { ...edits, [doc]: { text, from: made[doc], basis } } });
+            update({ edits: { ...edits, [doc]: { text, from: made, basis } } });
             say('Marked as reviewed.');
           }}
         >
@@ -464,12 +515,36 @@ function Documents({
         <div className="doc" id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab}>
           {tab === 'letter' && (
             <>
+              {followUp && (
+                <Options
+                  row
+                  legend={<span className="hidden-text">Which letter</span>}
+                  value={second ? 'second' : 'first'}
+                  options={[
+                    ['first', 'First letter'],
+                    ['second', 'Follow-up'],
+                  ]}
+                  onChange={(v) => setSecond(v === 'second')}
+                />
+              )}
+              {kind}
               {toolbar}
               {staleNote}
-              <Paper label="Airline letter" testId="letter" text={text} onChange={write} isSample={isSample} />
-              <p className="small grey">
-                Read it and change anything that is not right. Every fact in it came from you.
-              </p>
+              <Paper
+                key={doc}
+                label={doc === 'followUp' ? 'Follow-up letter' : 'Airline letter'}
+                testId="letter"
+                text={text}
+                onChange={write}
+                isSample={isSample}
+              />
+              <Sources text={text} missing={doc === 'letter' ? missingFacts(facts, r, d) : []} onAdd={onDetails} />
+              <SentFields d={d} today={today} onChange={answer} />
+              {followUp && !second && (
+                <button className="btn second" onClick={() => setSecond(true)}>
+                  Write a follow-up <Icon name="next" />
+                </button>
+              )}
             </>
           )}
           {tab === 'complaint' && (
@@ -480,9 +555,14 @@ function Documents({
                 </span>
                 <div className="lines">
                   <h2 className="section-title">
-                    {ready ? 'Ready to file' : 'Prepare now. Write to the airline first.'}
+                    {ready
+                      ? 'Ready to file'
+                      : settled
+                        ? 'Resolved, so there is nothing to file'
+                        : 'Prepare now. Write to the airline first.'}
                   </h2>
                   <p className="grey">
+                    {settled && 'If that changes, choose "Sent, and not resolved" below. '}
                     NCAA takes a complaint after you have told the airline and the matter is not resolved. It asks for a
                     copy of your letter. <Tag clause="19.24.1.3" /> <Tag clause="19.24.1.4" />
                   </p>
@@ -510,34 +590,39 @@ function Documents({
                 </div>
               </section>
               <SentFields d={d} today={today} onChange={answer} />
-              <fieldset className="field">
-                <legend>What will you attach? Tick what you have</legend>
-                <ul className="attach">
-                  {checklist.map((c) => (
-                    <li key={c.clause}>
-                      <label className="check">
-                        <input
-                          type="checkbox"
-                          checked={attached.includes(c.short)}
-                          onChange={(e) =>
-                            update({
-                              attached: checklist
-                                .map((x) => x.short)
-                                .filter((x) => (x === c.short ? e.target.checked : attached.includes(x))),
-                            })
-                          }
-                        />
-                        <span>
-                          {c.text} <Tag clause={c.clause} />
-                        </span>
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-              </fieldset>
-              {toolbar}
-              {staleNote}
-              <Paper label="NCAA complaint" testId="complaint" text={text} onChange={write} isSample={isSample} />
+              {!settled && (
+                <>
+                  <fieldset className="field">
+                    <legend>What will you attach? Tick what you have</legend>
+                    <ul className="attach">
+                      {checklist.map((c) => (
+                        <li key={c.clause}>
+                          <label className="check">
+                            <input
+                              type="checkbox"
+                              checked={attached.includes(c.short)}
+                              onChange={(e) =>
+                                update({
+                                  attached: checklist
+                                    .map((x) => x.short)
+                                    .filter((x) => (x === c.short ? e.target.checked : attached.includes(x))),
+                                })
+                              }
+                            />
+                            <span>
+                              {c.text} <Tag clause={c.clause} />
+                            </span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </fieldset>
+                  {toolbar}
+                  {staleNote}
+                  <Paper label="NCAA complaint" testId="complaint" text={text} onChange={write} isSample={isSample} />
+                  <Sources text={text} missing={missingFacts(facts, r, d)} onAdd={onDetails} />
+                </>
+              )}
             </>
           )}
           {tab === 'refund' && (
@@ -592,9 +677,53 @@ function Documents({
         </aside>
       </div>
       <div className="print-letter">
-        {stale ? 'This document is out of date. Review the changes in Gateside, then print it again.' : out}
+        {settled && tab === 'complaint'
+          ? 'This matter is marked as resolved, so there is no complaint to print.'
+          : stale
+            ? 'This document is out of date. Review the changes in Gateside, then print it again.'
+            : out}
       </div>
     </>
+  );
+}
+
+/** What the text rests on: each clause it cites, in the words Gateside checked, and what would help it. */
+function Sources({ text, missing, onAdd }: { text: string; missing: string[]; onAdd: () => void }) {
+  const cited = citedIn(text);
+  const unknown = cited.filter((c) => !c.record).map((c) => c.cited);
+  const records = [...new Set(cited.map((c) => c.record).filter((c) => c !== undefined))];
+  return (
+    <div className="sources">
+      {unknown.length > 0 && (
+        <p className="notice" role="alert">
+          Gateside has no record of <strong>{unknown.join(', ')}</strong>. Check the number, or take it out.
+        </p>
+      )}
+      {missing.length > 0 && (
+        <p className="small grey">
+          The airline could act on it faster with {missing.join(', ')}.{' '}
+          <button className="link" type="button" onClick={onAdd}>
+            Add to my details
+          </button>
+        </p>
+      )}
+      <details className="more boxed">
+        <summary>
+          <span>
+            {records.length === 1 ? 'The clause' : `The ${records.length} clauses`} behind this document
+            <span className="small grey">Everything else in it came from your answers</span>
+          </span>
+        </summary>
+        {records.map((c) => (
+          <div className="quote" key={c.clause}>
+            <span className="mono small grey">
+              {c.clause}, {sourceOf(c.source).name}, page {c.page}
+            </span>
+            <blockquote>{c.text}</blockquote>
+          </div>
+        ))}
+      </details>
+    </div>
   );
 }
 
@@ -626,6 +755,18 @@ function SentFields({ d, today, onChange }: { d: Details; today: Minute; onChang
             </p>
           )}
         </div>
+      )}
+      {d.sent === 'unresolved' && (
+        <Options
+          legend="Has the airline replied?"
+          row
+          value={d.reply}
+          options={[
+            ['none', 'No reply'],
+            ['answered', 'Yes, but not settled'],
+          ]}
+          onChange={(reply) => onChange({ reply })}
+        />
       )}
     </>
   );

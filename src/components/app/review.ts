@@ -1,7 +1,7 @@
 import type { Facts, Result } from '../../rules/engine';
 import { naira } from '../../rules/wording';
 import type { Details } from '../../pack/pack';
-import { dayTime, duration, hhmm, longDay } from '../../lib/time';
+import { dayTime, duration, hhmm, letterDay } from '../../lib/time';
 
 /** What a document was written from, in words a passenger can compare. */
 export type Basis = Record<string, string>;
@@ -20,11 +20,13 @@ export const flightBasis = (f: Pick<Facts, 'airline' | 'from' | 'to' | 'schedule
   Airline: f.airline,
   From: f.from,
   To: f.to,
-  Date: longDay(f.scheduled),
+  Date: letterDay(f.scheduled),
   'Scheduled time': hhmm(f.scheduled),
 });
 
-export function basisOf(f: Facts, r: Result, d: Details, attached: string[]): Basis {
+const REPLY = { '': '', none: 'None', answered: 'Replied, not settled' };
+
+export function basisOf(f: Facts, r: Result, d: Details, attached: string[], title = ''): Basis {
   const status =
     f.event === 'cancellation'
       ? 'Cancelled'
@@ -34,6 +36,7 @@ export function basisOf(f: Facts, r: Result, d: Details, attached: string[]): Ba
           ? `Left at ${dayTime(f.leftAt)}`
           : 'Delayed';
   return {
+    Document: title,
     ...flightBasis(f),
     'What happened': status,
     'When you were told': typeof f.toldAt === 'number' ? dayTime(f.toldAt) : '',
@@ -45,12 +48,14 @@ export function basisOf(f: Facts, r: Result, d: Details, attached: string[]): Ba
     'Flight number': d.flightNumber.trim(),
     'What you want': WANT[d.want],
     'Reason given': ANSWER[d.gotReason],
+    'Reason given at': d.gotReason === 'yes' ? d.reasonAt : '',
     'Notice given': ANSWER[d.gotNotice],
     'Refreshments given': ANSWER[d.gotRefreshments],
     'Calls offered': ANSWER[d.gotCalls],
     'Hotel offered': ANSWER[d.gotHotel],
     'Transport offered': ANSWER[d.gotTransport],
     'Your letter': [SENT[d.sent], d.sentOn].filter(Boolean).join(', '),
+    'Their reply': REPLY[d.reply],
     Attachments: attached.join(', '),
   };
 }

@@ -57,7 +57,7 @@ for (const [name, path] of [
     await tap(page, 'Show what applies');
     await expect(page.getByRole('heading', { name: '4 h 1 min late' })).toBeVisible();
     await write(page);
-    await expect(letter(page)).toHaveValue(/Ibom Air, Lagos to Abuja[^]*73,911/);
+    await expect(letter(page)).toHaveValue(/Ibom Air flight from Lagos to Abuja[^]*73,911/);
     for (let i = 0; i < 3; i++) await page.goBack();
     await expect(field(page, 'Airline')).toHaveValue('Ibom Air');
     await page.goBack();
@@ -136,11 +136,11 @@ test('a letter edited for one airline cannot leave as a letter to another', asyn
   await tap(page, 'Replace');
   await expect(review).toHaveCount(0);
   await tap(page, 'Copy');
-  expect(await clip(page)).toMatch(/Air Peace, Lagos to Enugu[^]*QX7PLM/);
+  expect(await clip(page)).toMatch(/Subject: [^\n]*Lagos to Enugu[^]*QX7PLM[^]*Air Peace flight from Lagos to Enugu/);
   expect(await clip(page)).not.toMatch(/Ibom|Abuja|My own words/);
   if (!isMobile) {
     const mail = decodeURIComponent((await send.getAttribute('href'))!);
-    expect(mail).toMatch(/subject=[^&]*Air Peace, Lagos to Enugu[^&]*&body=[^]*Air Peace/);
+    expect(mail).toMatch(/subject=Request for Refund after Flight Delay: Lagos to Enugu[^&]*&body=[^]*Air Peace/);
     expect(mail).not.toMatch(/Ibom|Abuja|care@/);
   }
 });
@@ -272,4 +272,63 @@ test('links that leave Gateside open a new tab, and the logo is on every page', 
       .evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
     expect(stay, path).toEqual([]);
   }
+});
+
+test('the letter fits what happened, and grows into a follow-up and a complaint', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => void window.dispatchEvent(new Event('beforeprint'));
+  });
+  await page.goto('/check');
+  await fill(page, 'Ibom Air', 'Abuja');
+  await page.getByText('It has left', { exact: true }).click();
+  await page.getByLabel('It left: time').fill('10:14');
+  await tap(page, 'Show what applies');
+  await page.getByRole('button', { name: 'Prepare my claim' }).click();
+  await page.getByLabel('Full name').fill('Test Person');
+  await page.getByLabel("Phone or email for the airline's reply").fill('0800 000 0000');
+  const reason = page.getByRole('group', { name: 'Did they tell you the reason for the delay?' });
+  await expect(page.getByLabel(/When did they tell you/)).toHaveCount(0);
+  await reason.getByText('Yes', { exact: true }).click();
+  await page.getByLabel(/When did they tell you/).fill('10:10');
+  await tap(page, 'Write my letter');
+  await expect(
+    page.getByText('Request for Written Confirmation of the Reason for Flight Delay', { exact: true }),
+  ).toBeVisible();
+  await expect(letter(page)).toHaveValue(/a delay of 14 minutes[^]*I was given a reason at 10:10 WAT\./);
+  await expect(letter(page)).not.toHaveValue(/compensation|refund/i);
+
+  await page.getByRole('link', { name: 'Back to details' }).click();
+  await reason.getByText('Not sure', { exact: true }).click();
+  await tap(page, 'Update my letter');
+  await expect(letter(page)).toHaveValue(
+    /Subject: Request for Explanation of Flight Delay: Lagos to Abuja, 21 December 2026/,
+  );
+  await tap(page, 'Print or save as PDF');
+  expect(await page.title()).toBe('Request for Explanation of Flight Delay: Lagos to Abuja, 21 December 2026');
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+
+  // A clause nobody has checked is pointed out, and the passenger's own subject is kept for the email.
+  const first = await letter(page).inputValue();
+  await letter(page).fill(first.replace('19.6.1.1 ', '19.66.6.6 ').replace(/Subject: .*/, 'Subject: My own subject'));
+  await expect(page.getByRole('alert').filter({ hasText: '19.66.6.6' })).toContainText('Gateside has no record of');
+  await letter(page).fill(first);
+
+  await expect(page.getByText('Follow-up', { exact: true })).toHaveCount(0);
+  await page.getByText('Sent, waiting for an answer', { exact: true }).click();
+  await page.getByLabel('The day you sent it').fill('2026-12-21');
+  await tap(page, 'Write a follow-up');
+  await expect(letter(page)).toHaveValue(
+    /Subject: Follow-up to My Letter of 21 December 2026[^]*I have not received a reply/,
+  );
+  await page.getByText('First letter', { exact: true }).click();
+  await expect(letter(page)).toHaveValue(first);
+
+  await page.getByRole('tab', { name: 'NCAA complaint' }).click();
+  await page.getByText('Sent, and not resolved').click();
+  await page.getByText('Yes, but not settled').click();
+  await expect(page.getByTestId('complaint')).toHaveValue(/Ibom Air has replied, but the matter remains unresolved/);
+  await page.getByText('Resolved', { exact: true }).click();
+  await expect(page.getByText('Resolved, so there is nothing to file')).toBeVisible();
+  await expect(page.getByTestId('complaint')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: "Open NCAA's portal" })).toHaveCount(0);
 });

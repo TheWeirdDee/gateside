@@ -211,7 +211,7 @@ export default function App({ start }: { start: Screen }) {
     setSwap(null);
     const moved = fromQuery(base.query).partial.airline !== f.airline;
     const details = moved
-      ? { ...base.details, airlineEmail: '', flightNumber: '', sent: '' as const, sentOn: '' }
+      ? { ...base.details, airlineEmail: '', flightNumber: '', sent: '' as const, sentOn: '', reply: '' as const }
       : base.details;
     submit(f, draft, { ...base, details }, false);
     if (moved) setToast('The airline email, flight number and sent date were cleared. Add them for this airline.');

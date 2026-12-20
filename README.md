@@ -12,7 +12,7 @@
   <a href="https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml"><img src="https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 </p>
 
-Say what happened to the flight. Gateside shows what may apply under Part 19 of Nigeria's civil aviation rules, quotes each clause, and writes the letter to the airline. No account is needed.
+Say what happened to the flight. Gateside shows what may apply under Part 19 of Nigeria's civil aviation rules, quotes each clause, and writes a letter the airline can act on. No account is needed.
 
 Built for Zura Hack: Beta Edition, Social Impact track.
 
@@ -51,8 +51,9 @@ Everything in the sample is marked as a sample, and nothing is sent. For a fligh
 | Delay or cancellation check | What may apply now, what comes next and when, and what one more fact would settle |
 | Clauses | The wording, page and source behind every item |
 | Money | Refund and compensation as two separate amounts, never added up |
-| Airline letter | Built only from facts the passenger gave. Edit, copy, email, share or print it |
-| Review before sending | If the facts change after an edit, the old text cannot be copied, emailed, shared or printed until it is reviewed or replaced |
+| Airline letter | The right kind of letter for the facts: a request for an explanation, assistance, a refund, another flight or compensation, or a formal complaint |
+| Follow-up | A second letter once the first has gone unanswered |
+| Traceable text | Each document lists the clauses it cites, in full, and points out a clause number typed by hand that Gateside has no record of |
 | NCAA complaint | A draft until the airline has had the letter and the matter is not resolved |
 | Refund date | A calendar file for day 14, counted from the day the passenger asked |
 | Shared flight page | Anonymous reports from others on the same flight, removable at any time |
@@ -68,6 +69,18 @@ NCAA's published texts do not agree on compensation for a domestic delay over si
 | [NCAA statement of compliance, undated](https://ncaa.gov.ng/media/rwgp0f2z/soc-nig-cars-part-19.pdf) | Printed |
 
 Gateside shows the difference, asks the airline about it in the letter, and does not count that compensation as due. NCAA has not been asked to settle it. Other open readings are in [the decisions file](evidence/decisions.md).
+
+## How the letters are written
+
+No AI model writes them. Templates in [pack.ts](src/pack/pack.ts) turn the passenger's answers and the engine's result into a letter, on the device.
+
+- **The kind of letter follows the facts.** A flight that left 14 minutes late gets a request for an explanation, not a claim.
+- **"Not sure" is never written as "no".** If the passenger does not know whether a reason was given, the letter asks.
+- **A clause goes in only when it matters.** It must bear on something asked for, or something the passenger says was missed.
+- **No invented deadline.** A time limit appears only where Part 19 gives one.
+- **An old edit cannot slip out.** If the facts change after the passenger edits a letter, it has to be reviewed or replaced before it can be copied, emailed, shared or printed.
+
+[letters.test.ts](tests/unit/letters.test.ts) checks the wording for ten situations, then every mix of answers across 39 flights. [The saved letters](tests/unit/__snapshots__/letters.test.ts.snap) can be read in full.
 
 ## How it works
 
@@ -103,8 +116,8 @@ Checked on 20 December 2026.
 | What | Result | Record |
 |---|---|---|
 | Quotations against the printed page | 44 of 44 match | [clause-check.md](evidence/clause-check.md) |
-| Unit and Worker tests | 169 pass | [test-count.json](evidence/test-count.json) |
-| Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 101 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
+| Unit and Worker tests | 193 pass | [test-count.json](evidence/test-count.json) |
+| Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 103 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
 | Press reports run through the engine | 10 reports: 5 with a wait, 2 with only a new time, 3 with too little to run | [press-run.json](evidence/press-run.json) |
 | Shared reports on the live sites | One browser on each host saw both sample reports, then both were removed | Run by hand |
 

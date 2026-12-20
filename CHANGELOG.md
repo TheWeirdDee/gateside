@@ -2,6 +2,10 @@
 
 ## 1.2.0, 20 December 2026
 
+- Letters are rewritten as professional correspondence, and the kind of letter follows the facts: a request for an explanation, assistance, a refund, another flight or compensation, or a formal complaint.
+- A follow-up letter once the first has gone. The complaint records whether the airline replied.
+- The question about the reason for a delay is asked however short the delay, with the time it was given.
+- Each document lists the clauses it cites and points out any number Gateside has no record of.
 - A logo, on every page and as the app icon.
 - A broken shared link now leads to a form that works.
 - Changing the flight asks whether it is the same booking. Another booking gets its own claim, and the first stays open in the menu.

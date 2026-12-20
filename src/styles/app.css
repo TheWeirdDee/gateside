@@ -1845,3 +1845,14 @@ fieldset.form:disabled .btn {
     display: none;
   }
 }
+/* What kind of document this is, and why */
+.kind {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line-strong);
+}
+.sources {
+  display: grid;
+  gap: 12px;
+}
