@@ -136,7 +136,8 @@ export function ResultScreen(props: Props) {
               )
             );
           })}
-          {r.comingUp && (
+          {/* The cards for a wait still ahead already say what comes next. */}
+          {r.comingUp && group(['ahead']).length === 0 && (
             <p className="next-up">
               <Icon name="clock" />
               <span>
@@ -153,7 +154,7 @@ export function ResultScreen(props: Props) {
         )}
         {isSample && facts.event === 'delay' && facts.status === 'new_time' && (
           <section className="panel stack">
-            <h2 className="section-title">Move the clock</h2>
+            <h2 className="section-title">See it at a later time</h2>
             <Checkpoints at={facts.seenAt ?? now} onPick={onStep} />
           </section>
         )}
@@ -195,11 +196,6 @@ export function ResultScreen(props: Props) {
               Share this result
               <small>The link holds no name and no fare</small>
             </span>
-            <Icon name="next" size={16} />
-          </button>
-          <button className="row-btn" onClick={onChange}>
-            <Icon name="edit" />
-            <span>Change the details</span>
             <Icon name="next" size={16} />
           </button>
         </div>

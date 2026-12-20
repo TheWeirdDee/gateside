@@ -3,6 +3,7 @@ import { card, evaluate, isDue, refundCard, type Facts } from '../../rules/engin
 import {
   airlineDoc,
   checklist,
+  list,
   citedIn,
   complaintDoc,
   emptyDetails,
@@ -701,7 +702,7 @@ function Sources({ text, missing, onAdd }: { text: string; missing: string[]; on
       )}
       {missing.length > 0 && (
         <p className="small grey">
-          The airline could act on it faster with {missing.join(', ')}.{' '}
+          It is easier to act on with {list(missing, 'and')}.{' '}
           <button className="link" type="button" onClick={onAdd}>
             Add to my details
           </button>
@@ -733,7 +734,7 @@ function SentFields({ d, today, onChange }: { d: Details; today: Minute; onChang
   return (
     <>
       <Options
-        legend="Your letter to the airline"
+        legend="Have you sent your letter to the airline?"
         value={d.sent}
         options={SENT}
         onChange={(sent) => onChange({ sent })}

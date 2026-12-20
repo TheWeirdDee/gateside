@@ -76,3 +76,9 @@ test('a tie between new times goes to the later one', () => {
   const p = tally(SAMPLE_ID, [t('15:00'), t('16:50'), t('15:00'), t('16:50'), t('18:00')], null);
   expect(p.times.map((x) => x.time)).toEqual(['16:50', '15:00', '18:00']);
 });
+
+test('tied times sort chronologically across midnight, after report count', () => {
+  const t = (statusTime: string): Answers => ({ status: 'new_time', statusTime });
+  const p = tally(SAMPLE_ID, [t('23:00'), t('+1 01:00'), t('+1 09:00'), t('22:00'), t('22:00')], null);
+  expect(p.times.map((x) => x.time)).toEqual(['22:00', '+1 09:00', '+1 01:00', '23:00']);
+});

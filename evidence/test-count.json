@@ -1,5 +1,5 @@
 {
   "command": "npm test",
-  "passed": 193,
-  "files": 7
+  "passed": 210,
+  "files": 8
 }

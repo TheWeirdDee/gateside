@@ -48,6 +48,26 @@ async function sha256(text: string): Promise<string> {
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** Stops at the limit, in bytes, so a long body is never held in memory. */
+async function readBody(request: Request): Promise<string | null> {
+  if (Number(request.headers.get('content-length')) > MAX_BODY) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return '';
+  const decoder = new TextDecoder();
+  let text = '';
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 async function flightPage(env: Env, id: string) {
   const { results } = await env.DB.prepare(READ).bind(id).all<Row>();
   const sets = results.map((row) => {
@@ -114,8 +134,8 @@ async function api(request: Request, env: Env, path: string, nowMs: number): Pro
     if (env.ANSWERS_ENABLED !== 'true' && !removing) return no(503, 'off');
     if (!(await env.WRITE_LIMITER.limit({ key: caller(request) })).success) return no(429, 'busy');
     if (!/^application\/json\b/i.test(request.headers.get('content-type') ?? '')) return no(415, 'type');
-    const text = await request.text();
-    if (text.length > MAX_BODY) return no(400, 'shape');
+    const text = await readBody(request);
+    if (text === null) return no(400, 'shape');
     let json: unknown;
     try {
       json = JSON.parse(text);

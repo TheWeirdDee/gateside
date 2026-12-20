@@ -30,7 +30,7 @@ export default defineConfig({
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{html,js,css,woff2,webp,svg,png,txt}'],
         globIgnores: ['share.png'],
         navigateFallback: null,

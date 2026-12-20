@@ -42,7 +42,7 @@ export interface Facts {
   wait?: 'still' | 'ended' | 'none' | 'not_sure';
   airportClosed: boolean;
   payment: Payment;
-  /** Whole kobo. Held in memory only: never in a link, a request or storage. */
+  /** Whole kobo. Never in a link or request; tab storage requires the passenger's consent. */
   fareKobo?: number;
   rerouted?: 'yes' | 'no' | 'not_yet';
   arrivedWithinOneHour?: 'yes' | 'no' | 'not_yet';

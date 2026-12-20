@@ -116,15 +116,16 @@ Checked on 20 December 2026.
 | What | Result | Record |
 |---|---|---|
 | Quotations against the printed page | 44 of 44 match | [clause-check.md](evidence/clause-check.md) |
-| Unit and Worker tests | 193 pass | [test-count.json](evidence/test-count.json) |
-| Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 103 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
+| Unit and Worker tests | 210 pass | [test-count.json](evidence/test-count.json) |
+| Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 107 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
 | Press reports run through the engine | 10 reports: 5 with a wait, 2 with only a new time, 3 with too little to run | [press-run.json](evidence/press-run.json) |
 | Shared reports on the live sites | One browser on each host saw both sample reports, then both were removed | Run by hand |
+| Local Worker and D1 integration | Two browsers add, update, reload and remove reports without API mocks | [reports.spec.ts](tests/integration/reports.spec.ts) |
 
 **Not checked yet**
 
-- No outside tester has finished the journey. The [tester](evidence/outside-users.md), [timing](evidence/judge-path.md), [network](evidence/networks.md) and [calendar app](evidence/reminder-check.md) files hold plans, not results.
-- Safari, Firefox and real phones have not been tested.
+- No external usability testing has been done. Nobody outside the project has been watched using it.
+- Safari, Firefox and real phones have not been tested, nor has the calendar file in a phone's own calendar app.
 - The builder has not signed off each press report row. The coding assistant opened the sources.
 - No airline or NCAA reply to a letter or complaint has been seen.
 
@@ -169,9 +170,12 @@ npm run build
 npm run press-run
 npx playwright install chromium
 npm run test:e2e
+npm run test:integration
 ```
 
 The browser tests use a stand-in for the reports API. Set `BASE_URL` to run `tests/e2e/claims.spec.ts` against a site that is already up.
+
+`test:integration` builds the app, applies migrations to an isolated local D1 store in `.wrangler/integration`, and runs Chromium against the local Worker on port 8788. It does not write to production.
 
 ## Deploy your own
 
@@ -222,10 +226,10 @@ Built with Astro, React, TypeScript, Zod, Vite PWA, Cloudflare Workers, D1, Vite
 
 Gateside covers flights within Nigeria only. It does not track aircraft, file complaints, or settle whether an airline owes money. It is not part of NCAA or any airline, and it gives information, not legal advice.
 
-Next: five passengers using it on their own phones with no coaching, the calendar file opened in real calendar apps, and the open readings of Part 19 put to an aviation or consumer-rights lawyer.
+Next: ask NCAA which text applies over six hours, put the open readings of Part 19 to an aviation or consumer-rights lawyer, and open the calendar file in real calendar apps.
 
 ## Credits
 
-Built by [TheWeirdDee](https://github.com/TheWeirdDee), with Claude Code as coding assistant. IBM Plex Sans and Mono are under the SIL Open Font License, via Fontsource. The map outline is from Natural Earth, public domain.
+Built by [TheWeirdDee](https://github.com/TheWeirdDee), with Claude Code as coding assistant. Codex [reviewed it](evidence/app-audit.md) and added fixes and tests. IBM Plex Sans and Mono are under the SIL Open Font License, via Fontsource. The map outline is from Natural Earth, public domain.
 
 [MIT licence](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

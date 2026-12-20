@@ -90,7 +90,7 @@ const pages = (...parts: Part[]) => parts.filter(Boolean).join('\n\n');
 const some = (...parts: Part[]) => parts.filter((p): p is string => !!p);
 const numbered = (items: string[]) => items.map((t, i) => `${i + 1}. ${t}`).join('\n');
 const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
-const list = (items: string[], word: 'and' | 'or') =>
+export const list = (items: string[], word: 'and' | 'or') =>
   items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} ${word} ${items.at(-1)}`;
 
 const LAW = 'Part 19 (Consumer Protection) of the Nigeria Civil Aviation Authority Regulations 2023';

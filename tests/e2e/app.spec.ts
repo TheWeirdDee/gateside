@@ -37,7 +37,8 @@ async function fakeApi(contexts: BrowserContext[]) {
         sets.set(body.key, body.answers);
       }
       if (req.method() === 'DELETE') sets.delete((req.postDataJSON() as { key: string }).key);
-      await route.fulfill({ json: tally(SAMPLE, [...sets.values()], sets.size ? new Date().toISOString() : null) });
+      const id = new URL(req.url()).searchParams.get('f') ?? (req.postDataJSON() as { id: string }).id;
+      await route.fulfill({ json: tally(id, [...sets.values()], sets.size ? new Date().toISOString() : null) });
     });
 }
 
@@ -128,6 +129,40 @@ test('shared page: two phones, count 2', async ({ browser }) => {
   await tap(pages[0]!, 'Remove my report');
   await expect(pages[0]!.getByRole('heading', { name: 'Anonymous reports on this page: 1' })).toBeVisible();
   for (const c of contexts) await c.close();
+});
+
+test('a reply that never comes does not leave the report sending', async ({ page, context }) => {
+  await page.clock.install();
+  await fakeApi([context]);
+  await page.goto(`/flight?f=${SAMPLE}`);
+  await expect(page.getByRole('heading', { name: 'Anonymous reports on this page: 0' })).toBeVisible();
+  let stall = true;
+  await context.route('**/api/flight/answers', (route) => (stall ? undefined : route.fallback()));
+  await page.getByRole('group', { name: 'Did you get refreshments?' }).getByText('No', { exact: true }).click();
+  await tap(page, 'Add my report');
+  await expect(page.getByRole('button', { name: 'Sending' })).toBeDisabled();
+  await page.clock.runFor(10_500);
+  await expect(page.getByText('It will not count twice.')).toBeVisible();
+  stall = false;
+  await tap(page, 'Add my report');
+  await expect(page.getByText('Added. You can change or remove it from this device.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Anonymous reports on this page: 1' })).toBeVisible();
+});
+
+test('a garbled reply is refused, and the page still works', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  let garbled = true;
+  await page.route('**/api/flight**', (r) =>
+    r.fulfill({ json: garbled ? { count: 3 } : tally(SAMPLE, [{ refreshments: 'no' }], null) }),
+  );
+  await page.goto(`/flight?f=${SAMPLE}`);
+  await expect(page.getByText('Reports did not load. The clock and the clauses still work.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Check what applies to me' })).toBeVisible();
+  garbled = false;
+  await tap(page, 'Try again');
+  await expect(page.getByRole('heading', { name: 'Anonymous reports on this page: 1' })).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test('a new time is an announcement, not a wait', async ({ page }) => {

@@ -9,6 +9,8 @@ export const TOLD_VIA = ['sms', 'email', 'announcement', 'counter', 'nobody'] as
 export const YESNO_KEYS = ['reason30', 'notice', 'refreshments', 'offered', 'hotel'] as const;
 export type YesNoKey = (typeof YESNO_KEYS)[number];
 
+/** hh:mm on the day of the flight, or "+1 hh:mm" on the day after. */
+const TIME = /^(\+1 )?([01]\d|2[0-3]):[0-5]\d$/;
 const yesNo = z.enum(YESNO).optional();
 export const Answers = z
   .strictObject({
@@ -18,13 +20,10 @@ export const Answers = z
     offered: yesNo,
     hotel: yesNo,
     status: z.enum(STATUSES).optional(),
-    /** hh:mm on the day of the flight, or "+1 hh:mm" on the day after. */
-    statusTime: z
-      .string()
-      .regex(/^(\+1 )?([01]\d|2[0-3]):[0-5]\d$/)
-      .optional(),
+    statusTime: z.string().regex(TIME).optional(),
     toldVia: z.enum(TOLD_VIA).optional(),
   })
+  .refine((a) => Object.values(a).some((value) => value !== undefined), 'Answer at least one question.')
   .refine((a) => (a.status === 'new_time' || a.status === 'left') === Boolean(a.statusTime));
 export type Answers = z.infer<typeof Answers>;
 
@@ -52,8 +51,26 @@ export interface FlightPage {
   lastAnswerAt: string | null;
 }
 
+const counted = z.number().int().nonnegative();
+const each = <K extends string>(keys: readonly K[]) => z.record(z.enum(keys), counted);
+/** What the API sends back. Checked before any of it reaches a screen. */
+export const PageBody = z.object({
+  id: z.string(),
+  count: counted,
+  tallies: z.record(z.enum(YESNO_KEYS), each(YESNO)),
+  status: each(STATUSES),
+  times: z.array(z.object({ time: z.string().regex(TIME), kind: z.enum(['new_time', 'left']), count: counted })),
+  toldVia: each(TOLD_VIA),
+  lastAnswerAt: z.iso.datetime().nullable(),
+});
+
 const zeros = <K extends string>(keys: readonly K[]) =>
   Object.fromEntries(keys.map((k) => [k, 0])) as Record<K, number>;
+
+const timeMinutes = (time: string) => {
+  const [hours, minutes] = time.replace('+1 ', '').split(':').map(Number);
+  return (time.startsWith('+1 ') ? 1440 : 0) + hours! * 60 + minutes!;
+};
 
 export function tally(id: string, sets: Answers[], lastAnswerAt: string | null): FlightPage {
   const tallies = Object.fromEntries(YESNO_KEYS.map((k) => [k, zeros(YESNO)])) as Record<YesNoKey, Tally>;
@@ -80,7 +97,7 @@ export function tally(id: string, sets: Answers[], lastAnswerAt: string | null):
     tallies,
     status,
     // Most reported first. A tie goes to the later time.
-    times: [...times.values()].sort((a, b) => b.count - a.count || b.time.localeCompare(a.time)),
+    times: [...times.values()].sort((a, b) => b.count - a.count || timeMinutes(b.time) - timeMinutes(a.time)),
     toldVia,
     lastAnswerAt,
   };

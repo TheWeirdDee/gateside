@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1, 20 December 2026
+
+- A shared page gives up on a request after 10 seconds. If a report may not have been saved, it says so.
+- A reply from the reports API is checked in full, and must be for the same flight, before it is shown.
+- The API stops reading a request at its size limit, counted in bytes.
+- A report needs at least one answer. Equal counts of new times are ordered correctly past midnight.
+- Screens repeat themselves less, and a few labels are plainer.
+- The reports path is tested in two browsers against a local Worker and database.
+- The evidence page states that no external usability testing has been done. Empty plan files are gone.
+
 ## 1.2.0, 20 December 2026
 
 - Letters are rewritten as professional correspondence, and the kind of letter follows the facts: a request for an explanation, assistance, a refund, another flight or compensation, or a formal complaint.

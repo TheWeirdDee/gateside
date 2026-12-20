@@ -66,7 +66,7 @@ for (const [width, height] of SIZES)
     await page.route('**/api/flight**', (r) =>
       r.fulfill({
         json: tally(
-          'x',
+          new URL(r.request().url()).searchParams.get('f')!,
           [{ reason30: 'no', status: 'new_time', statusTime: '+1 02:10', toldVia: 'announcement' }],
           new Date().toISOString(),
         ),

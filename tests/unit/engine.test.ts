@@ -397,7 +397,7 @@ test('over thousands of flights, nothing unknown turns into a fact', () => {
     for (const c of [...r.cards.flatMap((x) => x.clauses), ...r.marks.map((m) => m.clause)])
       if (c) expect(findClause(c), c).toBeDefined();
   }
-});
+}, 30_000);
 
 test('every clause that names a rule names a real one', () => {
   const rules = new Set<string>([

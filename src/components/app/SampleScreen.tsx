@@ -111,7 +111,7 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
           <RouteMap from={sample.from} to={sample.to} />
         </div>
         <section className="panel stack">
-          <h2 className="section-title">Move the clock</h2>
+          <h2 className="section-title">See it at a later time</h2>
           <Checkpoints at={at} onPick={setAt} />
           <Timeline scheduled={sampleFacts.scheduled} result={r} />
         </section>

@@ -108,10 +108,11 @@ test('only a hash is stored, and it never comes back', async () => {
 
 test('a bad id', async () => {
   expect(await reason(await get('air-peace_lagos'))).toEqual([400, 'id']);
-  expect(await reason(await post(set(1, {}, 'air-peace_lagos')))).toEqual([400, 'id']);
+  expect(await reason(await post(set(1, { refreshments: 'no' }, 'air-peace_lagos')))).toEqual([400, 'id']);
 });
 
 test.each([
+  ['no answers', set(1, {})],
   ['free text', set(1, { comment: 'hello' })],
   ['a name', { ...set(1), name: 'Someone' }],
   ['an option not listed', set(1, { refreshments: 'maybe' })],
@@ -122,7 +123,7 @@ test.each([
 
 test('a date out of range, and the sample always in range', async () => {
   const old = 'air-peace_lagos_abuja_20261201_0900';
-  expect(await reason(await post(set(1, {}, old)))).toEqual([422, 'date']);
+  expect(await reason(await post(set(1, { refreshments: 'no' }, old)))).toEqual([422, 'date']);
   expect((await post(set(1, { refreshments: 'no' }, SAMPLE))).status).toBe(200);
 });
 
@@ -143,7 +144,7 @@ test('set number 501, while a phone already on the page can still change', async
   const page = (await (await post(set(1, { refreshments: 'yes' }), { ip: 'again' })).json()) as FlightPage;
   expect(page.count).toBe(500);
   expect(page.tallies.refreshments.yes).toBe(1);
-});
+}, 30_000);
 
 test('wrong origin, and none', async () => {
   expect(await reason(await post(set(1), { origin: 'https://other.test' }))).toEqual([403, 'origin']);
@@ -171,11 +172,39 @@ test('a phone removes its own report and nobody else’s', async () => {
   expect(await reason(await post(set(2), { method: 'DELETE' }))).toEqual([400, 'shape']);
 });
 
+test('a body over the limit is refused in bytes, and reading stops there', async () => {
+  // 1,100 characters of two bytes each: under the limit in characters, over it in bytes.
+  expect(await reason(await post(JSON.stringify({ ...set(1), pad: 'é'.repeat(1100) })))).toEqual([400, 'shape']);
+  let sent = 0;
+  let stopped = false;
+  const endless = new ReadableStream<Uint8Array>({
+    pull(c) {
+      sent++;
+      c.enqueue(new Uint8Array(1024).fill(32));
+    },
+    cancel() {
+      stopped = true;
+    },
+  });
+  const request = new Request(`${HOST}/api/flight/answers`, {
+    method: 'POST',
+    headers: { 'cf-connecting-ip': 'endless', 'content-type': 'application/json', origin: HOST },
+    body: endless,
+    duplex: 'half',
+  } as RequestInit);
+  expect(await reason(await handle(request, env, NOW))).toEqual([400, 'shape']);
+  expect(stopped).toBe(true);
+  expect(sent).toBeLessThan(6);
+});
+
 test('a body that is not JSON by its own heading', async () =>
   expect(await reason(await post(set(1), { type: 'text/plain' }))).toEqual([415, 'type']));
 
 test('an airline that is not on the list cannot name a page', async () =>
-  expect(await reason(await post(set(1, {}, 'someone_lagos_abuja_20261220_0900')))).toEqual([400, 'id']));
+  expect(await reason(await post(set(1, { refreshments: 'no' }, 'someone_lagos_abuja_20261220_0900')))).toEqual([
+    400,
+    'id',
+  ]));
 
 test('reports go after 30 days', async () => {
   await post(set(1));

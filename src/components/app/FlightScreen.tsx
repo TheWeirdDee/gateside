@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { evaluate, type Facts } from '../../rules/engine';
 import { findClause } from '../../rules/clauses';
 import {
@@ -29,8 +29,12 @@ const FAILED: Record<ApiFailure, string> = {
   date: 'This page takes reports from two days before the flight to 14 days after it.',
   off: 'New reports are switched off for now. The clock and the clauses still work.',
   offline: 'Reports need a connection. The clock and the clauses still work.',
+  slow: 'Reports are taking too long to load. The clock and the clauses still work.',
   other: 'Reports did not load. The clock and the clauses still work.',
 };
+/** After a write with no clear answer, nobody knows whether it was saved. Say so. */
+const unsure = (why: ApiFailure, text: string) =>
+  why === 'slow' || why === 'other' || why === 'offline' ? text : FAILED[why];
 const reports = (n: number) => `${n} ${n === 1 ? 'report' : 'reports'}`;
 const spoken = (t: string) => (t.startsWith('+1 ') ? `${t.slice(3)} the next day` : t);
 
@@ -74,8 +78,13 @@ function Shared({ id, flight, now: live, onMine, say }: Props & { id: string; fl
   const [note, setNote] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
 
+  // Counts writes, so a read that started before one cannot put the old numbers back.
+  const writes = useRef(0);
+
   const load = useCallback(async () => {
+    const before = writes.current;
     const r = await readFlight(id);
+    if (before !== writes.current) return;
     setProblem(r.ok ? null : r.why);
     if (r.ok) setPage(r.page);
   }, [id]);
@@ -111,9 +120,18 @@ function Shared({ id, flight, now: live, onMine, say }: Props & { id: string; fl
     // A departure before the scheduled hour can only be the next day.
     const next = t && mine.status === 'left' && !t.startsWith('+1 ') && t < hhmm(s) ? `+1 ${t}` : t;
     setSending(true);
+    setNote(null);
     const res = await sendAnswers(id, phoneKey(), { ...mine, statusTime: needsTime ? next : undefined });
+    writes.current++;
     setSending(false);
-    setNote(res.ok ? 'Added. You can change or remove it from this device.' : FAILED[res.why]);
+    setNote(
+      res.ok
+        ? 'Added. You can change or remove it from this device.'
+        : unsure(
+            res.why,
+            'No clear answer came back, so your report may not be saved. Check your connection and send it again. It will not count twice.',
+          ),
+    );
     if (res.ok) {
       setPage(res.page);
       setProblem(null);
@@ -123,9 +141,18 @@ function Shared({ id, flight, now: live, onMine, say }: Props & { id: string; fl
 
   async function remove() {
     setSending(true);
+    setNote(null);
     const res = await deleteAnswers(id, phoneKey());
+    writes.current++;
     setSending(false);
-    setNote(res.ok ? 'Your report is removed.' : FAILED[res.why]);
+    setNote(
+      res.ok
+        ? 'Your report is removed.'
+        : unsure(
+            res.why,
+            'No clear answer came back, so your report may still be there. Check your connection and try again.',
+          ),
+    );
     if (res.ok) {
       setMine({});
       setAdded(false);

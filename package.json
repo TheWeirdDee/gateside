@@ -19,6 +19,7 @@
     "lint": "eslint . && prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:integration": "playwright test --config playwright.integration.config.ts",
     "press-run": "tsx scripts/press-run.ts",
     "capture": "tsx scripts/capture.ts",
     "deploy:worker": "npm run build && wrangler deploy",

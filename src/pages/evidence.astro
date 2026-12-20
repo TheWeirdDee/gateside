@@ -2,13 +2,11 @@
 import Page from '../layouts/Page.astro';
 import '../styles/text.css';
 import { Icon } from '../components/art/Icon';
-import { august, basisText, build, clauseCount, n, press, pressCount, testers, tests, timings } from '../data/evidence';
+import { august, basisText, build, clauseCount, n, press, pressCount, tests } from '../data/evidence';
 import { RULEPACK } from '../rules/engine';
 import { sources } from '../rules/clauses';
 
 const past2h = august.bands[2]!.flights + august.bands[3]!.flights;
-const sorted = testers.map((t) => t.seconds).sort((a, b) => a - b);
-const median = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : null;
 const names = { reason: 'Reason', notice: 'Written notice', refreshments: 'Refreshments', refund_or_reroute: 'Refund or another flight', hotel: 'Hotel', schedule_change: 'Schedule change', c_refund_or_reroute: 'Refund or another flight', c_compensation: 'Compensation', c_explanation: 'Other ways to travel', c_notice: 'Written notice' } as Record<string, string>;
 const list = (ids: string[]) => ids.map((id) => names[id] ?? id).join(', ');
 const toc = [
@@ -16,7 +14,6 @@ const toc = [
   ['#august', 'August 2026'],
   ['#press', 'Press run'],
   ['#texts', 'Texts compared'],
-  ['#people', 'Testers and timings'],
   ['#limits', 'Not tested'],
   ['#credits', 'Credits'],
 ];
@@ -36,7 +33,6 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
         <li><span class="amount">{clauseCount} of {clauseCount}</span><span>clause quotations match their printed page</span></li>
         {tests && <li><span class="amount">{tests.passed}</span><span>tests passed, with <code class="mono">{tests.command}</code></span></li>}
         <li><span class="amount">{pressCount.observed + pressCount.announced} of {pressCount.all}</span><span>press reports had enough to run: {pressCount.observed} with a reported wait, {pressCount.announced} with only a new time</span></li>
-        <li><span class="amount">{testers.length} of 5</span><span>planned outside testers have finished{median !== null && `, median ${median} seconds to a letter`}</span></li>
       </ul>
       <p class="small grey">
         Rule file <span class="mono">{RULEPACK}</span>. {build && <>Build <span class="mono">{build}</span>.</>}
@@ -110,28 +106,6 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
       <p class="prose small grey">37 of the 42 Gazette clauses read the same, word for word, in the April 2023 text. The other five differ in "25 %" against "per cent", one "and", or page layout.</p>
     </section>
 
-    <section id="people">
-      <h2 class="section-title">Outside testers</h2>
-      {testers.length === 0 ? <p>No outside tester has finished yet. Five are planned.</p> : (
-        <table class="table blocks">
-          <thead><tr><th>When</th><th>Device</th><th>Path</th><th>Seconds to a letter</th><th>In their words</th></tr></thead>
-          <tbody>{testers.map((t) => <tr><td data-label="When">{t.when}</td><td data-label="Device">{t.device}</td><td data-label="Path">{t.path}</td><td data-label="Seconds" class="mono">{t.seconds}</td><td data-label="Words">{t.words}</td></tr>)}</tbody>
-        </table>
-      )}
-    </section>
-
-    <section>
-      <h2 class="section-title">Judge-path timings</h2>
-      {timings.length === 0 ? <p>Not recorded yet.</p> : (
-        <>
-          <table class="table blocks">
-            <thead><tr><th>Path</th><th>Device</th><th>Host</th><th>Seconds</th><th>Target</th></tr></thead>
-            <tbody>{timings.map((t) => <tr><td data-label="Path">{t.path}</td><td data-label="Device">{t.device}</td><td data-label="Host">{t.host}</td><td data-label="Seconds" class="mono">{t.seconds}</td><td data-label="Target" class="mono">{t.target}</td></tr>)}</tbody>
-          </table>
-        </>
-      )}
-    </section>
-
     <section id="limits">
       <h2 class="section-title">Seen and not seen</h2>
       <table class="table">
@@ -139,8 +113,9 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
         <tbody>
           <tr><td>Every quotation against NCAA's hosted PDFs</td><td>NCAA's own answer on which text governs delays over six hours</td></tr>
           <tr><td>Press reports of NCAA's August 2026 summary</td><td>NCAA's own summary</td></tr>
-          <tr><td>Letter, complaint and calendar file in Chromium at phone and laptop sizes</td><td>The calendar file in a phone's own calendar app</td></tr>
-          <tr><td>The shared flight page in two browser windows against a stand-in for its API, and separately against the live one</td><td>Many phones adding reports at the same moment</td></tr>
+          <tr><td>Letter, complaint and calendar file in Chromium at phone and laptop sizes</td><td>Safari, Firefox or a real phone. The calendar file in a phone's own calendar app</td></tr>
+          <tr><td>The shared flight page in two browser windows against a stand-in for its API, against a real local Worker and database, and against the live one</td><td>Many phones adding reports at the same moment</td></tr>
+          <tr><td>Journeys run by automated browser tests</td><td>Anyone outside the project using it. No external usability testing has been done</td></tr>
           <tr><td>NCAA's complaint form opens and lists its fields</td><td>A complaint filed through it, or an airline's reply to a letter</td></tr>
         </tbody>
       </table>
@@ -149,7 +124,7 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
     <section id="credits">
       <h2 class="section-title">Credits</h2>
       <p class="prose">
-        Astro, React, TypeScript, Vite PWA, Zod, Cloudflare Workers, D1 and Wrangler, Vercel, Vitest, Playwright, sharp, ESLint, Prettier and tsx. IBM Plex Sans and Mono under the SIL Open Font License, via Fontsource. Map outline from Natural Earth, public domain. Code written with Claude Code as coding assistant.
+        Astro, React, TypeScript, Vite PWA, Zod, Cloudflare Workers, D1 and Wrangler, Vercel, Vitest, Playwright, sharp, ESLint, Prettier and tsx. IBM Plex Sans and Mono under the SIL Open Font License, via Fontsource. Map outline from Natural Earth, public domain. Code written with Claude Code as coding assistant. Codex reviewed it and added fixes and tests.
       </p>
     </section>
     </div>

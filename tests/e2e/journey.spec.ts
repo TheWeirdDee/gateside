@@ -110,7 +110,7 @@ test('a result opened from a link still has a way back', async ({ page }) => {
   await page.getByRole('link', { name: 'Back to flight' }).click();
   await expect(page.getByLabel('Airline', { exact: true })).toHaveValue('Air Peace');
   await page.goto('/check?e=delay&a=Air+Peace&f=Lagos&t=Enugu&s=202612211000&st=waiting');
-  await tap(page, 'Change the details');
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await page.getByLabel('Airline', { exact: true }).selectOption('Arik Air');
   await tap(page, 'Show what applies');
   await expect(page.getByText('Arik Air').first()).toBeVisible();

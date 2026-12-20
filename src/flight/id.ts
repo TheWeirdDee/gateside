@@ -18,7 +18,7 @@ export interface FlightKey {
 
 /**
  * The same facts always make the same id, so two passengers land on one page.
- * A name typed under "Other" gets no id: nothing a passenger types can reach a link or the server.
+ * A name typed under "Other" gets no shared-page id and is never sent to the reports API.
  */
 export function flightId(f: FlightKey): string | null {
   if (!airlines.includes(f.airline) || !cities.includes(f.from) || !cities.includes(f.to)) return null;

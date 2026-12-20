@@ -1,4 +1,4 @@
-/** Browser storage, sharing and files. Every call is wrapped so a refusal never breaks a screen. */
+/** Browser storage, sharing and file downloads. */
 function read(key: string): string | null {
   try {
     return localStorage.getItem(key);
