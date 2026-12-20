@@ -17,7 +17,8 @@ import { copy, download, leaving, share } from '../../lib/browser';
 import { DAY, isoDate, longDay, type Minute } from '../../lib/time';
 import { Icon } from '../art/Icon';
 import type { Edit, Journey } from './journey';
-import { Check, FlightLine, Options, Tag, Title, YES_NO_UNSURE } from './parts';
+import { basisOf, changesIn, leftIn } from './review';
+import { Ask, Changed, Check, FlightLine, Options, Tag, Title, YES_NO_UNSURE } from './parts';
 
 const PORTAL = 'https://cpd.ncaa.gov.ng/complaints/new';
 
@@ -263,6 +264,8 @@ function Documents({
   const { isSample, details: d, edits, attached } = journey;
   const [tab, setTab] = useState<Tab>('letter');
   const [copied, setCopied] = useState(false);
+  const [replacing, setReplacing] = useState(false);
+  const note = useRef<HTMLDivElement>(null);
   const [phone, setPhone] = useState(false);
   useEffect(() => setPhone('share' in navigator && window.matchMedia('(pointer: coarse)').matches), []);
   useEffect(() => {
@@ -285,11 +288,21 @@ function Documents({
   /** What leaves the screen. A sample is always marked, even when the marker was edited out of the text. */
   const out = isSample && !text.startsWith(SAMPLE_LINE) ? `${SAMPLE_LINE}\n\n${text}` : text;
   const stale = edit !== undefined && edit.from !== made[doc];
+  const basis = basisOf(facts, r, d, attached);
+  const changes = stale ? changesIn(edit.basis ?? basis, basis) : [];
+  const old = stale ? leftIn(text, changes, basis) : [];
   const write = (t: string) => {
-    const next = t === made[doc] ? undefined : { text: t, from: edit?.from ?? made[doc] };
+    const next =
+      t === made[doc] ? undefined : { text: t, from: edit?.from ?? made[doc], basis: edit ? edit.basis : basis };
     update({ edits: { ...edits, [doc]: next } });
   };
 
+  /** Text written for older facts does not leave the screen until the passenger has looked at it. */
+  const review = () => {
+    note.current?.scrollIntoView({ block: 'center' });
+    note.current?.focus({ preventScroll: true });
+    say('Review the changes first.');
+  };
   const copyText = async () => {
     const ok = await copy(out);
     setCopied(ok);
@@ -317,7 +330,11 @@ function Documents({
   const toolbar = (
     <div className="toolbar">
       <p className="doc-state" role="status">
-        {edit ? (
+        {stale ? (
+          <>
+            <i className="dot" /> Needs your review
+          </>
+        ) : edit ? (
           <>
             <i className="dot on" /> Edited by you
           </>
@@ -327,7 +344,7 @@ function Documents({
           </>
         )}
       </p>
-      <button className="tool main" onClick={copyText}>
+      <button className="tool main" onClick={stale ? review : copyText}>
         <Icon name={copied ? 'check' : 'copy'} size={18} /> {copied ? 'Copied' : 'Copy'}
       </button>
       {doc === 'letter' &&
@@ -336,27 +353,74 @@ function Documents({
           <button
             className="tool"
             onClick={async () => {
+              if (stale) return review();
               if (!(await share({ title: SUBJECT, text: out }))) await copyText();
             }}
           >
             <Icon name="share" size={18} /> Share
           </button>
         ) : (
-          <a className="tool" href={mail} onClick={leaving.toMail}>
+          <a
+            className="tool"
+            href={stale ? '#panel' : mail}
+            onClick={(e) => {
+              if (!stale) return leaving.toMail();
+              e.preventDefault();
+              review();
+            }}
+          >
             <Icon name="mail" size={18} /> Email it
           </a>
         ))}
-      <button className="tool" onClick={() => window.print()} aria-label="Print or save as PDF">
+      <button className="tool" onClick={stale ? review : () => window.print()} aria-label="Print or save as PDF">
         <Icon name="print" size={18} /> Print
       </button>
     </div>
   );
   const staleNote = stale && (
-    <div className="notice stale" role="status">
-      <p>Your facts or answers changed after you edited this. Your words are still here, unchanged.</p>
-      <button className="chip-btn" onClick={() => update({ edits: { ...edits, [doc]: undefined } })}>
-        Replace with a new draft
-      </button>
+    <div className="notice stale" role="group" aria-label="Review the changes" tabIndex={-1} ref={note}>
+      <p>
+        <strong>Review this before it goes anywhere.</strong> Your facts changed after you edited it. Your words are
+        still here, unchanged.
+      </p>
+      {changes.length > 0 ? <Changed changes={changes} /> : <p className="small grey">The standard wording changed.</p>}
+      {old.length > 0 && (
+        <p role="alert">
+          Your text still says: <strong>{old.join(', ')}</strong>.
+        </p>
+      )}
+      <div className="stale-actions">
+        <button className="chip-btn" onClick={() => setReplacing(true)}>
+          Replace with a new draft
+        </button>
+        <button
+          className="chip-btn"
+          onClick={() => {
+            update({ edits: { ...edits, [doc]: { text, from: made[doc], basis } } });
+            say('Marked as reviewed.');
+          }}
+        >
+          {old.length > 0 ? 'Use my words anyway' : 'I checked it, use my words'}
+        </button>
+      </div>
+      <Ask open={replacing} title="Replace your words?" onClose={() => setReplacing(false)}>
+        <p>Your edited text is erased and a new draft is written from the current facts.</p>
+        <div className="pair">
+          <button className="btn second" type="button" onClick={() => setReplacing(false)}>
+            Keep my words
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={() => {
+              setReplacing(false);
+              update({ edits: { ...edits, [doc]: undefined } });
+            }}
+          >
+            Replace
+          </button>
+        </div>
+      </Ask>
     </div>
   );
 
@@ -422,7 +486,14 @@ function Documents({
                     NCAA takes a complaint after you have told the airline and the matter is not resolved. It asks for a
                     copy of your letter. <Tag clause="19.24.1.3" /> <Tag clause="19.24.1.4" />
                   </p>
-                  {ready && !isSample && (
+                  {ready && !isSample && stale && (
+                    <p>
+                      <button className="btn second" onClick={review}>
+                        Review your complaint first
+                      </button>
+                    </p>
+                  )}
+                  {ready && !isSample && !stale && (
                     <p>
                       <a className="btn second" href={PORTAL} target="_blank" rel="noreferrer">
                         Open NCAA's portal
@@ -520,7 +591,9 @@ function Documents({
           )}
         </aside>
       </div>
-      <div className="print-letter">{out}</div>
+      <div className="print-letter">
+        {stale ? 'This document is out of date. Review the changes in Gateside, then print it again.' : out}
+      </div>
     </>
   );
 }

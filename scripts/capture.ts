@@ -10,7 +10,8 @@ try {
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
-    content: '.bar, .hero .small { display: none !important } .hero { min-height: 630px; padding: 0 56px !important }',
+    content:
+      '.bar > :not(.wordmark), .hero .small { display: none !important } .bar { position: absolute; top: 28px; left: 56px; width: auto; margin: 0; padding: 0; background: none; border: 0; box-shadow: none } .wordmark { font-size: 30px } .wordmark svg { width: 40px; height: 40px } .hero { min-height: 630px; padding: 40px 56px 0 !important }',
   });
   await sharp(await page.screenshot())
     .png({ palette: true })

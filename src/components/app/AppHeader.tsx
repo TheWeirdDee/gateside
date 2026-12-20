@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Icon } from '../art/Icon';
+import { Mark } from '../art/Logo';
 
 export const STEPS = ['Flight', 'Rights', 'Claim'] as const;
 
@@ -7,12 +8,14 @@ interface Props {
   back: { label: string; href: string; go: (() => void) | null };
   /** 1 to 3 inside a check. Otherwise the name of the screen. */
   step: number | string;
+  /** Other claims still open in this tab. */
+  open: { name: string; go: () => void }[];
   onStep: (n: number) => void;
   onNew: () => void;
 }
 
 /** One header for every app screen: where you came from, where you are, and everything else in the menu. */
-export function AppHeader({ back, step, onStep, onNew }: Props) {
+export function AppHeader({ back, step, open, onStep, onNew }: Props) {
   const click = (e: MouseEvent) => {
     if (!back.go || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
@@ -20,6 +23,10 @@ export function AppHeader({ back, step, onStep, onNew }: Props) {
   };
   return (
     <header className="bar app-bar no-print">
+      <a className="brand" href="/" aria-label="Gateside">
+        <Mark />
+        <span>Gateside</span>
+      </a>
       <a className="back" href={back.href} onClick={click} aria-label={`Back to ${back.label.toLowerCase()}`}>
         <Icon name="back" />
         <span>{back.label}</span>
@@ -60,6 +67,15 @@ export function AppHeader({ back, step, onStep, onNew }: Props) {
           <button type="button" className="menu-new" onClick={onNew}>
             <Icon name="plus" /> Start a new check
           </button>
+          {open.map((o) => (
+            <button type="button" key={o.name} onClick={o.go}>
+              <Icon name="notice" />
+              <span>
+                <small>Open claim</small>
+                {o.name}
+              </span>
+            </button>
+          ))}
           <a href="/sample">
             <Icon name="news" /> Try a reported delay
           </a>

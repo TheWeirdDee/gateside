@@ -30,7 +30,7 @@ const toc = [
           {clauseCount} clauses of Part 19, Consumer Protection, with page numbers. {clauses.filter((c) => c.source === 'gazette').length} come
           from the 2023 Official Gazette. Two come from NCAA's April 2023 text, because the Gazette does not print them. No AI
           model decides what applies. Plain code does{tests && <>, checked by {tests.passed} tests</>}.
-          {repo && <a href={`${repo}/blob/main/tests/unit/engine.test.ts`}>Read the tests</a>}
+          {repo && <a href={`${repo}/blob/main/tests/unit/engine.test.ts`} target="_blank" rel="noreferrer">Read the tests</a>}
         </p>
       </header>
 
@@ -81,7 +81,7 @@ const toc = [
                 <p class="text">{s.name}</p>
                 <p class="small grey">{s.version}</p>
                 <p class="small">{s.sixHours}</p>
-                <a class="small" href={s.url}>Open the PDF</a>
+                <a class="small" href={s.url} target="_blank" rel="noreferrer">Open the PDF</a>
               </article>
             ))
           }
@@ -110,7 +110,7 @@ const toc = [
                 <dl class="pairs">
                   <dt>Retrieved</dt><dd class="mono">{s.retrieved}</dd>
                   <dt>SHA-256 of the file</dt><dd class="mono">{s.sha256}</dd>
-                  <dt>Source</dt><dd><a href={s.url}>Open the PDF</a></dd>
+                  <dt>Source</dt><dd><a href={s.url} target="_blank" rel="noreferrer">Open the PDF</a></dd>
                 </dl>
               </details>
             ))

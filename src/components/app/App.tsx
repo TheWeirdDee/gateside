@@ -8,13 +8,23 @@ import { dayTime, lagosNow, parse, stamp, type Minute } from '../../lib/time';
 import { SAMPLE_ID, sampleClock, sampleFacts } from '../../data/sample';
 import { emptyDetails } from '../../pack/pack';
 import { AppHeader } from './AppHeader';
-import { draftFrom, FlightForm } from './FlightForm';
+import { draftFrom, FlightForm, type Draft } from './FlightForm';
 import { FlightScreen } from './FlightScreen';
-import { hasPrivateWork, newJourney, readTab, saveTab, type Journey, type Journeys } from './journey';
+import {
+  hasPrivateWork,
+  hasUnsavedWork,
+  losesOnReload,
+  newJourney,
+  readTab,
+  saveTab,
+  type Journey,
+  type Journeys,
+} from './journey';
 import { PackScreen } from './PackScreen';
 import { ResultScreen, WrongDate } from './ResultScreen';
+import { changesIn, flightBasis } from './review';
 import { SampleScreen } from './SampleScreen';
-import { Title } from './parts';
+import { Ask, Changed, Title } from './parts';
 
 export type Screen = 'check' | 'pack' | 'flight' | 'sample';
 /** Finer than the address: one address can hold two steps. */
@@ -69,7 +79,9 @@ export default function App({ start }: { start: Screen }) {
   const [resume, setResume] = useState<string | null>(null);
   const store = useRef<Journeys>({});
   const [, redraw] = useReducer((n: number) => n + 1, 0);
-  const ask = useRef<HTMLDialogElement>(null);
+  const [asking, setAsking] = useState(false);
+  /** A flight form sent in for a claim that was about another flight. The passenger says which it is. */
+  const [swap, setSwap] = useState<{ base: Journey; facts: Facts; draft: Draft } | null>(null);
 
   const put = (j: Journey) => {
     store.current = { ...store.current, [j.id]: j };
@@ -77,24 +89,29 @@ export default function App({ start }: { start: Screen }) {
     redraw();
   };
 
+  /** A check always belongs to a journey. One opened from a bare address, or from nowhere, gets its own. */
+  const adopt = (id: string | undefined, search: string): string => {
+    if (id && store.current[id]) return id;
+    const read = fromQuery(search);
+    const j = newJourney({
+      isSample: read.isSample,
+      query: read.facts ? toQuery(read.facts, read.isSample) : '',
+      draft: search ? draftFrom(read.partial, undefined, lagosNow()) : null,
+    });
+    store.current = { ...store.current, [j.id]: j };
+    if (j.query) saveTab(store.current);
+    return j.id;
+  };
+
   useEffect(() => {
     const tick = () => setNow(lagosNow());
     const sync = () => {
       const p = here();
-      // An address opened directly, or an entry whose journey is gone, starts a journey of its own.
-      if (p.screen === 'check' && !(p.j && store.current[p.j])) {
-        const read = fromQuery(p.search);
-        const j = newJourney({
-          isSample: read.isSample,
-          query: read.facts ? toQuery(read.facts, read.isSample) : '',
-          draft: p.search ? draftFrom(read.partial, undefined, lagosNow()) : null,
-        });
-        store.current = { ...store.current, [j.id]: j };
-        if (j.query) saveTab(store.current);
-        p.j = j.id;
-        history.replaceState({ j: j.id, step: p.step, prev: p.prev }, '');
-      }
-      setPlace(p);
+      const j = p.screen === 'check' ? adopt(p.j, p.search) : p.j;
+      if (j !== p.j) history.replaceState({ j, step: p.step, prev: p.prev }, '');
+      setPlace({ ...p, j });
+      setAsking(false);
+      setSwap(null);
     };
     dropOldPerson();
     store.current = readTab();
@@ -103,8 +120,7 @@ export default function App({ start }: { start: Screen }) {
     sync();
     const timer = setInterval(tick, 1000);
     const warn = (e: BeforeUnloadEvent) => {
-      if (!leaving.quietly && Object.values(store.current).some((j) => hasPrivateWork(j) && !j.keep))
-        e.preventDefault();
+      if (!leaving.quietly && Object.values(store.current).some(losesOnReload)) e.preventDefault();
     };
     addEventListener('popstate', sync);
     addEventListener('beforeunload', warn);
@@ -143,14 +159,17 @@ export default function App({ start }: { start: Screen }) {
   }, [toast]);
 
   const go = (to: Step, id?: string, search = '') => {
-    const entry: Entry = { ...(id ? { j: id } : {}), step: to, prev: step };
+    const j = PATH[to] === 'check' ? adopt(id, search) : id;
+    const entry: Entry = { ...(j ? { j } : {}), step: to, prev: step };
     history.pushState(entry, '', `/${PATH[to]}${search}`);
     setPlace({ ...entry, screen: PATH[to], search });
     scrollTo(0, 0);
   };
   const startNew = () => {
-    ask.current?.close();
+    setAsking(false);
     if (j && !j.isSample) {
+      // Discarding this flight also stops offering to resume it. Another tab's last check is left alone.
+      if (j.query && lastFlight.read() === j.query) lastFlight.write(null);
       const { [j.id]: _gone, ...rest } = store.current;
       store.current = rest;
     }
@@ -174,6 +193,54 @@ export default function App({ start }: { start: Screen }) {
     };
     put(next);
     return next;
+  };
+  const submit = (f: Facts, draft: Draft, base: Journey, still: boolean) => {
+    const q = toQuery(f, still);
+    // New facts need a new letter. Words the passenger edited stay, marked as out of date.
+    const written = base.query === q ? base.written : null;
+    put({ ...base, query: q, draft, written, fare: f.fareKobo, lost: { ...base.lost, fare: false } });
+    if (!still) {
+      lastFlight.write(q);
+      setResume(q);
+    }
+    go('result', base.id, `?${q}`);
+  };
+  /** The same booking, put right. What belonged to the airline that was named by mistake goes. */
+  const correct = () => {
+    const { base, facts: f, draft } = swap!;
+    setSwap(null);
+    const moved = fromQuery(base.query).partial.airline !== f.airline;
+    const details = moved
+      ? { ...base.details, airlineEmail: '', flightNumber: '', sent: '' as const, sentOn: '' }
+      : base.details;
+    submit(f, draft, { ...base, details }, false);
+    if (moved) setToast('The airline email, flight number and sent date were cleared. Add them for this airline.');
+  };
+  /** Another booking. It takes the flight from the form and nothing from the claim, which stays open. */
+  const another = () => {
+    const { base, facts: f, draft } = swap!;
+    setSwap(null);
+    const before = draftFrom(fromQuery(base.query).partial, base.fare, now ?? 0);
+    const blank = draftFrom({}, undefined, now ?? 0);
+    const own = { ...draft };
+    const kept = { ...f };
+    if (f.fareKobo === base.fare) {
+      own.fare = '';
+      kept.fareKobo = undefined;
+    }
+    if (draft.payment === before.payment) own.payment = kept.payment = blank.payment;
+    for (const k of ['booking', 'checkedIn', 'ticket'] as const)
+      if (draft[k] === before[k]) {
+        own[k] = '';
+        kept[k] = undefined;
+      }
+    put({ ...base, draft: before });
+    const fresh = newJourney({ draft: own });
+    put(fresh);
+    // This step of the history now belongs to the new flight, so Back never shows the old one's form.
+    history.replaceState({ j: fresh.id, step: 'form' }, '', '/check');
+    submit(kept, own, fresh, false);
+    setToast('Your other claim is still open. Find it in the menu.');
   };
   const openFlight = (f: Facts) => {
     const id = flightId(f);
@@ -341,17 +408,11 @@ export default function App({ start }: { start: Screen }) {
         ready={now !== null}
         onSubmit={(f) => {
           const still = !!j?.isSample && isSampleFlight(f);
-          const q = toQuery(f, still);
           // A sample edited into another flight is a real one, and gets a claim of its own.
           const base = j && j.isSample === still ? j : newJourney({ isSample: still, draft });
-          // New facts need a new letter. Words the passenger edited stay, marked as out of date.
-          const written = base.query === q ? base.written : null;
-          put({ ...base, query: q, draft, written, fare: f.fareKobo, lost: { ...base.lost, fare: false } });
-          if (!still) {
-            lastFlight.write(q);
-            setResume(q);
-          }
-          go('result', base.id, `?${q}`);
+          if (hasPrivateWork(base) && base.query && !sameFlight(fromQuery(base.query).partial, f))
+            return setSwap({ base, facts: f, draft });
+          submit(f, draft, base, still);
         }}
         onSample={openSample}
       />
@@ -368,10 +429,23 @@ export default function App({ start }: { start: Screen }) {
     go('result', next.id, `?${resume}`);
   }
 
+  const stay = () => {
+    setAsking(false);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('.menu summary')?.focus());
+  };
+  const before = swap && fromQuery(swap.base.query).facts;
+
   return (
     <>
       <AppHeader
         back={backTo()}
+        open={Object.values(store.current)
+          .filter((x) => x.id !== j?.id && x.query && hasPrivateWork(x))
+          .slice(-3)
+          .map((x) => ({
+            name: describe(x.query) ?? '',
+            go: () => (x.written === null ? go('result', x.id, `?${x.query}`) : go('documents', x.id)),
+          }))}
         step={
           step === 'sample'
             ? 'Reported delay'
@@ -386,25 +460,45 @@ export default function App({ start }: { start: Screen }) {
                     : 'Claim'
         }
         onStep={onStep}
-        onNew={() => (hasPrivateWork(j) ? ask.current?.showModal() : startNew())}
+        onNew={() => (hasUnsavedWork(j) ? setAsking(true) : startNew())}
       />
       <main className={`app screen-${step}`} key={step}>
         {body()}
       </main>
-      <dialog ref={ask} className="ask" aria-labelledby="ask-title">
-        <h2 id="ask-title" className="section-title">
-          Start a new check?
-        </h2>
-        <p>This clears the details and the letter you have here. They are not saved anywhere else.</p>
+      <Ask open={asking} title="Start a new check?" onClose={stay}>
+        <p>
+          {hasPrivateWork(j)
+            ? 'This clears the flight, your details and the letter you have here. They are not saved anywhere else.'
+            : 'This clears the flight and any fare you entered here.'}
+        </p>
         <div className="pair">
-          <button className="btn second" type="button" onClick={() => ask.current?.close()}>
+          <button className="btn second" type="button" onClick={stay}>
             Stay here
           </button>
           <button className="btn" type="button" onClick={startNew}>
             Discard and start new
           </button>
         </div>
-      </dialog>
+      </Ask>
+      <Ask open={swap !== null} title="Is this the same booking?" onClose={() => setSwap(null)}>
+        {swap && before && (
+          <>
+            <p>Your claim is for a different flight. You changed:</p>
+            <Changed changes={changesIn(flightBasis(before), flightBasis(swap.facts))} />
+            <button className="btn second choice" type="button" onClick={correct}>
+              <strong>Same booking, I am correcting it</strong>
+              <small>Your details stay. Anything you edited is marked for review.</small>
+            </button>
+            <button className="btn second choice" type="button" onClick={another}>
+              <strong>A different booking</strong>
+              <small>Starts a new claim with none of your old details. The {before.airline} claim stays open.</small>
+            </button>
+            <button className="link center" type="button" onClick={() => setSwap(null)}>
+              Go back to the form
+            </button>
+          </>
+        )}
+      </Ask>
       <div className="toast no-print" role="status">
         {toast && <p key={toast}>{toast}</p>}
       </div>

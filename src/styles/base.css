@@ -77,6 +77,29 @@ h2:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.logo-mark {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo-mark .hand {
+  stroke: var(--signal);
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease);
+}
+a:hover > .logo-mark .hand {
+  transform: rotate(360deg);
+}
+/* Anything that leaves Gateside opens its own tab, and says so. */
+a[target='_blank'][href^='http']:not(.btn)::after {
+  content: ' \2197' / ' (opens a new tab)';
+  font-size: 0.85em;
+  opacity: 0.7;
+}
 .plane {
   flex: none;
   fill: currentcolor;
@@ -337,6 +360,7 @@ h2:focus {
 .wordmark {
   display: inline-flex;
   align-items: center;
+  gap: 9px;
   min-height: 44px;
   margin-right: auto;
   font: 600 20px/24px var(--sans);

@@ -1,6 +1,8 @@
 # Outside testers
 
-Five are planned. Each opens the live link on their own phone, with no coaching. One row each.
+**None yet.** Five are planned. A row is added only for a person who tried it.
+
+Each opens the live link on their own phone, with no coaching.
 
 | When | Device and browser | Network | Path | Seconds to a letter | Calendar file opened | In their words | May quote, named as |
 |---|---|---|---|---|---|---|---|

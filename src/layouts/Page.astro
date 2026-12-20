@@ -13,6 +13,7 @@ import sans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-nor
 import sans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 import mono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
 import { Icon } from '../components/art/Icon';
+import { Mark } from '../components/art/Logo';
 import '../styles/base.css';
 
 interface Props {
@@ -75,7 +76,7 @@ const share = new URL('/share.png', Astro.site).href;
     {
       !app && (
         <header class="bar site-bar no-print">
-          <a class="wordmark" href="/">Gateside</a>
+          <a class="wordmark" href="/"><Mark /> Gateside</a>
           <nav class="bar-links" aria-label="Main">
             {links.map(([href, name]) => <a href={href} aria-current={here(href)}>{name}</a>)}
           </nav>

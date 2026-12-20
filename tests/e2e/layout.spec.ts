@@ -75,6 +75,10 @@ for (const [width, height] of SIZES)
     await page.goto('http://localhost:4330/check');
     await expect(page.getByLabel('Airline', { exact: true })).toBeEnabled();
     await sound(page, 'empty form');
+    if (height > 460) {
+      const show = await page.getByRole('button', { name: 'Show what applies' }).boundingBox();
+      expect(show!.y + show!.height, 'the form action is on the first screen').toBeLessThanOrEqual(height + 1);
+    }
     await tap(page, 'Show what applies');
     await sound(page, 'form errors');
     await page.getByLabel('Airline', { exact: true }).selectOption('United Nigeria Airlines');

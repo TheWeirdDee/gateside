@@ -1,12 +1,15 @@
 import { emptyDetails, type Details } from '../../pack/pack';
 import type { Minute } from '../../lib/time';
-import type { Draft } from './FlightForm';
+import { draftFrom, type Draft } from './FlightForm';
+import type { Basis } from './review';
 
 /** Text the passenger changed, beside the text it was changed from. */
 export interface Edit {
   text: string;
   /** What Gateside had written at the time. When that moves on, the edit is out of date. */
   from: string;
+  /** The facts behind that text, so a review can name what changed. */
+  basis?: Basis;
 }
 
 /**
@@ -53,6 +56,20 @@ const typed = (d: Details) => (Object.keys(emptyDetails) as (keyof Details)[]).s
 export const hasPrivateWork = (j: Journey | undefined) =>
   !!j && !j.isSample && (typed(j.details) || j.written !== null || !!j.edits.letter || !!j.edits.complaint);
 
+const blank = draftFrom({}, undefined, 0);
+/** The form holds something the passenger put there. The date is filled in for them, so it does not count. */
+const started = (d: Draft) => (Object.keys(blank) as (keyof Draft)[]).some((k) => k !== 'date' && d[k] !== blank[k]);
+
+/** Starting again would throw something away, private or not. */
+export const hasUnsavedWork = (j: Journey | undefined) =>
+  !!j &&
+  !j.isSample &&
+  (hasPrivateWork(j) || !!j.query || j.fare !== undefined || j.attached.length > 0 || (!!j.draft && started(j.draft)));
+
+/** A reload of this tab would lose something, because it was never stored. */
+export const losesOnReload = (j: Journey) =>
+  !j.isSample && !j.keep && (hasPrivateWork(j) || j.fare !== undefined || !!j.draft?.fare);
+
 const KEY = 'gateside.tab';
 
 /**
@@ -69,7 +86,7 @@ export function forTab(j: Journey): Partial<Journey> & { id: string } {
     query,
     draft,
     lost: {
-      fare: j.lost.fare || j.fare !== undefined,
+      fare: j.lost.fare || j.fare !== undefined || !!j.draft?.fare,
       claim: j.lost.claim || hasPrivateWork(j),
     },
   };

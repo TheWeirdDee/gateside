@@ -4,6 +4,43 @@
 .app-bar {
   padding: 0 6px;
 }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 6px 0 8px;
+  font: 600 20px/24px var(--sans);
+  letter-spacing: -0.03em;
+}
+.brand + .back {
+  position: relative;
+}
+@media (max-width: 1023px) {
+  .brand span {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .app-bar .brand {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .brand {
+    padding: 0 14px 0 12px;
+  }
+  .brand + .back {
+    margin-left: 4px;
+  }
+  .brand + .back::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    height: 20px;
+    border-left: 1px solid var(--line-strong);
+  }
+}
 .back {
   display: inline-flex;
   align-items: center;
@@ -201,8 +238,12 @@ main[class*='screen-'] {
 }
 @media (min-width: 1024px) {
   .split-app {
-    grid-template-columns: minmax(0, 1fr) 392px;
+    grid-template-columns: minmax(0, 1fr) 416px;
     align-items: start;
+  }
+  :is(.screen-form, .screen-edit) .split-app {
+    grid-template-columns: minmax(0, 680px) minmax(0, 416px);
+    justify-content: center;
   }
   .split-app.pack-details {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
@@ -212,7 +253,32 @@ main[class*='screen-'] {
     top: 88px;
   }
   .form-panel {
-    padding: 28px;
+    padding: 24px 28px;
+  }
+  /* Tighter on a desk, where the pointer is finer and the whole form should fit one screen. */
+  :is(.screen-form, .screen-edit) .form {
+    gap: 16px;
+  }
+  .form-panel .title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .form-panel :is(input:not([type='checkbox'], [type='radio']), select) {
+    min-height: 46px;
+    padding-block: 8px;
+  }
+  .form-panel .field {
+    gap: 6px;
+  }
+  /* The action is always in view, above the rest of a longer form. */
+  .form-panel .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -28px;
+    padding: 12px 28px;
+    background: rgb(20 21 23 / 94%);
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -1433,8 +1499,74 @@ textarea.paper:first-child {
   gap: 10px;
   border-color: var(--signal) !important;
 }
+.stale {
+  scroll-margin: 160px;
+}
 .stale p {
-  flex: 1 1 240px;
+  flex: 1 1 100%;
+}
+.stale:focus {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.stale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.changed {
+  display: grid;
+  width: 100%;
+  border-block: 1px solid var(--line);
+}
+.changed > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+.changed > div + div {
+  border-top: 1px solid var(--line);
+}
+.changed dt {
+  color: var(--grey-700);
+}
+.changed dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.changed del {
+  color: var(--grey-700);
+}
+.changed ins {
+  font-weight: 600;
+  text-decoration: none;
+}
+.changed .icon {
+  margin: 0 4px;
+  vertical-align: -2px;
+}
+.btn.choice {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  height: auto;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: normal;
+}
+.choice small {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 400;
+  color: var(--grey-700);
+}
+.menu-panel small {
+  display: block;
+  font: 400 13px/17px var(--sans);
+  color: var(--grey-700);
 }
 .status {
   display: grid;
@@ -1704,4 +1836,12 @@ p.tally {
 fieldset.form:disabled .btn {
   color: var(--paper);
   background: linear-gradient(180deg, #fff, #dedfdc);
+}
+@media (max-width: 359px) {
+  .tool {
+    padding: 6px 8px;
+  }
+  .tool .icon {
+    display: none;
+  }
 }

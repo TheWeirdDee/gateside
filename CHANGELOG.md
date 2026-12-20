@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0, 20 December 2026
+
+- A logo, on every page and as the app icon.
+- A broken shared link now leads to a form that works.
+- Changing the flight asks whether it is the same booking. Another booking gets its own claim, and the first stays open in the menu.
+- Text edited before the facts changed cannot be copied, emailed, shared, printed or filed until it is reviewed or replaced.
+- "Start a new check" asks before it discards a flight or a fare, not only a letter.
+- Links to other sites open a new tab. The form's main action stays in view on a laptop.
+
 ## 1.1.0, 20 December 2026
 
 - Each flight is its own journey. Two tabs no longer mix their claims, and Back brings every answer back.

@@ -316,7 +316,7 @@ export function FlightForm(props: Props) {
             <Title focus={editing}>{editing ? 'Edit your flight' : 'Check your flight'}</Title>
             <p className="grey">
               {editing
-                ? 'Change what is wrong. Your letter keeps any words you edited.'
+                ? 'Change what is wrong. For another booking, Gateside starts a new claim.'
                 : 'The airline, the route and the time are enough to start.'}
             </p>
           </div>

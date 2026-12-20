@@ -1,5 +1,6 @@
 ---
 import { sources } from '../../rules/clauses';
+import { Mark } from '../art/Logo';
 import { clauseCount } from '../../data/evidence';
 const out = ['What applies now', 'The airline letter', 'The NCAA complaint'];
 const y = [60, 180, 300];
@@ -17,8 +18,8 @@ const y = [60, 180, 300];
     <svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
       {y.map((v) => <><path d={`M270 ${v} C 380 ${v}, 380 180, 450 180`} /><path d={`M550 180 C 620 180, 620 ${v}, 730 ${v}`} /></>)}
     </svg>
-    <ul>{sources.map((s) => <li><a href={s.url}><strong>{s.name}</strong><span class="small grey">{s.version}</span></a></li>)}</ul>
-    <p class="hub">Gateside</p>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="noreferrer"><strong>{s.name}</strong><span class="small grey">{s.version}</span></a></li>)}</ul>
+    <p class="hub"><Mark size={34} /> Gateside</p>
     <ul>{out.map((o) => <li><span><strong>{o}</strong></span></li>)}</ul>
   </div>
   <div class="panel differ reveal">

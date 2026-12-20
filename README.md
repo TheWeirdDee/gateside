@@ -1,40 +1,61 @@
-# Gateside
+<p align="center"><img src="public/icon.svg" alt="" width="72" height="72"></p>
+<h1 align="center">Gateside</h1>
+<p align="center"><strong>Your flight in Nigeria is delayed or cancelled. Know what to ask for.</strong></p>
+<p align="center">
+  <a href="https://gateside.mummer-app.workers.dev">Live app</a> ·
+  <a href="https://gateside.mummer-app.workers.dev/sample">Try a reported delay</a> ·
+  <a href="https://gateside.mummer-app.workers.dev/rules">Rules</a> ·
+  <a href="https://gateside.mummer-app.workers.dev/evidence">Evidence</a> ·
+  <a href="https://gateside-seven.vercel.app">Second host</a>
+</p>
+<p align="center">
+  <a href="https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml"><img src="https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+</p>
 
-**Your flight is delayed. Know what to ask for.**
+Say what happened to the flight. Gateside shows what may apply under Part 19 of Nigeria's civil aviation rules, quotes each clause, and writes the letter to the airline. No account is needed.
 
-Gateside is for passengers on flights within Nigeria. Say what happened to the flight, and it shows what may apply under Part 19 of the civil aviation rules, quotes each clause, and writes the letter to the airline.
+Built for Zura Hack: Beta Edition, Social Impact track.
 
-**Live:** [gateside.mummer-app.workers.dev](https://gateside.mummer-app.workers.dev), and on Vercel at [gateside-seven.vercel.app](https://gateside-seven.vercel.app)
+![What may apply to a delayed flight, with a timeline of the wait and the clause behind each item](docs/images/result-desktop.webp)
 
-![The Gateside landing page](public/share.png)
+<p align="center">
+  <img src="docs/images/form-phone.webp" alt="The flight form on a phone" width="260">
+  <img src="docs/images/result-phone.webp" alt="What may apply, on a phone" width="260">
+  <img src="docs/images/letter-phone.webp" alt="A sample airline letter, ready to edit, on a phone" width="260">
+</p>
+
+<p align="center"><sub>Example Air and its flight are made up. The letter is the app's own marked sample.</sub></p>
+
+## The problem
+
+Part 19 sets out what an airline should do during a delay, hour by hour: a reason, refreshments, a refund choice, a hotel. A passenger at the gate rarely has those clauses to hand, or a way to put them to the airline.
+
+[Daily Trust reported](https://dailytrust.com/?p=1952804) NCAA's summary for August 2026: 4,765 of 7,961 domestic flights ran late, and 642 of them ran past two hours, where refreshments begin. [Air Peace disputes the summary](https://blueprint.ng/?p=846940) and says more than 700 of its flights are missing.
+
+Gateside is for passengers checking their own domestic flight, often on a phone with a weak connection.
 
 ## Try it in a minute
 
-1. Open [the reported delay](https://gateside.mummer-app.workers.dev/sample). It is an Air Peace flight from Lagos to Enugu that the press reported in September 2026.
-2. Choose "See what applies". The wait known from the reports is 5 minutes. The announced change is 10 hours 5 minutes. They are kept apart.
-3. Choose "Prepare my claim", then "Use sample details", then "Write my letter".
+1. Open [the reported delay](https://gateside.mummer-app.workers.dev/sample), an Air Peace flight from Lagos to Enugu that the press reported in September 2026, and choose **See what applies**.
+2. Compare the two times. The reports support a wait of 5 minutes. The airline announced a change of 10 hours 5 minutes. An announced time does not show that anyone waited, so Gateside keeps them apart.
+3. Choose **Read the clause** under any item.
+4. Choose **Prepare my claim**, **Use sample details**, then **Write my letter**.
+5. Open **NCAA complaint** and **Refund date** beside the letter.
 
-Nothing is sent, and no sign-up is needed.
-
-## Why it matters
-
-Part 19 sets out what an airline should do during a delay, hour by hour. A passenger at the gate rarely has it to hand.
-
-In August 2026, 4,765 of 7,961 domestic flights ran late, according to [Daily Trust's report](https://dailytrust.com/?p=1952804) of NCAA's summary. Of those, 642 ran past two hours, where refreshments begin. [Air Peace disputes the summary](https://blueprint.ng/?p=846940) and says more than 700 of its flights are missing.
+Everything in the sample is marked as a sample, and nothing is sent. For a flight of your own, use **Check my flight**. That adds nothing to any shared page.
 
 ## What it does
 
-| Part | What you get |
+| Part | What the passenger gets |
 |---|---|
-| Delay check | What applies now, what comes next and when, against the real clock |
-| Cancellation check | Refund or another flight, and compensation when you were told less than 24 hours before |
+| Delay or cancellation check | What may apply now, what comes next and when, and what one more fact would settle |
+| Clauses | The wording, page and source behind every item |
 | Money | Refund and compensation as two separate amounts, never added up |
-| Airline letter | Built only from facts you gave. You can edit it, then copy, email, share or print it |
-| NCAA complaint | A draft until you say the airline has had your letter and the matter is not resolved |
-| Edits | Your words are kept when an answer changes, with a note that they are out of date |
-| Refund date | A calendar file for day 14, counted from the day you asked |
-| Shared flight page | Anonymous reports from others on the flight. Remove yours at any time |
-| Offline | After one visit, everything except the shared page works with no connection |
+| Airline letter | Built only from facts the passenger gave. Edit, copy, email, share or print it |
+| Review before sending | If the facts change after an edit, the old text cannot be copied, emailed, shared or printed until it is reviewed or replaced |
+| NCAA complaint | A draft until the airline has had the letter and the matter is not resolved |
+| Refund date | A calendar file for day 14, counted from the day the passenger asked |
+| Shared flight page | Anonymous reports from others on the same flight, removable at any time |
 
 ## The six-hour question
 
@@ -46,62 +67,76 @@ NCAA's published texts do not agree on compensation for a domestic delay over si
 | [NCAA text, Amendment 4, April 2023](https://ncaa.gov.ng/media/co1nbi24/nig-cars-part-19-consumer-protection.pdf) | Printed |
 | [NCAA statement of compliance, undated](https://ncaa.gov.ng/media/rwgp0f2z/soc-nig-cars-part-19.pdf) | Printed |
 
-Gateside shows the difference, asks the airline about it in the letter, and does not count that compensation as due. NCAA has not been asked to settle it.
+Gateside shows the difference, asks the airline about it in the letter, and does not count that compensation as due. NCAA has not been asked to settle it. Other open readings are in [the decisions file](evidence/decisions.md).
 
 ## How it works
 
 ```mermaid
-flowchart LR
-  F[Your flight] --> E[Rules engine]
-  C[(44 quoted clauses)] --> E
-  E --> R[What applies]
-  R --> P[Letter, complaint, refund date]
-  F --> S[Shared flight page]
-  S <--> W[(Worker and D1)]
+flowchart TD
+  U[Passenger] --> UI
+  subgraph device [On the device, no server needed]
+    UI[Astro pages and a React app]
+    C[44 quoted clauses] --> E[Rules engine]
+    UI --> E
+    E --> R[What may apply, and when]
+    R --> D[Letter, complaint and calendar file]
+    UI <--> J[One journey per flight, in memory]
+    J -. only if asked .-> S[Session storage of this tab]
+    P[Service worker] -. saved copy of the app .-> UI
+  end
+  UI -. optional anonymous report .-> W
+  subgraph online [Cloudflare]
+    W[Reports API: origin, schema and rate checks] --> DB[(D1)]
+    T[Daily clean-up] --> DB
+  end
 ```
 
-- The clauses are data in `src/rules/part19.json`, each with its page and source.
-- `src/rules/engine.ts` applies them. It is plain code. No AI model decides what applies.
-- A wait and an announced time are separate facts. A new time alone never shows that a passenger waited.
-- A missing fact is shown as a question, not filled in.
-- Each flight is a journey with its own id, held by one tab. Two tabs cannot mix two claims.
-- Where the rules are silent, `/rules` says so and gives the reading used.
+- The rules engine is plain TypeScript. No AI model decides what applies.
+- A missing fact becomes a question. It is never filled in.
+- Each flight is a journey with its own id, held by one tab, so two tabs cannot mix two claims.
+- Cloudflare serves the app and the API. Vercel serves the same app, built separately, and uses the same API.
 
 ## What has been checked
 
-| What | Result | Where |
+Checked on 20 December 2026.
+
+| What | Result | Record |
 |---|---|---|
-| Quotations against the printed page | 44 of 44 match | `evidence/clause-check.md` |
-| Unit and Worker tests | 166 pass | `npm test` |
-| Browser tests, every screen at 12 sizes from 320 to 1920 px | 79 pass | `npm run test:e2e` |
-| Press reports run through the engine | 10 reports: 5 with a wait, 2 with only a new time, 3 with too little to run | `npm run press-run` |
+| Quotations against the printed page | 44 of 44 match | [clause-check.md](evidence/clause-check.md) |
+| Unit and Worker tests | 169 pass | [test-count.json](evidence/test-count.json) |
+| Browser tests in Chromium, phone and laptop, 12 sizes from 320 to 1920 px | 101 pass. 25 are skipped because they set their own screen size and only need to run once | [CI runs](https://github.com/TheWeirdDee/gateside/actions/workflows/ci.yml) |
+| Press reports run through the engine | 10 reports: 5 with a wait, 2 with only a new time, 3 with too little to run | [press-run.json](evidence/press-run.json) |
+| Shared reports on the live sites | One browser on each host saw both sample reports, then both were removed | Run by hand |
 
-### Not checked yet
+**Not checked yet**
 
-- The browser tests of the shared page use a stand-in for its API. The live API was checked separately with two browsers.
-- No outside tester has finished the journey.
-- The calendar file has not been opened in a phone's own calendar app.
+- No outside tester has finished the journey. The [tester](evidence/outside-users.md), [timing](evidence/judge-path.md), [network](evidence/networks.md) and [calendar app](evidence/reminder-check.md) files hold plans, not results.
+- Safari, Firefox and real phones have not been tested.
 - The builder has not signed off each press report row. The coding assistant opened the sources.
 - No airline or NCAA reply to a letter or complaint has been seen.
 
 ## Privacy
 
-Your name, contact, booking reference, fare and letter stay in the browser's memory. A reload clears them and says so. Tick "Keep this claim if the page reloads" and they stay in that one tab until you close it. The flight itself, with no fare or name, is remembered on the device so you can resume the last check.
+Name, contact, booking reference, fare and letter stay in the browser's memory. A reload clears them and says so. Ticking "Keep this claim if the page reloads" holds them in that one tab. A browser that restores closed tabs may bring that copy back, so leave it off on a shared device.
 
-A shared page holds only answers picked from fixed lists. Each is stored under a one-way hash of a random key kept on your device, and is deleted 30 days after its last change. There are no accounts, cookies or analytics.
+The last flight checked is remembered on the device without the fare or name. The route and time are in the page address, so a link you share shows them.
 
-Flight details such as the route and time are in the page address, so a link you share shows them. A shared link leaves out payment and ticket facts.
+A shared page holds only answers picked from fixed lists. Each is stored under a one-way hash of a random key kept on the device, and is deleted 30 days after its last change. Reports are anonymous and nobody verifies them. There are no accounts, cookies or analytics. The API logs each call's route, status and time taken, and Cloudflare keeps its own operating logs.
+
+**Offline:** once the browser has finished saving the app, checks, letters, rules and calendar files work without a connection. The first visit needs a few seconds online for that, each host saves its own copy, and a browser may clear it. Shared reports, email and NCAA's portal always need a connection.
 
 ## Run it
 
-Node 22.23.4 or later.
+You need Git and Node 24.13.1, the version in [.nvmrc](.nvmrc). Node 22.23.4 or later should also work.
 
 ```sh
-npm install
+git clone https://github.com/TheWeirdDee/gateside.git
+cd gateside
+npm ci
 npm run dev
 ```
 
-That serves the site at `http://localhost:4321`. For the shared pages as well:
+That serves the app at `http://localhost:4321`. For the shared pages as well:
 
 ```sh
 npm run build
@@ -109,49 +144,75 @@ npm run db:migrate:local
 npm run worker:dev
 ```
 
-That serves the site and its API at `http://localhost:8787`.
+That serves the app and its API at `http://localhost:8787`.
 
-## Check the results yourself
+### Run the checks
 
 ```sh
+npm run lint
+npm run check
 npm test
+npm run build
 npm run press-run
 npx playwright install chromium
 npm run test:e2e
 ```
 
-## Deploy
+The browser tests use a stand-in for the reports API. Set `BASE_URL` to run `tests/e2e/claims.spec.ts` against a site that is already up.
 
-- **Cloudflare:** set your addresses in `ALLOWED_ORIGINS` in `wrangler.jsonc`, then `npm run db:migrate:remote` and `npm run deploy:worker`.
-- **Vercel:** build with `PUBLIC_API_BASE` set to the Worker's address, then `npm run deploy:vercel`.
+## Deploy your own
 
-## API
+1. Create a database with `npx wrangler d1 create gateside` and put its id in [wrangler.jsonc](wrangler.jsonc). Keep the binding name `DB`.
+2. Put your own addresses in `ALLOWED_ORIGINS`.
+3. Run `npm run db:migrate:remote`, then `npm run deploy:worker`.
+4. Open `/api/health` on your Worker.
 
-| Call | Returns |
+For a second host on Vercel, link a project of your own, set `PUBLIC_API_BASE` to the Worker's address for the build, and run `npm run deploy:vercel`. Its address must be in `ALLOWED_ORIGINS`.
+
+| Setting | Used by | What it does |
+|---|---|---|
+| `ALLOWED_ORIGINS` | Worker | Sites that may add or remove reports |
+| `ANSWERS_ENABLED` | Worker | Turns new reports off. Removing still works |
+| `SAMPLE_ID` | Worker | The sample flight, which has no date limit |
+| `BUILD_ID` | Worker | The build shown by `/api/health` |
+| `PUBLIC_API_BASE` | Build | Address of the API. Empty when the Worker serves the app |
+| `PUBLIC_LIVE_HOST` | Build | The site's public address |
+| `PUBLIC_BUILD_ID`, `PUBLIC_REPO_URL` | Build | Shown on the Evidence page |
+
+## Reports API
+
+| Call | Does |
 |---|---|
+| `GET /api/health` | Says whether the API is up, and its build |
 | `GET /api/flight?f=<id>` | Counts for one flight. Count 0 when nobody has reported |
-| `POST /api/flight/answers` | Saves one device's report, then the same counts |
+| `POST /api/flight/answers` | Saves one device's report, then returns the counts |
 | `DELETE /api/flight/answers` | Removes that device's report |
-| `GET /api/health` | Whether the API is up, and its build |
 
-An id looks like `air-peace_lagos_enugu_20260921_0645`.
+An id looks like `air-peace_lagos_enugu_20260921_0645`. Reports are taken from two days before a flight to 14 days after it, up to 500 a flight. A device can write 6 times and read 60 times a minute. The accepted answers are in [answers.ts](src/flight/answers.ts).
 
-## Project layout
+## Where things are
 
 ```
 src/rules/       clauses, sources, engine, readings and wording
 src/pack/        letter, complaint and calendar file
 src/flight/      shared page ids, questions and counts
-src/components/  landing and app screens
-worker/          API and its one table
+src/components/  landing page and app screens
+src/pages/       addresses, with Rules and Evidence
+worker/          reports API and its one table
 evidence/        what was checked and what it returned
 tests/           unit, Worker and browser tests
 ```
 
-## Built with
+Built with Astro, React, TypeScript, Zod, Vite PWA, Cloudflare Workers, D1, Vitest and Playwright.
 
-Astro, React, TypeScript, Zod, Vite PWA, Cloudflare Workers, D1, Wrangler, Vitest, Playwright, sharp, ESLint, Prettier and tsx. IBM Plex Sans and Mono are under the SIL Open Font License, via Fontsource. The map outline is from Natural Earth, public domain.
+## Limits, and what comes next
 
-Built by TheWeirdDee for Zura Hack: Beta Edition, with Claude Code as coding assistant.
+Gateside covers flights within Nigeria only. It does not track aircraft, file complaints, or settle whether an airline owes money. It is not part of NCAA or any airline, and it gives information, not legal advice.
 
-Gateside is independent. It is not part of NCAA or any airline, and it gives information, not legal advice. [MIT licence](LICENSE), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
+Next: five passengers using it on their own phones with no coaching, the calendar file opened in real calendar apps, and the open readings of Part 19 put to an aviation or consumer-rights lawyer.
+
+## Credits
+
+Built by [TheWeirdDee](https://github.com/TheWeirdDee), with Claude Code as coding assistant. IBM Plex Sans and Mono are under the SIL Open Font License, via Fontsource. The map outline is from Natural Earth, public domain.
+
+[MIT licence](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

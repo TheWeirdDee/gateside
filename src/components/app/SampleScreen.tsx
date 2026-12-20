@@ -96,7 +96,9 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
               {sample.sources.map((x, i) => (
                 <span key={x.url}>
                   {i > 0 && ' and '}
-                  <a href={x.url}>{x.name}</a>
+                  <a href={x.url} target="_blank" rel="noreferrer">
+                    {x.name}
+                  </a>
                 </span>
               ))}
               .

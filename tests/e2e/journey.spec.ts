@@ -179,8 +179,9 @@ test('edits outlive changed answers until a new draft is asked for', async ({ pa
   await page.getByText('A copy of your ticket.').click();
   await expect(page.getByTestId('complaint')).toHaveValue('My complaint.');
   await expect(page.getByText(/Your words are still here, unchanged/)).toBeVisible();
-  await expect(page.getByRole('link', { name: "Open NCAA's portal" })).toBeVisible();
   await tap(page, 'Replace with a new draft');
+  await tap(page, 'Replace');
+  await expect(page.getByRole('link', { name: "Open NCAA's portal" })).toBeVisible();
   await expect(page.getByTestId('complaint')).toHaveValue(/^COMPLAINT UNDER PART 19/);
   await page.getByRole('tab', { name: 'Airline letter' }).click();
   await expect(letter(page)).toHaveValue('My letter.');
@@ -189,6 +190,7 @@ test('edits outlive changed answers until a new draft is asked for', async ({ pa
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await page.getByLabel('Scheduled departure: time').fill('09:00');
   await tap(page, 'Show what applies');
+  await page.getByRole('button', { name: /^Same booking/ }).click();
   await tap(page, 'Prepare my claim');
   await tap(page, 'Write my letter');
   await expect(letter(page)).toHaveValue('My letter.');

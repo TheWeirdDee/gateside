@@ -56,8 +56,8 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
         </tbody>
       </table>
       <p class="prose small grey">
-        These bands come from press reports of NCAA's summary: <a href="https://dailytrust.com/?p=1952804">Daily Trust</a> and <a href="https://allafrica.com/stories/202609160376.html">Premium Times via allAfrica</a>.
-        Air Peace disputes the summary and says more than 700 of its flights are missing from it, as <a href="https://blueprint.ng/?p=846940">Blueprint</a> reports.
+        These bands come from press reports of NCAA's summary: <a href="https://dailytrust.com/?p=1952804" target="_blank" rel="noreferrer">Daily Trust</a> and <a href="https://allafrica.com/stories/202609160376.html" target="_blank" rel="noreferrer">Premium Times via allAfrica</a>.
+        Air Peace disputes the summary and says more than 700 of its flights are missing from it, as <a href="https://blueprint.ng/?p=846940" target="_blank" rel="noreferrer">Blueprint</a> reports.
       </p>
     </section>
 
@@ -78,7 +78,7 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
             </summary>
             <dl class="pairs">
               <dt>The report</dt>
-              <dd>{r.reported} {r.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.name}</a></>)}{!r.domestic && <span class="grey"> Not shown to be domestic.</span>}{r.dateNote && <span class="grey"> Date: {r.dateNote}.</span>}</dd>
+              <dd>{r.reported} {r.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url} target="_blank" rel="noreferrer">{x.name}</a></>)}{!r.domestic && <span class="grey"> Not shown to be domestic.</span>}{r.dateNote && <span class="grey"> Date: {r.dateNote}.</span>}</dd>
               <dt>The engine</dt>
               <dd>
                 {!r.output && 'Not run. Too little is stated.'}
@@ -105,7 +105,7 @@ const route = (a: string | null, b: string | null) => `${a ?? 'not stated'} to $
     <section id="texts">
       <h2 class="section-title">Three NCAA texts compared</h2>
       <ul class="lines">
-        {sources.map((x) => <li><a href={x.url}>{x.name}</a>, {x.version}. {x.sixHours}</li>)}
+        {sources.map((x) => <li><a href={x.url} target="_blank" rel="noreferrer">{x.name}</a>, {x.version}. {x.sixHours}</li>)}
       </ul>
       <p class="prose small grey">37 of the 42 Gazette clauses read the same, word for word, in the April 2023 text. The other five differ in "25 %" against "per cent", one "and", or page layout.</p>
     </section>

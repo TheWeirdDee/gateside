@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { draftFrom } from '../../src/components/app/FlightForm';
-import { forTab, hasPrivateWork, newJourney } from '../../src/components/app/journey';
+import { forTab, hasPrivateWork, hasUnsavedWork, losesOnReload, newJourney } from '../../src/components/app/journey';
+import { changesIn, leftIn } from '../../src/components/app/review';
 import { emptyDetails } from '../../src/pack/pack';
 
 const now = 29_000_000;
@@ -34,4 +35,28 @@ test('only real work is guarded', () => {
 });
 test('every journey has its own id', () => {
   expect(new Set(Array.from({ length: 200 }, () => newJourney().id)).size).toBe(200);
+});
+test('anything typed is unsaved work, and a filled-in date is not', () => {
+  const draft = draftFrom({}, undefined, now);
+  expect(hasUnsavedWork(newJourney())).toBe(false);
+  expect(hasUnsavedWork(newJourney({ draft }))).toBe(false);
+  expect(hasUnsavedWork(newJourney({ draft: { ...draft, airline: 'Ibom Air' } }))).toBe(true);
+  expect(hasUnsavedWork(newJourney({ draft: { ...draft, fare: '5' } }))).toBe(true);
+  expect(hasUnsavedWork(newJourney({ query: 'e=delay' }))).toBe(true);
+  expect(hasUnsavedWork({ ...filled, isSample: true })).toBe(false);
+});
+test('only what is not stored is lost on a reload', () => {
+  const draft = draftFrom({}, undefined, now);
+  expect(losesOnReload(newJourney({ draft: { ...draft, airline: 'Ibom Air' } }))).toBe(false);
+  expect(losesOnReload(newJourney({ draft: { ...draft, fare: '5' } }))).toBe(true);
+  expect(losesOnReload(filled)).toBe(true);
+  expect(losesOnReload({ ...filled, keep: true })).toBe(false);
+});
+test('a review names old facts still in the text, and not ones that are still true', () => {
+  const was = { Airline: 'Ibom Air', From: 'Lagos', To: 'Abuja', Name: '' };
+  const is = { Airline: 'Air Peace', From: 'Abuja', To: 'Lagos', Name: 'A Person' };
+  const changes = changesIn(was, is);
+  expect(changes.map((c) => c.label)).toEqual(['Airline', 'From', 'To', 'Name']);
+  expect(leftIn('IBOM AIR, Lagos to Abuja', changes, is)).toEqual(['Ibom Air']);
+  expect(leftIn('Air Peace', changes, is)).toEqual([]);
 });

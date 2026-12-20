@@ -665,7 +665,7 @@ html:not(.js) .pane {
   display: grid;
   gap: 12px;
 }
-.nodes svg {
+.nodes > svg {
   display: none;
 }
 .nodes ul {
@@ -687,8 +687,10 @@ html:not(.js) .pane {
   border-color: var(--ink);
 }
 .hub {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   padding: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -782,6 +784,9 @@ html:not(.js) .pane {
   max-width: 320px;
 }
 .foot-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 20px;
   letter-spacing: -0.03em;
 }
@@ -907,7 +912,7 @@ html:not(.js) .pane {
     gap: 90px;
     align-items: center;
   }
-  .nodes svg {
+  .nodes > svg {
     display: block;
     position: absolute;
     inset: 0;
@@ -915,7 +920,7 @@ html:not(.js) .pane {
     height: 100%;
     z-index: -1;
   }
-  .nodes path {
+  .nodes > svg path {
     fill: none;
     stroke: var(--grey-500);
     stroke-width: 1.5;
@@ -957,4 +962,17 @@ html:not(.js) .pane {
   .demo-tools span {
     padding: 7px 8px;
   }
+}
+/* The arrow on a source sits in its corner, not on a line of its own. */
+.nodes li > a {
+  position: relative;
+  padding-right: 36px;
+}
+.nodes li > a::after {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.hub .hand {
+  stroke: #b36f00;
 }

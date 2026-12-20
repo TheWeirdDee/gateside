@@ -3,6 +3,7 @@ import type { Card, Facts, MoneyLine, Result, RuleId, State } from '../../rules/
 import { Icon, type IconName } from '../art/Icon';
 import { findClause, sourceOf } from '../../rules/clauses';
 import { hhmm, longDay } from '../../lib/time';
+import type { Change } from './review';
 
 export const Tag = ({ clause }: { clause: string }) => <span className="tag">{clause}</span>;
 
@@ -85,6 +86,57 @@ export function Check({
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>{children}</span>
     </label>
+  );
+}
+
+/** Each fact that moved, as it was and as it is. */
+export const Changed = ({ changes }: { changes: Change[] }) => (
+  <dl className="changed">
+    {changes.map((c) => (
+      <div key={c.label}>
+        <dt>{c.label}</dt>
+        <dd>
+          <del>{c.was || 'Not given'}</del> <span className="hidden-text">is now</span>
+          <Icon name="next" size={14} /> <ins>{c.now || 'Not given'}</ins>
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
+/** A question that has to be answered before anything is thrown away. Escape always means "no". */
+export function Ask({
+  open,
+  title,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (open) ref.current?.showModal();
+    else ref.current?.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      className="ask no-print"
+      aria-labelledby={id}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+    >
+      <h2 id={id} className="section-title">
+        {title}
+      </h2>
+      {open && children}
+    </dialog>
   );
 }
 

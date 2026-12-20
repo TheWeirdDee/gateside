@@ -1,6 +1,7 @@
 ---
 import { clauseCount, repo, tests } from '../../data/evidence';
 import { Icon } from '../art/Icon';
+import { Mark } from '../art/Logo';
 ---
 
 <section class="wrap">
@@ -12,9 +13,9 @@ import { Icon } from '../art/Icon';
 </section>
 <footer class="foot">
   <div class="wrap foot-cols">
-    <div class="stack"><strong class="foot-name">Gateside</strong><p class="grey small">Independent. Not part of NCAA or any airline. Information, not legal advice.</p></div>
+    <div class="stack"><strong class="foot-name"><Mark size={30} /> Gateside</strong><p class="grey small">Independent. Not part of NCAA or any airline. Information, not legal advice.</p></div>
     <ul><li><a href="/check">Check my flight</a></li><li><a href="/sample">Reported example</a></li><li><a href="/#how">How it works</a></li></ul>
     <ul><li><a href="/rules">{clauseCount} clauses, quoted</a></li><li><a href="/evidence">{tests ? `${tests.passed} tests and the evidence` : 'Evidence'}</a></li><li><a href="/evidence#credits">Credits</a></li></ul>
-    <ul>{repo && <li><a href={repo}>Source code</a></li>}<li><a href="https://cpd.ncaa.gov.ng/complaints/new">NCAA complaint portal</a></li><li class="grey small">Built for Zura Hack: Beta Edition</li></ul>
+    <ul>{repo && <li><a href={repo} target="_blank" rel="noreferrer">Source code</a></li>}<li><a href="https://cpd.ncaa.gov.ng/complaints/new" target="_blank" rel="noreferrer">NCAA complaint portal</a></li><li class="grey small">Built for Zura Hack: Beta Edition</li></ul>
   </div>
 </footer>
