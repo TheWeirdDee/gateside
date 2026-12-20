@@ -1,0 +1,72 @@
+---
+import { airlineLetter, emptyDetails, sampleDetails } from '../../pack/pack';
+import { sample, sampleClock, sampleFacts } from '../../data/sample';
+import { evaluate } from '../../rules/engine';
+import { hhmm } from '../../lib/time';
+import { Icon } from '../art/Icon';
+import { RouteMap } from '../art/RouteMap';
+import { Ticket } from '../art/Ticket';
+
+const steps = [
+  { id: 'say', title: 'Say what happened', text: 'Delayed or cancelled, the airline, the route and the time.' },
+  { id: 'see', title: 'See what applies', text: 'Each item shows when it starts, and the clause behind it.' },
+  { id: 'send', title: 'Send the letter', text: 'Written from your facts. Edit it, then copy, email or print.' },
+  { id: 'keep', title: 'Keep the date', text: 'Asked for a refund? Put day 14 in your calendar.' },
+];
+const r = evaluate(sampleFacts, sampleClock);
+const cards = r.cards.slice(0, 4);
+const letter = airlineLetter(sampleFacts, r, { ...emptyDetails, ...sampleDetails }, sampleClock, true).split('\n').slice(0, 17).join('\n');
+// 21 September 2026 is a Monday. Day 14 is Monday 5 October.
+const days = Array.from({ length: 21 }, (_, i) => (i < 10 ? 21 + i : i - 9));
+---
+
+<section class="wrap" id="how" data-auto="6500">
+  <div class="head">
+    <h2 class="h reveal">How it works</h2>
+    <p class="small grey">A reported {sample.airline} delay, with sample details. <button type="button" class="pause" data-pause>Pause</button></p>
+  </div>
+  <div class="how">
+    <div class="how-tabs" role="tablist" aria-label="How it works">
+      {
+        steps.map((s, i) => (
+          <button type="button" role="tab" id={`how-${s.id}`} aria-controls={`show-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab>
+            <span class="num mono" aria-hidden="true">{i + 1}</span>
+            <span><strong>{s.title}</strong><span class="grey">{s.text}</span></span>
+            <span class="bar-fill" aria-hidden="true" />
+          </button>
+        ))
+      }
+    </div>
+    <div class="show panel">
+      <div class="pane on" role="tabpanel" id="show-say" aria-labelledby="how-say" data-panel>
+        <div class="demo-form">
+          <p class="demo-seg"><b>Delayed</b><span>Cancelled</span></p>
+          <p class="demo-field"><span>Airline</span><b>{sample.airline}</b></p>
+          <p class="demo-field"><span>Scheduled</span><b class="mono">{hhmm(sampleFacts.scheduled)}</b></p>
+          <p class="demo-field"><span>They gave a new time</span><b class="mono">{hhmm(sampleFacts.newTime!)}</b></p>
+        </div>
+        <div class="demo-ticket">
+          <RouteMap from={sample.from} to={sample.to} codes={false} />
+          <Ticket airline={sample.airline} from={sample.from} to={sample.to} scheduled={sampleFacts.scheduled} newTime={sampleFacts.newTime} />
+        </div>
+      </div>
+      <div class="pane" role="tabpanel" id="show-see" aria-labelledby="how-see" data-panel>
+        <p class="demo-clock mono">{r.clock}</p>
+        <ul class="demo-list">
+          {cards.map((c) => <li class={c.state}><span>{c.text}</span><span class="mono small">{c.when || c.clauses[0]}</span></li>)}
+        </ul>
+      </div>
+      <div class="pane" role="tabpanel" id="show-send" aria-labelledby="how-send" data-panel>
+        <div class="demo-tools"><span class="main"><Icon name="copy" size={16} /> Copy</span><span><Icon name="mail" size={16} /> Email it</span><span><Icon name="print" size={16} /> Print</span></div>
+        <div class="demo-paper"><pre>{letter}</pre></div>
+      </div>
+      <div class="pane" role="tabpanel" id="show-keep" aria-labelledby="how-keep" data-panel>
+        <div class="demo-cal" aria-hidden="true">
+          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => <i>{d}</i>)}
+          {days.map((d, i) => <span style={`--i:${i}`} class={i === 0 ? 'a' : i === 14 ? 'b' : i < 14 ? 'c' : undefined}>{d}</span>)}
+        </div>
+        <p><strong>Asked on Mon 21 Sep. Day 14 is Mon 5 Oct.</strong><br /><span class="grey">A planning date. Part 19 does not say how the 14 days are counted.</span></p>
+      </div>
+    </div>
+  </div>
+</section>

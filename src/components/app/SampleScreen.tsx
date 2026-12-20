@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { evaluate } from '../../rules/engine';
 import { checkpoints, sample, SAMPLE_ID, sampleFacts } from '../../data/sample';
 import { toQuery } from '../../lib/link';
 import { duration, type Minute } from '../../lib/time';
+import { Icon } from '../art/Icon';
+import { RouteMap } from '../art/RouteMap';
 import { Title } from './parts';
 import { Timeline } from './Timeline';
 
@@ -31,49 +33,22 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
   const [at, setAt] = useState(sampleFacts.seenAt!);
   const facts = { ...sampleFacts, seenAt: at };
   const r = evaluate(facts, at);
+  // Sources are in view where there is room for them, and one tap away on a phone.
+  const [sources, setSources] = useState(false);
+  useEffect(() => setSources(matchMedia('(min-width: 1024px)').matches), []);
   return (
-    <div className="grid cols" data-shot="sample">
-      <div className="stack c1-6" style={{ gap: 20 }}>
-        <p className="label">{sample.label}</p>
+    <div className="split-app sample">
+      <div className="panel stack" style={{ gap: 20 }}>
+        <p className="sample-strip">
+          <strong>{sample.label}</strong>
+        </p>
         <Title focus={false}>
           {sample.airline}, {sample.from} to {sample.to}
         </Title>
-        <dl className="facts">
-          <div>
-            <dt>Scheduled</dt>
-            <dd>06:45</dd>
-          </div>
-          <div>
-            <dt>New time given</dt>
-            <dd>16:50</dd>
-          </div>
-          <div>
-            <dt>Announced change</dt>
-            <dd>{duration(r.announced!)}</dd>
-          </div>
-          <div>
-            <dt>Actual departure</dt>
-            <dd>Not reported</dd>
-          </div>
-        </dl>
-        <ul className="lines small grey">
-          <li>Passengers were told at about 06:50, worked out from the reports.</li>
-          <li>
-            Monday 21 September 2026 is inferred: the report says "Monday" and came out on Tuesday 22 September. No
-            flight number is given.
-          </li>
-          <li>{sample.ncaa}</li>
-          <li>
-            Sources:{' '}
-            {sample.sources.map((x, i) => (
-              <span key={x.url}>
-                {i > 0 && ' and '}
-                <a href={x.url}>{x.name}</a>
-              </span>
-            ))}
-            .
-          </li>
-        </ul>
+        <p>
+          Due to leave at <span className="mono">06:45</span>. Passengers were told at about 06:50 that it would leave
+          at <span className="mono">16:50</span>. Walk through it as if it were yours.
+        </p>
         <div className="stack">
           {/* Links, so a tap that lands before the scripts do still goes somewhere. */}
           <a
@@ -84,7 +59,7 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
               onResult(at);
             }}
           >
-            See what applies
+            See what applies <Icon name="next" />
           </a>
           <a
             className="btn second"
@@ -97,10 +72,47 @@ export function SampleScreen({ onResult, onFlight }: { onResult: (at: Minute) =>
             Open its shared page
           </a>
         </div>
+        <dl className="facts">
+          <div>
+            <dt>Announced change</dt>
+            <dd>{duration(r.announced!)}</dd>
+          </div>
+          <div>
+            <dt>Actual departure</dt>
+            <dd>Not reported</dd>
+          </div>
+        </dl>
+        <details className="more" open={sources} onToggle={(e) => setSources(e.currentTarget.open)}>
+          <summary>Where this comes from</summary>
+          <ul className="lines small grey">
+            <li>Passengers were told at about 06:50, worked out from the reports.</li>
+            <li>
+              Monday 21 September 2026 is inferred: the report says "Monday" and came out on Tuesday 22 September. No
+              flight number is given.
+            </li>
+            <li>{sample.ncaa}</li>
+            <li>
+              Sources:{' '}
+              {sample.sources.map((x, i) => (
+                <span key={x.url}>
+                  {i > 0 && ' and '}
+                  <a href={x.url}>{x.name}</a>
+                </span>
+              ))}
+              .
+            </li>
+          </ul>
+        </details>
       </div>
-      <div className="c8-12 stack" style={{ gap: 24 }}>
-        <Checkpoints at={at} onPick={setAt} />
-        <Timeline scheduled={sampleFacts.scheduled} result={r} />
+      <div className="rail">
+        <div className="rail-map">
+          <RouteMap from={sample.from} to={sample.to} />
+        </div>
+        <section className="panel stack">
+          <h2 className="section-title">Move the clock</h2>
+          <Checkpoints at={at} onPick={setAt} />
+          <Timeline scheduled={sampleFacts.scheduled} result={r} />
+        </section>
       </div>
     </div>
   );

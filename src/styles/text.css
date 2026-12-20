@@ -1,0 +1,240 @@
+/* Rules and evidence: long text with a way around it. */
+.doc-page {
+  display: grid;
+  gap: 24px;
+}
+.toc {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.toc nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toc nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--grey-700);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+}
+.toc nav a:hover {
+  color: var(--ink);
+}
+.doc-body {
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+}
+.doc-body > section,
+.folds {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.doc-body .section-title {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+}
+.folds {
+  gap: 8px;
+}
+.folds summary {
+  padding: 8px 0;
+}
+.prose {
+  max-width: 70ch;
+}
+.finder {
+  position: sticky;
+  top: 74px;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  padding: 8px 0;
+  background: var(--paper);
+}
+.finder input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 16px;
+  font-size: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+}
+.clause-row {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+[hidden] {
+  display: none !important;
+}
+.clause-row:target {
+  box-shadow: -17px 0 0 -14px var(--signal);
+}
+.clause-row h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+.versions {
+  display: grid;
+  gap: 10px;
+}
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px;
+  border-radius: 14px;
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 14px/20px var(--sans);
+  color: var(--signal);
+}
+.mark.yes {
+  color: var(--ok);
+}
+.pairs {
+  display: grid;
+  gap: 4px 20px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.pairs dt {
+  color: var(--grey-700);
+}
+.pairs dd {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.rows li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.numbers li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  background: var(--sheen), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.numbers .amount {
+  font-size: 24px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 21px;
+}
+.table th {
+  font-weight: 500;
+  text-align: left;
+}
+.table th,
+.table td {
+  padding: 12px 16px 12px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 767px) {
+  .table.blocks thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .table.blocks tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .table.blocks td,
+  .table.blocks th {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+  }
+  .table.blocks td::before,
+  .table.blocks th::before {
+    content: attr(data-label);
+    font-weight: 400;
+    color: var(--grey-700);
+  }
+}
+@media (min-width: 768px) {
+  .pairs {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .versions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .numbers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .doc-page {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 92px;
+  }
+  .toc nav {
+    display: grid;
+    gap: 2px;
+  }
+  .toc nav a {
+    padding: 0 12px;
+    margin-left: -12px;
+    border-color: transparent;
+  }
+  .toc nav a:hover {
+    background: rgb(255 255 255 / 6%);
+  }
+  .clause-row {
+    grid-template-columns: 170px minmax(0, 70ch);
+    gap: 24px;
+  }
+}
+
+.table .tag {
+  justify-self: start;
+}

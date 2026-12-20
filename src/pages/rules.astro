@@ -1,156 +1,194 @@
 ---
 import Page from '../layouts/Page.astro';
+import '../styles/text.css';
+import { Icon } from '../components/art/Icon';
 import { clauses, findClause, sourceOf, sources } from '../rules/clauses';
 import { readings, silences } from '../rules/readings';
 import { clauseCount, repo, tests } from '../data/evidence';
 
 const groups = [...new Set(clauses.map((c) => c.group))];
 const six = ['19.6.1.1(d)', '19.6.1.2'].map((c) => findClause(c)!);
+const toc = [
+  ['#clauses', 'Every clause'],
+  ['#six-hours', 'Over six hours'],
+  ['#sources', 'The three texts'],
+  ['#gap', 'What is missing'],
+  ['#readings', "Gateside's readings"],
+];
 ---
 
 <Page title="Rules | Gateside" description="Every clause of Part 19 that Gateside uses, quoted with its number and page.">
-  <main class="app stack" style="gap: 48px">
-    <header class="prose">
-      <h1 class="title">The rules, as printed</h1>
-      <p>
-        {clauseCount} clauses of Part 19, Consumer Protection, quoted with their page numbers. {clauses.filter((c) => c.source === 'gazette').length} come
-        from the 2023 Official Gazette. Two come from NCAA's April 2023 text, because the Gazette does not print them.
-      </p>
-      <p>
-        No AI model decides what applies. The clauses are data and plain code applies them.{' '}
-        {tests && <>{tests.passed} tests check the code. </>}
-        {repo && <a href={`${repo}/blob/main/tests/unit/engine.test.ts`}>Read the tests</a>}
-      </p>
-      <p><a href="#six-hours">Over six hours</a> · <a href="#sources">The three texts</a> · <a href="#clauses">Every clause</a> · <a href="#gap">What is missing</a> · <a href="#readings">Gateside's readings</a></p>
-    </header>
+  <main class="app doc-page">
+    <aside class="toc">
+      <a class="back-link" href="/" data-back><Icon name="back" /><span>Home</span></a>
+      <nav aria-label="On this page">{toc.map(([href, name]) => <a href={href}>{name}</a>)}</nav>
+    </aside>
+    <div class="doc-body">
+      <header class="lines">
+        <h1 class="title">The rules, as printed</h1>
+        <p class="prose grey">
+          {clauseCount} clauses of Part 19, Consumer Protection, with page numbers. {clauses.filter((c) => c.source === 'gazette').length} come
+          from the 2023 Official Gazette. Two come from NCAA's April 2023 text, because the Gazette does not print them. No AI
+          model decides what applies. Plain code does{tests && <>, checked by {tests.passed} tests</>}.
+          {repo && <a href={`${repo}/blob/main/tests/unit/engine.test.ts`}>Read the tests</a>}
+        </p>
+      </header>
 
-    <section id="six-hours" class="stack">
-      <h2 class="section-title">Over six hours: NCAA's texts differ</h2>
-      <p class="prose">
-        Two of NCAA's published texts give compensation when a domestic delay passes six hours. The Gazette does not print that
-        clause. Gateside shows the difference and does not count the compensation as due.
-      </p>
-      <div class="versions">
-        {
-          sources.map((s) => (
-            <article class="card">
-              <h3 class="label">{s.id === 'gazette' ? 'Not printed' : 'Printed'}</h3>
-              <p class="text">{s.name}</p>
-              <p class="small grey">{s.version}</p>
-              <p>{s.sixHours}</p>
-              <a href={s.url}>Open the PDF</a>
-            </article>
-          ))
-        }
-      </div>
-      {
-        six.map((c) => (
-          <div class="quote">
-            <span class="mono small">{c.clause}, {sourceOf(c.source).name}, page {c.page}</span>
-            <blockquote>{c.text}</blockquote>
-          </div>
-        ))
-      }
-      <p class="prose">
-        If this matters to your claim, ask the airline and NCAA which text they apply. Gateside's letter asks the airline that
-        question. NCAA has not been asked to settle it for this project.
-      </p>
-    </section>
+      <section id="clauses">
+        <h2 class="section-title">Every clause</h2>
+        <div class="finder js-only">
+          <label for="find" class="hidden-text">Find a clause</label>
+          <input id="find" type="search" placeholder="Find: refund, hotel, 19.6.1.1" autocomplete="off" />
+          <p class="small grey" role="status" id="found">{clauseCount} clauses in {groups.length} groups</p>
+        </div>
+        <div class="folds">
+          {
+            groups.map((g, i) => {
+              const list = clauses.filter((c) => c.group === g);
+              return (
+                <details class="more boxed" data-group open={i === 1}>
+                  <summary><span>{g}<span class="small grey">{list.length} {list.length === 1 ? 'clause' : 'clauses'}</span></span></summary>
+                  <div>
+                    {list.map((c) => (
+                      <div class="clause-row" id={c.clause.replace(/[^\w.()]+/g, '-')} data-clause>
+                        <div>
+                          <h3 class="mono">{c.clause}</h3>
+                          <span class="small grey">Page {c.page}, {sourceOf(c.source).name}</span>
+                        </div>
+                        <blockquote>{c.text}</blockquote>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              );
+            })
+          }
+        </div>
+        <p class="notice" id="none" hidden>No clause here uses those words. Try a shorter one, or part of a clause number.</p>
+      </section>
 
-    <section id="sources" class="stack">
-      <h2 class="section-title">The three texts</h2>
-      <table class="table blocks">
-        <thead><tr><th>Text</th><th>Version</th><th>Pages</th><th>Retrieved</th><th>SHA-256 of the file</th></tr></thead>
-        <tbody>
+      <section id="six-hours">
+        <h2 class="section-title">Over six hours: NCAA's texts differ</h2>
+        <p class="prose">
+          Two of NCAA's published texts give compensation when a domestic delay passes six hours. The Gazette does not print that
+          clause. Gateside shows the difference and does not count the compensation as due.
+        </p>
+        <div class="versions">
           {
             sources.map((s) => (
-              <tr>
-                <th data-label="Text"><a href={s.url}>{s.name}</a></th>
-                <td data-label="Version">{s.version}</td>
-                <td data-label="Pages">{s.pages}</td>
-                <td data-label="Retrieved" class="mono">{s.retrieved}</td>
-                <td data-label="SHA-256"><span class="mono small" style="overflow-wrap: anywhere">{s.sha256}</span></td>
-              </tr>
+              <article class="card">
+                <h3 class={s.id === 'gazette' ? 'mark' : 'mark yes'}><Icon name={s.id === 'gazette' ? 'help' : 'check'} size={16} /> {s.id === 'gazette' ? 'Not printed' : 'Printed'}</h3>
+                <p class="text">{s.name}</p>
+                <p class="small grey">{s.version}</p>
+                <p class="small">{s.sixHours}</p>
+                <a class="small" href={s.url}>Open the PDF</a>
+              </article>
             ))
           }
-        </tbody>
-      </table>
-    </section>
-
-    <div id="clauses" class="stack" style="gap: 48px">
-    {
-      groups.map((g) => (
-        <section>
-          <h2 class="section-title" style="margin-bottom: 16px">{g}</h2>
-          {clauses
-            .filter((c) => c.group === g)
-            .map((c) => (
-              <div class="clause-row" id={c.clause.replace(/[^\w.()]+/g, '-')}>
-                <div class="lines" style="gap: 4px">
-                  <h3 class="mono" style="font-size: 15px; font-weight: 500">{c.clause}</h3>
-                  <span class="mono small grey">page {c.page}</span>
-                  <span class="small grey">{sourceOf(c.source).name}</span>
-                </div>
-                <blockquote>{c.text}</blockquote>
-              </div>
-            ))}
-        </section>
-      ))
-    }
-    </div>
-
-    <section id="gap" class="prose">
-      <h2 class="section-title">The gap in the Gazette copy</h2>
-      <p>
-        The contents list on page B 3907 names 19.6.2 "International Flights" and 19.6.3 "Tarmac Delay". The body on page B
-        3914 runs from 19.6.1.1(c) straight to 19.6.3.3. Clauses 19.6.2, 19.6.3.1 and 19.6.3.2 are not printed, although
-        later clauses refer to two of them by number.
-      </p>
-      <p>
-        So the text has no delay rules for international flights and no opening duties for a tarmac delay. Gateside covers
-        flights within Nigeria.
-      </p>
-      <h3 class="section-title">Part 19 does not say</h3>
-      <ul>
+        </div>
         {
-          silences.map(([what, does]) => (
-            <li class="lines rule" style="gap: 4px; padding-bottom: 16px">
-              <span>{what}</span>
-              <span class="grey">{does}</span>
-            </li>
+          six.map((c) => (
+            <div class="quote prose">
+              <span class="mono small grey">{c.clause}, {sourceOf(c.source).name}, page {c.page}</span>
+              <blockquote>{c.text}</blockquote>
+            </div>
           ))
         }
-      </ul>
-    </section>
+        <p class="prose">
+          If this matters to your claim, ask the airline and NCAA which text they apply. Gateside's letter asks the airline that
+          question. NCAA has not been asked to settle it for this project.
+        </p>
+      </section>
 
-    <section id="readings">
-      <h2 class="section-title" style="margin-bottom: 16px">Gateside's readings</h2>
-      {
-        readings.map((r) => (
-          <div class="clause-row">
-            <span class="mono" style="font-size: 15px">{r.clause}</span>
-            <div class="lines">
-              <blockquote>"{r.words}"</blockquote>
-              <p><strong style="font-weight: 600">Gateside's reading:</strong> {r.reading}</p>
-            </div>
-          </div>
-        ))
-      }
-    </section>
+      <section id="sources">
+        <h2 class="section-title">The three texts</h2>
+        <div class="folds">
+          {
+            sources.map((s) => (
+              <details class="more boxed">
+                <summary><span>{s.name}<span class="small grey">{s.version}, {s.pages} pages</span></span></summary>
+                <dl class="pairs">
+                  <dt>Retrieved</dt><dd class="mono">{s.retrieved}</dd>
+                  <dt>SHA-256 of the file</dt><dd class="mono">{s.sha256}</dd>
+                  <dt>Source</dt><dd><a href={s.url}>Open the PDF</a></dd>
+                </dl>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="gap">
+        <h2 class="section-title">The gap in the Gazette copy</h2>
+        <p class="prose">
+          The contents list on page B 3907 names 19.6.2 "International Flights" and 19.6.3 "Tarmac Delay". The body on page B
+          3914 runs from 19.6.1.1(c) straight to 19.6.3.3. Clauses 19.6.2, 19.6.3.1 and 19.6.3.2 are not printed, although
+          later clauses refer to two of them by number.
+        </p>
+        <p class="prose">
+          So the text has no delay rules for international flights and no opening duties for a tarmac delay. Gateside covers
+          flights within Nigeria.
+        </p>
+        <details class="more boxed">
+          <summary><span>What Part 19 does not say<span class="small grey">{silences.length} open points, and what Gateside does</span></span></summary>
+          <ul class="rows">
+            {silences.map(([what, does]) => <li><span>{what}</span><span class="grey">{does}</span></li>)}
+          </ul>
+        </details>
+      </section>
+
+      <section id="readings">
+        <h2 class="section-title">Gateside's readings</h2>
+        <div class="folds">
+          {
+            readings.map((r) => (
+              <details class="more boxed">
+                <summary><span><span class="mono">{r.clause}</span><span class="small grey">"{r.words}"</span></span></summary>
+                <p class="prose">{r.reading}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
   </main>
 </Page>
 
-<style>
-  .versions {
-    display: grid;
-    gap: 12px;
-  }
-  .versions .card {
-    align-content: start;
-  }
-  @media (min-width: 1024px) {
-    .versions {
-      grid-template-columns: repeat(3, 1fr);
+<script>
+  const find = document.querySelector<HTMLInputElement>('#find')!;
+  const found = document.querySelector('#found')!;
+  const before = found.textContent;
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-group]')];
+  const open = groups.map((g) => g.open);
+  find.addEventListener('input', () => {
+    const words = find.value.trim().toLowerCase();
+    let n = 0;
+    groups.forEach((g, i) => {
+      let any = false;
+      for (const row of g.querySelectorAll<HTMLElement>('[data-clause]')) {
+        const hit = !words || row.textContent!.toLowerCase().includes(words);
+        row.hidden = !hit;
+        if (hit) n++;
+        any ||= hit;
+      }
+      g.hidden = !any;
+      g.open = words ? any : open[i]!;
+    });
+    document.querySelector<HTMLElement>('#none')!.hidden = n > 0;
+    found.textContent = words ? `${n} ${n === 1 ? 'clause matches' : 'clauses match'}` : before;
+  });
+  // A link to a clause shows it, whatever the filter was hiding.
+  const reveal = () => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    if (find.value) {
+      find.value = '';
+      find.dispatchEvent(new Event('input'));
     }
-  }
-</style>
+    const fold = target.closest('details');
+    if (fold) fold.open = true;
+    target.scrollIntoView();
+  };
+  addEventListener('hashchange', reveal);
+  reveal();
+</script>

@@ -1,0 +1,38 @@
+---
+import { evaluate } from '../../rules/engine';
+import { at } from '../../lib/time';
+import { Icon } from '../art/Icon';
+
+const day = '2026-12-21';
+const money = evaluate(
+  { event: 'cancellation', airline: '', from: 'Lagos', to: 'Abuja', scheduled: at(day, '10:00'), toldAt: at(day, '08:00'), wait: 'none', airportClosed: false, payment: 'non_cash', fareKobo: 8_500_000 },
+  at(day, '08:30'),
+).money;
+---
+
+<section class="wrap also">
+  <article class="panel reveal">
+    <div class="also-art">
+      {money.map((m) => <p class="sum"><span>{m.kind === 'refund' ? 'Refund' : 'Compensation'}</span><b class="mono">{m.kind === 'compensation' ? m.text.replace(/\.$/, '') : (m.amount ?? m.text)}</b></p>)}
+    </div>
+    <h3>Cancelled? Two rights, kept apart</h3>
+    <p class="grey">An ₦85,000 fare, cancelled with two hours' notice. A refund and compensation are separate, so Gateside never adds them up.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="also-art people" aria-hidden="true">
+      <p><span>Reason given?</span><em><i style="width: 25%"></i></em></p>
+      <p><span>Refreshments?</span><em><i style="width: 60%"></i></em></p>
+      <p><span>New time?</span><em><i style="width: 85%"></i></em></p>
+    </div>
+    <h3>Compare notes at the gate</h3>
+    <p class="grey">Each flight has one page for anonymous reports from others waiting. Remove yours at any time.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="also-art own" aria-hidden="true">
+      <span class="tile"><Icon name="lock" /></span>
+      <p><span>Your name</span><span>Your fare</span><span>Your letter</span></p>
+    </div>
+    <h3>Yours stays with you</h3>
+    <p class="grey">No account. Your name, fare and letter never leave your device. Once opened, it works without a connection.</p>
+  </article>
+</section>

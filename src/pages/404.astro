@@ -1,13 +1,18 @@
 ---
 import Page from '../layouts/Page.astro';
+import '../styles/app.css';
+import { Icon } from '../components/art/Icon';
 ---
 
 <Page title="Page not found | Gateside">
   <main class="app">
-    <div class="stack">
+    <div class="recover panel">
       <h1 class="title">That page doesn't exist.</h1>
+      <p class="grey">The address may have been cut short or mistyped. These are the places people usually want.</p>
+      <a class="btn" href="/check">Check my flight <Icon name="next" /></a>
+      <a class="btn second" href="/sample">Open a reported delay</a>
+      <a class="link" href="/rules">Read the rules</a>
       <a class="link" href="/">Go to the start</a>
-      <a class="link" href="/check">Check my flight</a>
     </div>
   </main>
 </Page>

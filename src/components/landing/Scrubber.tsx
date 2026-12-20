@@ -27,7 +27,7 @@ export default function Scrubber() {
   const r = evaluate(facts, scheduled + late);
   const now = r.cards.filter((c) => c.state === 'now');
   return (
-    <div className="scrub">
+    <div className="scrub panel">
       <div className="scrub-top">
         <div className="steps" role="group" aria-label="Example flight">
           {STARTS.map(([t, name]) => (
@@ -53,7 +53,7 @@ export default function Scrubber() {
           value={late}
           aria-valuetext={`${hhmm(scheduled + late)}, ${r.clock}`}
           onChange={(e) => setLate(Number(e.target.value))}
-          style={{ backgroundSize: `${(late / 480) * 100}% 100%` }}
+          style={{ backgroundSize: `${(late / 480) * 100}% 6px` }}
         />
       </label>
       <div className="scrub-body">

@@ -1,11 +1,15 @@
 ---
-import App from '../components/app/App';
 import Page from '../layouts/Page.astro';
+import '../styles/app.css';
+import App from '../components/app/App';
 ---
 
-<Page title="Claim pack | Gateside">
-  <main class="app">
-    <App client:load start="pack" />
-    <noscript><p>This screen works out the clauses on your phone and needs JavaScript. The clauses themselves are on the <a href="/rules">rules page</a>.</p></noscript>
-  </main>
+<Page title="Claim | Gateside" app>
+  <App client:load start="pack" />
+  <noscript>
+    <p class="notice" style="max-width: 640px; margin: 0 auto 40px">
+      This screen works out the clauses on your phone and needs JavaScript. The clauses themselves are on the{' '}
+      <a href="/rules">rules page</a>.
+    </p>
+  </noscript>
 </Page>

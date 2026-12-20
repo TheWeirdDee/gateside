@@ -3,14 +3,16 @@ import airlines from '../../data/airlines.json';
 import cities from '../../data/cities.json';
 import { evaluate, OUTSIDE, refuse, type Facts, type Known, type Payment } from '../../rules/engine';
 import { parseFare } from '../../rules/wording';
-import { DAY, hhmm, isoDate, parse, type Minute } from '../../lib/time';
-import { Check, Options, Title, YES_NO_UNSURE } from './parts';
-import { Timeline } from './Timeline';
+import { DAY, hhmm, isoDate, longDay, parse, type Minute } from '../../lib/time';
+import { Icon } from '../art/Icon';
+import { RouteMap } from '../art/RouteMap';
+import { Ticket } from '../art/Ticket';
+import { Check, Options, summary, Title, YES_NO_UNSURE } from './parts';
 
 const OTHER = 'Other';
 type Maybe = NonNullable<Facts['rerouted']>;
 
-interface Draft {
+export interface Draft {
   event: Facts['event'];
   airline: string;
   airlineOther: string;
@@ -53,7 +55,7 @@ function listed(value: string | undefined, list: string[]): [string, string] {
 const day = (m: Minute | undefined) => (m === undefined ? '' : isoDate(m));
 const clock = (m: Minute | undefined) => (m === undefined ? '' : hhmm(m));
 
-function draftFrom(f: Partial<Facts>, fare: number | undefined, now: Minute): Draft {
+export function draftFrom(f: Partial<Facts>, fare: number | undefined, now: Minute): Draft {
   const [airline, airlineOther] = listed(f.airline, airlines);
   const [from, fromOther] = listed(f.from, cities);
   const [to, toOther] = listed(f.to, [...cities, OUTSIDE]);
@@ -102,10 +104,16 @@ const ORDER_ERROR = 'The new time is before the scheduled time. Check both.';
 const FUTURE = 'That time has not come yet. Check it.';
 
 interface Props {
-  initial: Partial<Facts>;
-  /** Whole kobo. */
-  fare: number | undefined;
+  /** Every answer, held by the journey, so going back or editing brings all of it back. */
+  d: Draft;
+  setDraft: (d: Draft) => void;
+  editing: boolean;
+  fareLost: boolean;
   message: string | null;
+  /** The last flight checked on this device, offered but never opened without a tap. */
+  resume: string | null;
+  onResume: () => void;
+  onForget: () => void;
   now: Minute;
   /** False until the script has loaded. Until then the fields are shown but locked, so nothing typed is lost. */
   ready: boolean;
@@ -113,12 +121,15 @@ interface Props {
   onSample: () => void;
 }
 
-export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSample }: Props) {
-  const [d, setDraft] = useState(() => draftFrom(initial, fare, now));
+export function FlightForm(props: Props) {
+  const { d, setDraft, editing, fareLost, message, resume, onResume, onForget, now, ready, onSubmit, onSample } = props;
   const [errors, setErrors] = useState<Errors>({});
   const [early, setEarly] = useState(false);
+  const [more, setMore] = useState(
+    () => fareLost || !!(d.fare || d.booking || d.checkedIn || d.ticket) || d.payment !== 'not_sure',
+  );
   const form = useRef<HTMLFormElement>(null);
-  const set = (change: Partial<Draft>) => setDraft((old) => ({ ...old, ...change }));
+  const set = (change: Partial<Draft>) => setDraft({ ...d, ...change });
 
   const airline = d.airline === OTHER ? d.airlineOther.trim() : d.airline;
   const from = d.from === OTHER ? d.fromOther.trim() : d.from;
@@ -158,7 +169,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
     fareKobo,
     booking: d.booking || undefined,
     ticket: d.ticket || undefined,
-    ...(asksTold ? { toldAt: toldAt ?? 'not_sure', toldApprox: initial.toldApprox && toldAt === initial.toldAt } : {}),
+    ...(asksTold ? { toldAt: toldAt ?? 'not_sure' } : {}),
     ...(d.event === 'delay'
       ? {
           status: d.status,
@@ -208,6 +219,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
     if (d.fare.trim() !== '' && fareKobo === undefined)
       found.fare = 'Type the fare in naira, such as 85,000 or 85000.50.';
     setErrors(found);
+    if (found.fare) setMore(true);
     if (Object.keys(found).length > 0 || refusal) {
       requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
@@ -279,11 +291,12 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
         onChange={(e) => set({ [keys[1]]: e.target.value })}
         {...(error ? bad(error) : {})}
       />
+      {d[keys[0]] && d[keys[0]] !== d.date && <p className="small grey">{spoken(d[keys[0]])}</p>}
     </div>
   );
 
   const preview =
-    scheduled === undefined
+    scheduled === undefined || refusal
       ? null
       : evaluate(
           {
@@ -292,12 +305,36 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
           },
           now,
         );
+  const problems = Object.values(errors).filter(Boolean).length;
+  const shown = preview?.cards.slice(0, 4) ?? [];
 
   return (
-    <div className="grid cols">
-      <form className="c1-6" onSubmit={submit} noValidate ref={form}>
+    <div className="split-app">
+      <form className="panel form-panel" onSubmit={submit} noValidate ref={form}>
         <fieldset className="form" disabled={!ready}>
-          <Title focus={false}>What happened to your flight?</Title>
+          <div className="lines">
+            <Title focus={editing}>{editing ? 'Edit your flight' : 'Check your flight'}</Title>
+            <p className="grey">
+              {editing
+                ? 'Change what is wrong. Your letter keeps any words you edited.'
+                : 'The airline, the route and the time are enough to start.'}
+            </p>
+          </div>
+          {resume && (
+            <div className="resume">
+              <Icon name="clock" />
+              <p>
+                <span className="small grey">Your last check</span>
+                {resume}
+              </p>
+              <button type="button" className="chip-btn" onClick={onResume}>
+                Resume
+              </button>
+              <button type="button" className="chip-btn plain" onClick={onForget}>
+                Forget it
+              </button>
+            </div>
+          )}
           {message && (
             <p className="notice" role="alert">
               {message}
@@ -342,8 +379,17 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
           </div>
 
           <div className="field">
-            <div className="pair">
+            <div className="pair cities">
               {city('from', 'From')}
+              <button
+                type="button"
+                className="swap"
+                aria-label="Swap the two cities"
+                disabled={d.to === OUTSIDE}
+                onClick={() => set({ from: d.to, fromOther: d.toOther, to: d.from, toOther: d.fromOther })}
+              >
+                <Icon name="swap" />
+              </button>
               {city('to', 'To')}
             </div>
             {err('cities')}
@@ -351,8 +397,8 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
               <div role="alert">
                 <p className="error">{refusal.message}</p>
                 {refusal.refused === 'outside' && (
-                  <a className="link" href="/rules#gap">
-                    See why
+                  <a className="link" href="/rules#gap" target="_blank">
+                    See why (opens a new tab)
                   </a>
                 )}
               </div>
@@ -376,12 +422,14 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
                 {...bad('time')}
               />
             </div>
+            <p className="small grey">{spoken(d.date)} The time first printed on your ticket, in Lagos time.</p>
             {err('time')}
           </fieldset>
 
           {d.event === 'delay' && (
             <Options
               legend="Has it left?"
+              row
               value={d.status}
               options={[
                 ['waiting', 'Still waiting'],
@@ -392,7 +440,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             />
           )}
           {d.event === 'delay' && d.status === 'new_time' && (
-            <fieldset className="field">
+            <fieldset className="field open">
               <legend>New departure time</legend>
               {dateTime('New departure', ['newDate', 'newTime'], 'newTime')}
               {err(
@@ -427,7 +475,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             />
           )}
           {d.event === 'delay' && d.status === 'left' && (
-            <fieldset className="field">
+            <fieldset className="field open">
               <legend>It left at</legend>
               {dateTime('It left', ['leftDate', 'leftTime'], 'leftAt')}
               {err('leftAt')}
@@ -443,7 +491,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             />
           )}
           {asksTold && (
-            <fieldset className="field">
+            <fieldset className="field open">
               <legend>
                 {d.event === 'delay' ? 'When did they tell you?' : 'When did they tell you it was cancelled?'}
               </legend>
@@ -455,7 +503,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             </fieldset>
           )}
           {asksSeen && (
-            <fieldset className="field">
+            <fieldset className="field open">
               <legend>When were you last still waiting?{moved && ' (optional)'}</legend>
               {dateTime('Last still waiting', ['seenDate', 'seenTime'], 'seen')}
               {err('seen')}
@@ -475,7 +523,7 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             />
           )}
           {d.event === 'cancellation' && d.wait === 'ended' && (
-            <fieldset className="field">
+            <fieldset className="field open">
               <legend>When did you stop waiting?</legend>
               {dateTime('Stopped waiting', ['seenDate', 'seenTime'], 'seen')}
               {err('seen')}
@@ -508,43 +556,46 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
             />
           )}
 
-          <Check checked={d.airportClosed} onChange={(airportClosed) => set({ airportClosed })}>
-            The airport has closed for the night
-          </Check>
-
-          <Options
-            legend="How did you pay for the ticket?"
-            value={d.payment}
-            options={[
-              ['cash', 'Cash'],
-              ['non_cash', 'Transfer or card'],
-              ['not_sure', "I'm not sure"],
-            ]}
-            onChange={(payment) => set({ payment })}
-          />
-
-          <div className="field">
-            <label htmlFor="fare">Fare paid (optional)</label>
-            <input
-              id="fare"
-              className="mono"
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="₦"
-              value={d.fare}
-              onChange={(e) => set({ fare: e.target.value })}
-              {...bad('fare')}
-            />
-            <p className="small grey">
-              The price with taxes and fees, without optional extras. Stays on this phone. Used only to show the
-              amounts.
-            </p>
-            {err('fare')}
-          </div>
-
-          <details className="more">
-            <summary>Does Part 19 cover your ticket? Three quick questions</summary>
+          <details className="more boxed" open={more} onToggle={(e) => setMore(e.currentTarget.open)}>
+            <summary>
+              <span>
+                Add your fare and ticket <span className="grey">(optional)</span>
+                <span className="small grey">For amounts in naira and a fuller answer</span>
+              </span>
+            </summary>
             <div className="form">
+              <div className="field">
+                <label htmlFor="fare">Fare paid</label>
+                <div className="money-input">
+                  <span aria-hidden="true">₦</span>
+                  <input
+                    id="fare"
+                    className="mono"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    placeholder="85,000"
+                    value={d.fare}
+                    onChange={(e) => set({ fare: e.target.value })}
+                    {...bad('fare')}
+                  />
+                </div>
+                {fareLost && (
+                  <p className="small">The fare was cleared when the page reloaded. Type it again to see amounts.</p>
+                )}
+                <p className="small grey">With taxes and fees, without optional extras. It never leaves this device.</p>
+                {err('fare')}
+              </div>
+              <Options
+                legend="How did you pay?"
+                row
+                value={d.payment}
+                options={[
+                  ['cash', 'Cash'],
+                  ['non_cash', 'Transfer or card'],
+                  ['not_sure', 'Not sure'],
+                ]}
+                onChange={(payment) => set({ payment })}
+              />
               <Options
                 legend="Was your booking confirmed?"
                 row
@@ -573,25 +624,76 @@ export function FlightForm({ initial, fare, message, now, ready, onSubmit, onSam
               />
             </div>
           </details>
+          <Check checked={d.airportClosed} onChange={(airportClosed) => set({ airportClosed })}>
+            The airport has closed for the night
+          </Check>
 
-          <div className="stack">
+          <div className="dock">
+            <p className="dock-note" role="status">
+              {problems > 0 ? (
+                <strong>{problems === 1 ? 'One answer needs a look' : `${problems} answers need a look`}</strong>
+              ) : preview ? (
+                <>
+                  <span className="mono">{preview.clock}</span>
+                  <span>{summary(preview)}</span>
+                </>
+              ) : (
+                <span className="grey">Based on the facts you enter</span>
+              )}
+            </p>
             <button className="btn" type="submit" disabled={refusal?.refused === 'outside'}>
               Show what applies
             </button>
-            <button className="link" type="button" onClick={onSample}>
-              No flight today? Open a delay from the news.
-            </button>
           </div>
+          {!editing && (
+            <button className="link center" type="button" onClick={onSample}>
+              No flight today? Open a reported delay
+            </button>
+          )}
         </fieldset>
       </form>
 
-      <aside className="c8-12 laptop-only" aria-label="Timeline for this flight">
-        {preview && !refusal && d.event === 'delay' ? (
-          <Timeline scheduled={scheduled!} result={preview} />
-        ) : (
-          <p className="grey">Set the scheduled time and each mark in Part 19 appears here.</p>
-        )}
+      <aside className="rail" aria-label="Your flight so far">
+        <div className="rail-map">
+          <RouteMap from={from} to={to} />
+        </div>
+        <Ticket airline={airline} from={from} to={to} scheduled={scheduled} newTime={moved ? newTime : undefined}>
+          {preview ? (
+            <>
+              <p className="stub-head">
+                <span className="mono">{preview.clock}</span>
+                <span>{summary(preview)}</span>
+              </p>
+              <ul className="stub-list">
+                {shown.map((c) => (
+                  <li key={c.id} className={c.state}>
+                    <span>{c.text}</span>
+                    {c.when && <span className="mono small grey">{c.when}</span>}
+                  </li>
+                ))}
+                {preview.cards.length > shown.length && (
+                  <li className="grey small">And {preview.cards.length - shown.length} more</li>
+                )}
+              </ul>
+            </>
+          ) : (
+            <ol className="stub-steps">
+              <li>Enter the flight. Set the time and this pass fills in.</li>
+              <li>See each item, when it starts and its clause.</li>
+              <li>Get a letter you can edit and send.</li>
+            </ol>
+          )}
+        </Ticket>
+        <p className="small grey">
+          Gateside does not look up flight status. It works only from what you enter, on this device.
+        </p>
       </aside>
     </div>
   );
 }
+
+/** The date in words, because browsers write 12/10 in different orders. */
+const spoken = (date: string) => {
+  const m = parse(date, '00:00');
+  return m === null ? '' : `${longDay(m)}.`;
+};

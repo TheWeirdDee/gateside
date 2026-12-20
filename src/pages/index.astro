@@ -1,12 +1,12 @@
 ---
-import '../styles/landing.css';
 import Page from '../layouts/Page.astro';
+import '../styles/app.css';
+import '../styles/landing.css';
 import Hero from '../components/landing/Hero.astro';
-import Stage from '../components/landing/Stage.astro';
 import August from '../components/landing/August.astro';
-import Moments from '../components/landing/Moments.astro';
+import How from '../components/landing/How.astro';
 import Scrubber from '../components/landing/Scrubber';
-import Bento from '../components/landing/Bento.astro';
+import Also from '../components/landing/Also.astro';
 import Sources from '../components/landing/Sources.astro';
 import Press from '../components/landing/Press.astro';
 import Faq from '../components/landing/Faq.astro';
@@ -16,17 +16,16 @@ import End from '../components/landing/End.astro';
 <Page title="Gateside: your flight is delayed, know what to ask for">
   <main class="landing">
     <Hero />
-    <Stage />
     <August />
-    <Moments />
+    <How />
     <section class="wrap">
-      <div class="split top">
+      <div class="head two">
         <h2 class="h reveal">Watch the clock change what applies.</h2>
         <p class="lead reveal">Drag the time. Refreshments come at two hours and the refund choice after three. A night wait brings a hotel.</p>
       </div>
       <Scrubber client:visible />
     </section>
-    <Bento />
+    <Also />
     <Sources />
     <Press />
     <Faq />
@@ -66,20 +65,32 @@ import End from '../components/landing/End.astro';
     const show = (i: number) => {
       at = i;
       left = every;
-      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
       panels.forEach((p, k) => p.classList.toggle('on', k === i));
     };
     const label = () => {
       pause.textContent = stopped ? 'Play' : 'Pause';
       box.classList.toggle('running', !stopped);
     };
-    tabs.forEach((t, i) =>
-      t.addEventListener('click', () => {
-        stopped = true;
-        show(i);
-        label();
-      }),
-    );
+    const pick = (i: number) => {
+      stopped = true;
+      show(i);
+      label();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', (e) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = (i + step + tabs.length) % tabs.length;
+        pick(next);
+        tabs[next]!.focus();
+      });
+    });
     pause.addEventListener('click', () => {
       stopped = !stopped;
       label();

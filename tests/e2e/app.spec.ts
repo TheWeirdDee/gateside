@@ -14,6 +14,10 @@ async function enter(page: Page, time = '10:00') {
   await page.getByLabel('To', { exact: true }).selectOption('Abuja');
   await page.getByLabel('Scheduled departure: time').fill(time);
 }
+async function fare(page: Page, amount: string) {
+  await page.getByText('Add your fare and ticket').click();
+  await page.getByLabel('Fare paid').fill(amount);
+}
 async function toSampleLetter(page: Page) {
   await page.getByRole('link', { name: 'See what applies' }).click();
   await expect(page.getByRole('heading', { name: '10 h 5 min later' })).toBeVisible();
@@ -74,7 +78,7 @@ test('a cancellation told at the gate', async ({ page }) => {
   await enter(page);
   await pick(page, 'Cancelled');
   await page.getByLabel('They told you: time').fill('10:30');
-  await page.getByLabel('Fare paid (optional)').fill('85,000');
+  await fare(page, '85,000');
   await tap(page, 'Show what applies');
   await expect(page.getByText('At least ₦21,250.')).toBeVisible();
 });
@@ -172,12 +176,13 @@ test('no request or stored value carries a name, a reference, a contact or a far
   const sent: string[] = [];
   page.on('request', (r) => sent.push(`${r.url()} ${r.postData() ?? ''}`));
   await enter(page);
-  await page.getByLabel('Fare paid (optional)').fill('73911');
+  await fare(page, '73911');
   await tap(page, 'Show what applies');
   await expect(page.getByText('₦73,911', { exact: true })).toBeVisible();
   await tap(page, 'Prepare my claim');
   await page.getByLabel('Full name').fill('Adaeze Testname');
-  await page.getByLabel('Booking reference or ticket number (optional)').fill('QX7PLM');
+  await page.getByText('Booking reference and more').click();
+  await page.getByLabel('Booking reference or ticket number').fill('QX7PLM');
   await page.getByLabel("Phone or email for the airline's reply").fill('private@contact.test');
   await pick(page, 'My money back');
   await tap(page, 'Write my letter');

@@ -12,6 +12,7 @@ import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import sans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import sans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 import mono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+import { Icon } from '../components/art/Icon';
 import '../styles/base.css';
 
 interface Props {
@@ -19,12 +20,24 @@ interface Props {
   description?: string;
   /** Hides the first paint of a screen whose contents come from its address. */
   fromAddress?: boolean;
+  /** The app draws its own header, with Back and the step. */
+  app?: boolean;
 }
 const {
   title,
   description = 'Enter your late or cancelled flight and see what Part 19 says you can ask for, with every clause quoted.',
   fromAddress = false,
+  app = false,
 } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const links = [
+  ['/#how', 'How it works', 'route'],
+  ['/rules', 'Rules', 'book'],
+  ['/evidence', 'Evidence', 'notice'],
+  ['/#faq', 'FAQ', 'help'],
+  ['/sample', 'Reported example', 'news'],
+] as const;
+const here = (href: string) => (href === path ? 'page' : undefined);
 const share = new URL('/share.png', Astro.site).href;
 ---
 
@@ -32,10 +45,10 @@ const share = new URL('/share.png', Astro.site).href;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark" />
     <script is:inline>
@@ -59,18 +72,29 @@ const share = new URL('/share.png', Astro.site).href;
     }
   </head>
   <body>
-    <header class="nav">
-      <a class="wordmark" href="/">Gateside</a>
-      <nav aria-label="Main">
-        <a class="roomy" href="/#how">How it works</a>
-        <a href="/rules">Rules</a>
-        <a class="roomy" href="/evidence">Evidence</a>
-        <a class="roomy push" href="/#faq">FAQ</a>
-        <a class="roomy" href="/sample">Try a reported delay</a>
-        <a class="cta" href="/check">Check my flight</a>
-      </nav>
-    </header>
+    {
+      !app && (
+        <header class="bar site-bar no-print">
+          <a class="wordmark" href="/">Gateside</a>
+          <nav class="bar-links" aria-label="Main">
+            {links.map(([href, name]) => <a href={href} aria-current={here(href)}>{name}</a>)}
+          </nav>
+          <a class="cta" href="/check">Check my flight</a>
+          <details class="menu">
+            <summary aria-label="Menu"><i aria-hidden="true" /></summary>
+            <nav class="menu-panel" aria-label="Menu">
+              <a href="/check"><Icon name="plus" /> Check my flight</a>
+              {links.map(([href, name, icon]) => <a href={href} aria-current={here(href)}><Icon name={icon} /> {name}</a>)}
+              <a href="/"><Icon name="home" /> Home</a>
+            </nav>
+          </details>
+        </header>
+      )
+    }
     <slot />
+    <script>
+      import '../lib/chrome';
+    </script>
     <script is:inline>
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
     </script>

@@ -1,6 +1,6 @@
 {
   "name": "gateside",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Gateside shows what may apply when a flight in Nigeria is delayed or cancelled, with the Part 19 clause for each item.",

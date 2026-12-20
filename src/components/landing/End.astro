@@ -1,23 +1,20 @@
 ---
 import { clauseCount, repo, tests } from '../../data/evidence';
+import { Icon } from '../art/Icon';
 ---
 
 <section class="wrap">
-  <div class="end reveal">
+  <div class="panel end reveal">
     <h2 class="h">Waiting right now?</h2>
-    <p class="lead">Start with the flight. You can have the letter before the next announcement.</p>
-    <div class="buttons">
-      <a class="btn" href="/check">Check my flight</a>
-      <a class="btn second" href="/sample">Try a reported delay</a>
-    </div>
+    <p class="lead">Start with the flight. The letter is a few taps away.</p>
+    <a class="btn" href="/check">Check my flight <Icon name="next" /></a>
   </div>
 </section>
 <footer class="foot">
   <div class="wrap foot-cols">
-    <p class="grey">Independent. Not part of NCAA or any airline. Information, not legal advice.</p>
-    <ul><li class="small grey">Use it</li><li><a href="/check">Check my flight</a></li><li><a href="/sample">Reported delay</a></li><li><a href="/#how">How it works</a></li></ul>
-    <ul><li class="small grey">Check it</li><li><a href="/rules">{clauseCount} clauses</a></li><li><a href="/evidence">{tests ? `${tests.passed} tests and the evidence` : 'Evidence'}</a></li><li><a href="/evidence#credits">Credits</a></li></ul>
-    <ul><li class="small grey">More</li>{repo && <li><a href={repo}>Source code</a></li>}<li><a href="https://cpd.ncaa.gov.ng/complaints/new">NCAA complaint portal</a></li><li class="grey">Built for Zura Hack: Beta Edition</li></ul>
+    <div class="stack"><strong class="foot-name">Gateside</strong><p class="grey small">Independent. Not part of NCAA or any airline. Information, not legal advice.</p></div>
+    <ul><li><a href="/check">Check my flight</a></li><li><a href="/sample">Reported example</a></li><li><a href="/#how">How it works</a></li></ul>
+    <ul><li><a href="/rules">{clauseCount} clauses, quoted</a></li><li><a href="/evidence">{tests ? `${tests.passed} tests and the evidence` : 'Evidence'}</a></li><li><a href="/evidence#credits">Credits</a></li></ul>
+    <ul>{repo && <li><a href={repo}>Source code</a></li>}<li><a href="https://cpd.ncaa.gov.ng/complaints/new">NCAA complaint portal</a></li><li class="grey small">Built for Zura Hack: Beta Edition</li></ul>
   </div>
-  <p class="giant" aria-hidden="true"></p>
 </footer>

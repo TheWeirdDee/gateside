@@ -29,14 +29,14 @@ export function Timeline({ scheduled, result, wide = false }: Props) {
   const style = {
     '--n': n,
     '--h': (i + share) / n,
-    '--v': (i + Math.min(0.9, Math.max(0.86, share))) / n,
+    '--v': (i + Math.min(0.78, Math.max(0.74, share))) / n,
     '--e': reach / n,
   } as CSSProperties;
   const started = end >= scheduled;
   const clock = (m: Minute) => (
     <time>
       {hhmm(m)}
-      {!sameDay(m, scheduled) && <span className="hidden-text"> {shortDay(m)}</span>}
+      {!sameDay(m, scheduled) && <span className="day"> {shortDay(m)}</span>}
     </time>
   );
 
@@ -50,8 +50,12 @@ export function Timeline({ scheduled, result, wide = false }: Props) {
           {clock(scheduled)}
           <div className="what">Scheduled departure</div>
         </li>
-        {marks.map((m) => (
-          <li key={m.id} className={[m.passed ? 'passed' : m.expected ? 'expected' : '', m.id].join(' ').trim()}>
+        {marks.map((m, k) => (
+          <li
+            key={m.id}
+            style={{ '--i': k + 1 } as CSSProperties}
+            className={[m.passed ? 'passed' : m.expected ? 'expected' : '', m.id].join(' ').trim()}
+          >
             {clock(m.at)}
             <div className="what">
               <span>

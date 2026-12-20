@@ -1,11 +1,11 @@
 ---
 import { basisText, press, pressCount } from '../../data/evidence';
-const rows = press.rows.filter((r) => r.output).slice(0, 5);
+const rows = press.rows.filter((r) => r.output).slice(0, 4);
 const route = (a: string | null, b: string | null) => (a && b ? `${a} to ${b}` : a ? `From ${a}` : 'Route not stated');
 ---
 
 <section class="wrap">
-  <div class="split top">
+  <div class="head two">
     <h2 class="h reveal">Tested on delays in the news.</h2>
     <p class="lead reveal">
       {pressCount.all} press reports from 2026. {pressCount.observed} describe a wait, {pressCount.announced} give only a new

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const VIEWPORTS = [
+  [320, 667],
   [360, 800],
   [412, 915],
   [768, 1024],
@@ -20,7 +21,7 @@ for (const [width, height] of VIEWPORTS)
       const page = await context.newPage();
       await page.goto('http://localhost:4330/', { waitUntil: 'networkidle' });
       const found = await page.evaluate(() => {
-        const shown = (e: Element) => getComputedStyle(e).visibility !== 'hidden';
+        const shown = (e: Element) => e.checkVisibility({ visibilityProperty: true });
         return {
           sideways: document.documentElement.scrollWidth - innerWidth,
           faint: [...document.querySelectorAll('h1,h2,h3,.lead')].filter((e) => getComputedStyle(e).opacity === '0')
@@ -31,7 +32,7 @@ for (const [width, height] of VIEWPORTS)
               return shown(e) && r.width > 1 && (r.right > innerWidth + 1 || r.left < -1);
             })
             .map((e) => e.textContent?.trim().slice(0, 40)),
-          small: [...document.querySelectorAll('.btn, .nav a, button')]
+          small: [...document.querySelectorAll('.btn, .bar a, .bar summary, button')]
             .filter((e) => shown(e) && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43.5)
             .map((e) => e.textContent?.trim()),
           headings: document.querySelectorAll('h1').length,
@@ -43,14 +44,17 @@ for (const [width, height] of VIEWPORTS)
       await context.close();
     });
 
-test('the moving panels can be picked and paused', async ({ page }) => {
+test('how it works can be picked, paused and driven by keyboard', async ({ page }) => {
   await page.goto('/');
-  const stage = page.locator('#how');
-  await stage.scrollIntoViewIfNeeded();
-  await stage.getByRole('button', { name: 'Pause' }).click();
-  await expect(stage.getByRole('button', { name: 'Play' })).toBeVisible();
-  await stage.getByRole('button', { name: /Send the letter/ }).click();
-  await expect(stage.locator('.on img')).toHaveAttribute('alt', /send the letter/);
+  const how = page.locator('#how');
+  await how.scrollIntoViewIfNeeded();
+  await how.getByRole('button', { name: 'Pause' }).click();
+  await expect(how.getByRole('button', { name: 'Play' })).toBeVisible();
+  await how.getByRole('tab', { name: /Send the letter/ }).click();
+  await expect(how.getByRole('tabpanel', { name: /Send the letter/ })).toContainText('SAMPLE FOR LEARNING');
+  await page.keyboard.press('ArrowRight');
+  await expect(how.getByRole('tab', { name: /Keep the date/ })).toBeFocused();
+  await expect(how.getByRole('tabpanel', { name: /Keep the date/ })).toContainText('Day 14 is Mon 5 Oct');
 });
 
 test('dragging the clock changes what applies', async ({ page }) => {

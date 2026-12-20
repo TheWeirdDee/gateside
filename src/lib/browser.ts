@@ -16,29 +16,24 @@ function write(key: string, value: string | null): void {
 }
 
 const FLIGHT = 'gateside.flight';
-const PERSON = 'gateside.person';
 const KEY = 'gateside.key';
 
+/** Only offers to resume a check. No screen takes its flight from here without being asked. */
 export const lastFlight = {
   read: () => read(FLIGHT),
-  write: (query: string) => write(FLIGHT, query),
+  write: (query: string | null) => write(FLIGHT, query),
 };
 
-export interface Person {
-  name: string;
-  contact: string;
-}
-export const person = {
-  read(): Person | null {
-    try {
-      const v = JSON.parse(read(PERSON) ?? 'null') as Partial<Person> | null;
-      if (typeof v?.name !== 'string' || typeof v.contact !== 'string') return null;
-      return { name: v.name, contact: v.contact };
-    } catch {
-      return null;
-    }
+/** Earlier builds could keep a name on this device. This one never does, so anything left is removed. */
+export const dropOldPerson = () => write('gateside.person', null);
+
+/** Set for a moment when a mail app is opened, which some browsers treat as leaving the page. */
+export const leaving = {
+  quietly: false,
+  toMail() {
+    leaving.quietly = true;
+    setTimeout(() => (leaving.quietly = false), 1500);
   },
-  write: (v: Person | null) => write(PERSON, v && JSON.stringify(v)),
 };
 
 let memoryKey = '';

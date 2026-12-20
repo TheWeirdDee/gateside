@@ -1,41 +1,38 @@
 ---
 import { sample } from '../../data/sample';
+import { Icon } from '../art/Icon';
+import { RouteMap } from '../art/RouteMap';
 ---
 
 <section class="hero">
-  <a class="pill" href="/rules"><span class="pill-tag">Part 19</span> Nigeria's air passenger rules, quoted</a>
-  <h1>
-    Your flight
-    <span class="chip board" aria-hidden="true">
-      <span class="codes">LOS <i></i> ENU</span>
-      <span class="flap"><b>{'06:45'}</b><b>{'16:50'}</b></span>
-    </span>
-    is delayed. Know
-    <span class="chip dial" aria-hidden="true">
-      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"></circle><g data-hand="h"><path d="M24 24V13"></path></g><g data-hand="m"><path d="M24 24V7"></path></g><g data-hand="s"><path class="s" d="M24 27V6"></path></g></svg>
-      <span>LOS</span>
-    </span>
-    what to ask for.
-  </h1>
-  <p class="lead">Tell Gateside what happened. It shows what may apply now, quotes the clause and writes the letter.</p>
-  <div class="buttons">
-    <a class="btn" href="/check">Check my flight</a>
-    <a class="btn second" href="/sample">Try a reported delay</a>
+  <div class="hero-words">
+    <h1>Your flight is delayed. Know what to ask for.</h1>
+    <p class="lead">Tell Gateside what happened. See what may apply under Nigeria's air passenger rules, with the clause, and get the letter.</p>
+    <div class="buttons">
+      <a class="btn" href="/check">Check my flight <Icon name="next" /></a>
+      <a class="btn second" href="/sample">Try a reported delay</a>
+    </div>
+    <p class="small grey">Free. No sign-up. For flights within Nigeria.</p>
   </div>
-  <p class="small grey">Free. No sign-up. For flights within Nigeria.</p>
+  <div class="hero-art">
+    <div class="gateboard">
+      <p class="gateboard-top"><span>Departures</span><span class="mono" data-clock>Lagos time</span></p>
+      <div class="gateboard-row">
+        <span class="mono code">LOS</span><span class="mono code">ENU</span>
+        <span class="flaps mono" aria-hidden="true"><b>0</b><b>6</b><i>:</i><b>4</b><b>5</b></span>
+        <span class="flaps mono late" aria-hidden="true"><b>1</b><b>6</b><i>:</i><b>5</b><b>0</b></span>
+      </div>
+      <p class="gateboard-foot"><span>{sample.airline}, as reported in September 2026</span><strong>Delayed</strong></p>
+      <p class="hidden-text">Lagos to Enugu, moved from 06:45 to 16:50.</p>
+    </div>
+    <RouteMap from={sample.from} to={sample.to} />
+  </div>
 </section>
-<p class="hidden-text">The board in the headline shows a {sample.airline} flight reported in September 2026, moved from 06:45 to 16:50.</p>
 
 <script>
-  // The clock in the headline is the real time in Lagos, an hour ahead of UTC.
-  const hands = ['h', 'm', 's'].map((k) => document.querySelector<SVGGElement>(`[data-hand="${k}"]`)!);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick = () => {
-    const s = (Date.now() / 1000 + 3600) % 43200;
-    [s / 120, (s % 3600) / 10, still ? 0 : (Math.floor(s) % 60) * 6].forEach((deg, i) =>
-      hands[i]!.setAttribute('transform', `rotate(${deg} 24 24)`),
-    );
-  };
+  // The board shows the real time in Lagos, an hour ahead of UTC.
+  const face = document.querySelector('[data-clock]')!;
+  const tick = () => (face.textContent = `Lagos ${new Date(Date.now() + 3600e3).toISOString().slice(11, 19)}`);
   tick();
   setInterval(tick, 1000);
 </script>

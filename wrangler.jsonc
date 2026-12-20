@@ -23,7 +23,7 @@
     { "name": "READ_LIMITER", "namespace_id": "2002", "simple": { "limit": 60, "period": 60 } },
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://gateside.mummer-app.workers.dev,http://localhost:4321,http://localhost:8787",
+    "ALLOWED_ORIGINS": "https://gateside.mummer-app.workers.dev,https://gateside-seven.vercel.app,http://localhost:4321,http://localhost:8787",
     "ANSWERS_ENABLED": "true",
     "SAMPLE_ID": "air-peace_lagos_enugu_20260921_0645",
   },

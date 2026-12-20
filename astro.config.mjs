@@ -32,7 +32,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,webp,svg,png,txt}'],
-        globIgnores: ['landing/*.png', 'share.png'],
+        globIgnores: ['share.png'],
         navigateFallback: null,
         ignoreURLParametersMatching: [/.*/],
         cleanupOutdatedCaches: true,
